@@ -24,11 +24,29 @@ How the two one-directional answers combine:
 
 from __future__ import annotations
 
+import math
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from functools import cached_property
 from typing import Any, Protocol
 
 from src.tree.relationships import Relationship
+
+NLI_CLASSES = ("contradiction", "entailment", "neutral")
+NLIProbs = dict[str, float]  # class name -> probability, over NLI_CLASSES
+
+
+def argmax_label(probs: Mapping[str, float]) -> str:
+    """The most probable class; ties broken in NLI_CLASSES order, so labels are deterministic."""
+    return max(NLI_CLASSES, key=lambda c: (probs[c], -NLI_CLASSES.index(c)))
+
+
+def softmax(logits: Iterable[float]) -> list[float]:
+    values = list(logits)
+    top = max(values)
+    exps = [math.exp(v - top) for v in values]
+    total = sum(exps)
+    return [e / total for e in exps]
 
 
 class DirectionalNLI(Protocol):
@@ -36,19 +54,26 @@ class DirectionalNLI(Protocol):
         """Returns one of "entailment", "contradiction", "neutral"."""
         ...
 
+    def probabilities(self, premise: str, hypothesis: str) -> NLIProbs:
+        """P(class) for each of NLI_CLASSES; label_direction is its argmax."""
+        ...
+
 
 @dataclass
 class CrossEncoderDirectionalNLI:
     """Wraps sentence_transformers.CrossEncoder -- the same checkpoint the official BTProp
-    repo uses for NLI labelling."""
+    repo uses for NLI labelling. Results are memoised in memory; prefetch() scores many pairs in
+    batches, which is where most of the NLI time goes."""
 
     model_name: str = "cross-encoder/nli-deberta-v3-large"
+    batch_size: int = 32
+    _memo: dict[tuple[str, str], NLIProbs] = field(default_factory=dict, init=False, repr=False)
 
     @cached_property
     def _model(self) -> Any:
         # Imported locally: this module shouldn't hard-require sentence_transformers just to
-        # be imported -- only actually calling label_direction() does, same pattern as the
-        # LLM clients importing `openai` locally.
+        # be imported -- only actually scoring a pair does, same pattern as the LLM clients
+        # importing `openai` locally.
         from sentence_transformers import CrossEncoder
 
         return CrossEncoder(self.model_name)
@@ -57,23 +82,44 @@ class CrossEncoderDirectionalNLI:
     def _id2label(self) -> dict[int, str]:
         # Read the label order from the model itself instead of hard-coding it -- checkpoints
         # are not guaranteed to agree on whether index 0 means "contradiction" or "entailment".
-        return {k: v.lower() for k, v in self._model.model.config.id2label.items()}
+        return {int(k): v.lower() for k, v in self._model.model.config.id2label.items()}
+
+    def prefetch(self, pairs: Iterable[tuple[str, str]]) -> None:
+        todo = list(dict.fromkeys(p for p in pairs if p not in self._memo))
+        for start in range(0, len(todo), self.batch_size):
+            batch = todo[start : start + self.batch_size]
+            logits = self._model.predict(batch, batch_size=self.batch_size)
+            for pair, row in zip(batch, logits, strict=True):
+                probs = softmax(float(x) for x in row)
+                self._memo[pair] = {self._id2label[i]: p for i, p in enumerate(probs)}
+
+    def probabilities(self, premise: str, hypothesis: str) -> NLIProbs:
+        self.prefetch([(premise, hypothesis)])
+        return self._memo[(premise, hypothesis)]
 
     def label_direction(self, premise: str, hypothesis: str) -> str:
-        scores = self._model.predict([(premise, hypothesis)])
-        label_id = int(scores[0].argmax())
-        return self._id2label[label_id]
+        return argmax_label(self.probabilities(premise, hypothesis))
 
 
 @dataclass
 class FakeDirectionalNLI:
     """Canned directional labels keyed by (premise, hypothesis), for testing the combination
-    logic in NLIRelationshipLabeler without downloading a real model."""
+    logic in NLIRelationshipLabeler without downloading a real model. Canned probabilities may
+    be given too; otherwise the label gets probability 1."""
 
     labels: dict[tuple[str, str], str] = field(default_factory=dict)
     default: str = "neutral"
+    probs: dict[tuple[str, str], NLIProbs] = field(default_factory=dict)
+
+    def probabilities(self, premise: str, hypothesis: str) -> NLIProbs:
+        if (premise, hypothesis) in self.probs:
+            return dict(self.probs[(premise, hypothesis)])
+        label = self.labels.get((premise, hypothesis), self.default)
+        return {c: float(c == label) for c in NLI_CLASSES}
 
     def label_direction(self, premise: str, hypothesis: str) -> str:
+        if (premise, hypothesis) in self.probs:
+            return argmax_label(self.probs[(premise, hypothesis)])
         return self.labels.get((premise, hypothesis), self.default)
 
 

@@ -171,13 +171,15 @@ Same 304 test sentences, same trees and calibration as 3c; only the links betwee
 the same answer are new. Run on the laptop GPU (RTX 4050) from the saved Llama answers.
 
 - 61 answers, **168 links** between sentences: 96 contradiction, 53 entailment, 15 reverse
-  entailment, 4 equivalence. 32 answer graphs had real loops.
-- **Convergence: 122 of 122 runs converged** (all 32 looped ones too), at most 76 rounds.
+  entailment, 4 equivalence. 16 of the 61 answer graphs had real loops (32 runs: 16 answers ×
+  2 calibrations).
+- **Convergence: 122 of 122 runs converged** (all 32 runs on looped graphs too), at most 76
+  rounds.
 
 | What's scored | Tree (paper) | Graph (ours) |
 |---|---|---|
-| 5-bucket table | 0.678 | **0.697** |
-| Smooth curve | **0.741** | 0.728 |
+| 5-bucket table | 0.678 | **0.696** |
+| Smooth curve | **0.741** | 0.727 |
 
 Only answers that got at least one link (231 sentences, 33 false): table 0.675 → 0.718, curve
 0.783 → 0.772.
@@ -211,8 +213,9 @@ children only.)
 
 **What this shows:**
 - Replacing a sentence's *own* score hurts steadily — that score is the main evidence.
-- Replacing only the children's scores **saves 63% of the confidence calls with no loss** in
-  the curve setting (0.741 → 0.757, within chance). Honest reading: the surrogate's guesses sit
+- Replacing only the children's scores (63% of the confidence calls) **did not lower AUROC** in
+  this retrospective test with the curve (0.741 → 0.757, within chance). No call was actually
+  skipped at run time; a live test is Phase 16. Honest reading: the surrogate's guesses sit
   near the average, so children then carry little evidence — which tells us the children's real
   Llama scores were adding little anyway (matches 3c: tree ≈ raw).
 - Only confidence calls are saved; generating premises and corrections still costs LLM calls.
@@ -232,23 +235,28 @@ AUC-PR 0.161.
 | Graph, no contradiction links (table) | 0.744 | 0.413 | **0.483** |
 
 The rule was chosen on the fit half (D35); 72 links on the test half, all 122 loopy-BP runs
-converged (10 graphs had loops).
+converged (5 answers had loops: 10 runs over the 2 calibrations).
 
-**How sure (cluster bootstrap, 2,000 resamples of whole answers):**
+**How sure (paired cluster bootstrap, 2,000 resamples of whole answers, D39):**
 
-| Comparison | Difference | 95% range | Share of resamples above 0 |
+| Comparison | Difference | 95% interval | Share of resamples above 0 |
 |---|---|---|---|
-| Graph vs tree, AUROC | +0.029 | −0.014 to +0.075 | 89% |
-| Graph vs raw, AUROC | +0.023 | −0.047 to +0.092 | 74% |
-| Graph vs tree, AUC-PR | +0.063 | −0.044 to +0.197 | 81% |
-| Graph vs raw, AUC-PR | +0.131 | −0.021 to +0.275 | 95% |
-| Tree vs raw, AUC-PR | +0.068 | −0.038 to +0.187 | 89% |
+| Graph vs tree, AUROC | +0.032 | −0.014 to +0.075 | 89% |
+| Graph vs raw, AUROC | +0.028 | −0.047 to +0.092 | 74% |
+| Graph vs tree, AUC-PR | +0.072 | −0.044 to +0.196 | 81% |
+| Graph vs raw, AUC-PR | +0.146 | −0.021 to +0.275 | 95% |
+| Tree vs raw, AUC-PR | +0.074 | −0.038 to +0.186 | 89% |
+
+*Corrected in Phase 9:* this table previously gave the bootstrap mean difference (e.g. +0.131)
+instead of the difference on the full data (+0.146). Reproduce with
+`uv run python scripts/compare_variants.py --frozen pilot-2026-12`.
 
 **What this shows:** with contradiction links removed, our answer-level graph is the best
 variant on every metric with the curve calibration. The gains point the same way throughout
-but only "graph vs raw, AUC-PR" reaches the usual 95% bar, and only just — 49 false sentences
-is a small test. Honest summary for the mentor: *a consistent improvement, suggestive but not
-yet proven on this one dataset.*
+but **every 95% interval includes zero**, so none is statistically established; "graph vs raw,
+AUC-PR" comes closest. 49 false sentences is a small test. Honest summary: *a consistent
+direction, suggestive but not established on this one dataset.* This run is now the exploratory
+pilot of the journal plan (D38).
 
 ## 3g. Loopy BP versus exact inference as loops increase (D37)
 

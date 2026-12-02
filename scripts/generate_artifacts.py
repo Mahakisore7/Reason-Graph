@@ -16,6 +16,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import json
 import subprocess
 import time
 from datetime import UTC, datetime
@@ -24,14 +25,14 @@ from typing import Any
 
 from scripts.backends import PIPELINE_VERSION, add_backend_args, make_backend
 from scripts.fit_emission_model import (
-    FelmAnswer,
+    FIT_FRACTION,
+    SPLIT_SEED,
     add_standalone_arg,
-    load_felm_science_answers,
     load_standalone,
 )
-from scripts.freeze_artifacts import answer_id, split_ids
 from src.artifacts.records import SCHEMA_VERSION, nli_to_list, tree_to_dict
 from src.artifacts.shards import ShardWriter
+from src.data import DATASET_DESCRIPTIONS, DATASETS, Answer, load_dataset, split_answers_by_id
 from src.llm.recording import RecordingLLMClient
 from src.tree.builder import build_belief_tree
 from src.tree.nli_cache import CachedNLI
@@ -45,25 +46,48 @@ def git_commit() -> str:
     return result.stdout.strip() or "unknown"
 
 
-def select_answers(answers: list[FelmAnswer], split: str) -> list[FelmAnswer]:
+def select_answers(answers: list[Answer], split: str) -> list[Answer]:
+    """The answer-level split (src.data.split_answers_by_id; identical to the pilot's split on
+    FELM-Science)."""
     if split == "all":
         return answers
-    fit_ids, test_ids = split_ids(answers)
+    fit_ids, test_ids = split_answers_by_id(answers, FIT_FRACTION, SPLIT_SEED)
     wanted = set(fit_ids if split == "fit" else test_ids)
-    return [a for a in answers if answer_id(a) in wanted]
+    return [a for a in answers if a.answer_id in wanted]
+
+
+def load_rewrites(args: argparse.Namespace, run_name: str) -> dict[str, str]:
+    """LLM stand-alone rewrites: --standalone-file if given, else (FELM-Science) the default
+    file written by scripts/decontextualize_felm.py. Rewrites shipped by the dataset itself
+    (Factcheck-Bench's human decontextualisation) are applied per answer in answer_record."""
+    if args.standalone_file:
+        data: dict[str, str] = json.loads(Path(args.standalone_file).read_text(encoding="utf-8"))[
+            "rewrites"
+        ]
+        return data
+    if args.standalone and args.dataset == "felm-science":
+        return load_standalone(args, run_name) or {}
+    if args.standalone and args.dataset.startswith("felm-"):
+        raise SystemExit(
+            f"--standalone for {args.dataset} needs --standalone-file (run "
+            f"scripts/decontextualize_felm.py --dataset {args.dataset} first)"
+        )
+    return {}
 
 
 def answer_record(
-    answer: FelmAnswer,
+    answer: Answer,
     rewrites: dict[str, str],
     llm: RecordingLLMClient,
     nli: CachedNLI,
     *,
     max_depth: int,
     max_nodes: int | None,
+    use_dataset_rewrites: bool = False,
 ) -> dict[str, Any]:
     start = time.perf_counter()
     nli.log.clear()
+    rewrites = {**answer.rewrites, **rewrites} if use_dataset_rewrites else rewrites
     labeler = NLIRelationshipLabeler(nli)
     sentences = [
         {
@@ -97,7 +121,7 @@ def answer_record(
         nli.probabilities(premise, hypothesis)
 
     return {
-        "answer_id": answer_id(answer),
+        "answer_id": answer.answer_id,
         "question": answer.question,
         "sentences": sentences,
         "trees": trees,
@@ -129,6 +153,10 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     add_backend_args(parser)
     add_standalone_arg(parser)
+    parser.add_argument("--dataset", choices=DATASETS, default="felm-science")
+    parser.add_argument(
+        "--standalone-file", default=None, help="rewrites JSON from decontextualize_felm.py"
+    )
     parser.add_argument("--split", choices=("fit", "test", "all"), default="test")
     parser.add_argument("--max-depth", type=int, default=1)
     parser.add_argument("--max-nodes", type=int, default=None)
@@ -141,13 +169,13 @@ def main() -> None:
     backend = make_backend(args)
 
     run_id = args.run_id or (
-        f"felm-science-{args.split}-{backend.run_name}-d{args.max_depth}"
+        f"{args.dataset}-{args.split}-{backend.run_name}-d{args.max_depth}"
         + ("-standalone" if args.standalone else "")
     )
     meta = {
         "run_id": run_id,
         "schema_version": SCHEMA_VERSION,
-        "dataset": "hkust-nlp/felm all.jsonl, domain=science",
+        "dataset": DATASET_DESCRIPTIONS[args.dataset],
         "split": args.split,
         "llm": backend.model,
         "confidence_method": backend.confidence_method,
@@ -158,6 +186,8 @@ def main() -> None:
         "max_nodes": args.max_nodes,
         "standalone": bool(args.standalone),
     }
+    if args.standalone_file:  # only when used, so earlier run.json files still match on resume
+        meta["standalone_file"] = Path(args.standalone_file).name
     run_dir = Path("results/shards") / run_id
     on_shard = make_uploader(args.hf_repo, run_id) if args.hf_repo else None
     writer = ShardWriter(run_dir, meta, shard_size=args.shard_size, on_shard=on_shard)
@@ -166,18 +196,24 @@ def main() -> None:
         f"git_commit={git_commit()}\n", encoding="utf-8"
     )
 
-    answers = select_answers(load_felm_science_answers(), args.split)[: args.limit]
-    rewrites = load_standalone(args, backend.run_name) or {}
+    answers = select_answers(load_dataset(args.dataset), args.split)[: args.limit]
+    rewrites = load_rewrites(args, backend.run_name)
     llm = RecordingLLMClient(backend.cached(args.stage))
     nli = CachedNLI(CrossEncoderDirectionalNLI(NLI_MODEL), Path("nli_cache"), NLI_MODEL)
 
     done = writer.completed()
     print(f"{run_id}: {len(answers)} answers, {len(done)} already in shards")
     for n, answer in enumerate(answers):
-        if answer_id(answer) in done:
+        if answer.answer_id in done:
             continue
         record = answer_record(
-            answer, rewrites, llm, nli, max_depth=args.max_depth, max_nodes=args.max_nodes
+            answer,
+            rewrites,
+            llm,
+            nli,
+            max_depth=args.max_depth,
+            max_nodes=args.max_nodes,
+            use_dataset_rewrites=bool(args.standalone),
         )
         writer.add(record)
         nodes = sum(len(t["nodes"]) for t in record["trees"] if t)

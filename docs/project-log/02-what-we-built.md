@@ -151,6 +151,25 @@ built by hand with Phase 0's code; a premise + correction tree matches a brute-f
 all 8 true/false combinations (catches a child using the wrong relationship); the threshold
 changes the verdict, never the probability; a root-only tree equals the calibrated confidence.
 
+## Phase 9 — freezing the pilot (journal plan)
+
+**In one sentence:** the FELM-Science run is frozen with hashes so every pilot number traces to a
+committed file, and comparisons now come with real confidence intervals.
+
+**What was built:**
+- `src/eval/bootstrap.py` — paired cluster bootstrap: whole answers resampled, both methods scored
+  on the same resample, difference with a 95% interval; class-empty resamples skipped and counted.
+- `src/eval/metrics.py` — Brier score and log loss added; "AUC-PR" documented as average precision.
+- `scripts/compare_variants.py` — the pilot comparison table, from `results/` or a frozen folder.
+- `scripts/freeze_artifacts.py` — copies result files into `results/frozen/<name>/` with a manifest
+  (file hashes, commit, FELM hash, fit/test answer IDs, cache digest, known gaps).
+- `.gitattributes` — frozen files stored byte-exact, so hashes survive a Windows checkout.
+
+**How we know it's right:** paired resampling gives exactly +0.1 everywhere when one scorer is the
+other plus 0.1 (an unpaired bootstrap would not); identical scorers give [0, 0]; class-empty
+resamples are counted; the fit/test answer IDs are disjoint and cover all 123 answers; a fresh
+clone reproduces every manifest hash.
+
 ## Not built yet
 
 - Review deck and final report (Phases 6, 8); optional: depth-2 trees, the other two datasets

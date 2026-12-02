@@ -57,10 +57,13 @@ We then make two contributions:
 
 On 304 held-out sentences (49 false), our answer graph reaches **AUROC 0.773 and AUC-PR 0.475**,
 against 0.745 / 0.329 for the LLM's raw confidence and 0.741 / 0.403 for our BTProp
-reproduction. Loopy BP converged on all 122 graphs. The surrogate replaces **63% of confidence
-calls with no loss in AUROC**. With only 49 false test sentences, one gain clears a 95% cluster
-bootstrap (graph vs. raw, AUC-PR) and the others are consistent but not yet significant; we
-report all of them.
+reproduction. Loopy BP converged on all 122 runs. In a retrospective test, replacing all 508
+child-node confidences (63% of confidence calls) with surrogate guesses did not lower AUROC
+(0.741 → 0.757, within noise). With only 49 false test sentences, **no gain is statistically
+established**: every paired 95% interval includes zero (the closest, graph vs. raw AUC-PR, is
++0.146 with interval −0.021 to +0.275). These numbers are the exploratory pilot of the journal
+plan ([docs/phases/journal-plan.md](docs/phases/journal-plan.md)), frozen in
+[results/frozen/pilot-2026-12/](results/frozen/pilot-2026-12/).
 
 ![Headline results](docs/figures/results_metrics.png)
 
@@ -369,12 +372,14 @@ for traits…"* → *"Genes code for traits…"*.
 ### 5.4 Metrics and statistics (D36)
 
 - **AUROC** — probability a random true sentence scores above a random false one.
-- **AUC-PR** — average precision for retrieving false sentences (score $= 1 - P(\text{true})$);
-  random = 0.161 here.
+- **AUC-PR** — average precision (AP) for retrieving false sentences (score $= 1 - P(\text{true})$);
+  random = 0.161 here. It is sklearn's step-wise average precision, not a trapezoidal area.
 - **F1** — the cut-off is **cross-fitted**: answers split into 5 groups, each classified with the
   cut-off that maximises F1 on the other 4. No sentence helps choose its own cut-off.
-- **Uncertainty** — cluster bootstrap: whole answers resampled with replacement, 2,000 times;
-  we report the mean difference, 95% interval and share of resamples above zero.
+- **Uncertainty** — paired cluster bootstrap (`src/eval/bootstrap.py`, D39): whole answers
+  resampled with replacement, 2,000 times, both methods scored on the same resample. We report
+  the difference on the full data and its percentile 95% interval; the share of resamples above
+  zero is a secondary column only.
 
 ---
 
@@ -446,14 +451,21 @@ AUROC equals SelfCheckGPT's (77.8).
 
 ### 6.3 How sure we are (cluster bootstrap, 2,000 resamples of whole answers)
 
-| Comparison | Metric | Mean difference | 95% interval | Resamples > 0 |
+From `uv run python scripts/compare_variants.py --frozen pilot-2026-12` (curve calibration;
+"graph" = no-contradiction links). Every interval includes zero.
+
+| Comparison | Metric | Difference | 95% interval | Resamples > 0 |
 |---|---|---|---|---|
-| Tree − raw | AUROC | −0.004 | −0.05 to +0.04 | — |
-| Tree − raw | AUC-PR | +0.068 | −0.038 to +0.187 | 89% |
-| Graph − tree | AUROC | +0.029 | −0.014 to +0.075 | 89% |
-| Graph − raw | AUROC | +0.023 | −0.047 to +0.092 | 74% |
-| Graph − tree | AUC-PR | +0.063 | −0.044 to +0.197 | 81% |
-| **Graph − raw** | **AUC-PR** | **+0.131** | **−0.021 to +0.275** | **95%** |
+| Tree − raw | AUROC | −0.004 | −0.059 to +0.048 | 42% |
+| Tree − raw | AUC-PR | +0.074 | −0.038 to +0.186 | 89% |
+| Graph − tree | AUROC | +0.032 | −0.014 to +0.075 | 89% |
+| Graph − raw | AUROC | +0.028 | −0.047 to +0.092 | 74% |
+| Graph − tree | AUC-PR | +0.072 | −0.044 to +0.196 | 81% |
+| Graph − raw | AUC-PR | +0.146 | −0.021 to +0.275 | 95% |
+
+Earlier versions of this table gave the bootstrap mean difference instead of the difference on
+the full data, which is why some values changed (e.g. +0.131 → +0.146); intervals are unchanged
+within rounding.
 
 ### 6.4 How the numbers moved
 
@@ -473,7 +485,7 @@ AUROC equals SelfCheckGPT's (77.8).
 |---|---|
 | Answer graphs scored (61 answers × 2 calibrations) | 122 |
 | Converged (largest message change < 1e-6) | **122 (100%)** |
-| Graphs with real cycles | 10 (all converged) |
+| Runs on graphs with real cycles | 10 = 5 answers × 2 calibrations (all converged) |
 | Rounds needed | median ≈ 24, max 76 |
 | Cross links kept (test half) | 72: 53 entailment, 15 reverse entailment, 4 equivalence; in 31 of 61 answers |
 

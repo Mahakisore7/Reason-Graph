@@ -313,3 +313,38 @@ enough to afford. Details in [04-dataset-felm-science.md](04-dataset-felm-scienc
   loop-free, where BP is exact; only 5 contain a cycle. Our graph gains therefore come mostly from
   linking sentences, not from the loopy part — loopy BP matters for the minority with cycles, and
   would matter more on denser graphs, where this study shows its error is large.
+
+## Journal plan — Phase 9 (docs/phases/journal-plan.md)
+
+**D38. The FELM-Science / Llama-3-8B run becomes the frozen exploratory pilot.**
+- *What:* the result files behind every pilot number are frozen in
+  `results/frozen/pilot-2026-12/` with a manifest (SHA-256 per file, code commit, FELM file hash,
+  fit/test answer IDs, digest of the 8,254-file LLM cache, known gaps). `.gitattributes` keeps
+  them byte-exact so the hashes hold on any clone.
+- *Why:* the original `results/` were lost once and recovered from a copy; numbers in a paper must
+  trace to committed evidence. The test half has been looked at more than once (D28), so it can
+  no longer back a final claim: final claims come from locked-protocol runs on unseen data
+  (Phase 15).
+- *Cost:* FELM-Science numbers in the paper carry a "development data" disclosure.
+
+**D39. AP is the primary metric; comparisons use a paired cluster bootstrap with intervals.**
+- *What:* `src/eval/bootstrap.py` resamples whole answers, scores both methods on the same
+  resample, and reports the difference on the full data with a percentile 95% interval.
+  Class-empty resamples are skipped and counted. "AUC-PR" is sklearn's average precision; the
+  paper calls it AP. Brier score and log loss join the metrics for probability quality.
+- *Why:* earlier tables reported the bootstrap mean difference and the share of resamples above
+  zero, which reads as stronger evidence than it is. Corrected values: graph − raw AP +0.146
+  (−0.021 to +0.275), graph − tree AP +0.072 (−0.044 to +0.196), tree − raw AP +0.074
+  (−0.038 to +0.186). Every interval includes zero.
+- *Also corrected:* cycle counts were runs, not answers — all links: 16 cyclic answers (32 runs);
+  no-contradiction: 5 cyclic answers (10 runs). The surrogate result is retrospective: no call was
+  skipped at run time.
+
+**D40. Adopt the journal plan (Phases 9–19).**
+- *What:* continue with the same tools, git workflow and decision log; each phase has a doc,
+  branches, a gate and a Definition of Done.
+- *Why:* the pilot does not beat BTProp like-for-like, its gains are within noise, loopy BP is
+  barely exercised, baselines are copied, and the evaluation is one dataset and one model. The
+  plan addresses each of these (P1–P12) and defines fallbacks if a gate fails.
+- *Open items:* write access for the second author's GitHub account; private artifact store;
+  permission from the BTProp authors to reuse their prompts (email not yet sent).

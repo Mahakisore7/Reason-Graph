@@ -15,6 +15,7 @@ so it can be read before a mentor review or used to explain the project to someo
 | [05-results.md](05-results.md) | Numbers so far, what they do and don't show, known weaknesses |
 | [06-glossary.md](06-glossary.md) | Short definitions of every technical term used here |
 | [07-running-on-kaggle.md](07-running-on-kaggle.md) | Step-by-step: running the Llama-3-8B reproduction on Kaggle's free GPUs |
+| [08-draft-corrections.md](08-draft-corrections.md) | Errors and overstatements in the paper draft, with the corrected values |
 
 ## Status at a glance
 
@@ -25,7 +26,8 @@ so it can be read before a mentor review or used to explain the project to someo
 | 2 | Belief-tree construction + first real evaluation on FELM-Science | First Llama run: tree lowered AUROC (0.670 → 0.588) — our trees weren't the paper's. Rebuilt with the paper's own method (D29) + stand-alone sentences (D30); Kaggle run pending |
 | 3 | Our novelty 1: one graph per answer + loopy belief propagation | Done. With contradiction links dropped (chosen on fit half): AUROC 0.773 vs tree 0.741 — results 3f |
 | 5 | Whole method in one call: `verify_statement`, `verify_answer`, demo script | Done |
-| 4 | Our novelty 2: cheap surrogate confidence scorer | Done. Children-only delegation saves 63% of confidence calls with no AUROC loss — results 3e |
+| 4 | Our novelty 2: cheap surrogate confidence scorer | Done. Retrospectively, replacing all child confidences (63% of calls) did not lower AUROC — results 3e |
+| 9 | Journal plan: pilot frozen, paired intervals, docs corrected | Done on branches `phase-9/*` — results/frozen/pilot-2026-12, D38–D40 |
 
 ## Open items
 

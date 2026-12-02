@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -35,19 +35,36 @@ class CachingLLMClient:
     inner: LLMClient
     cache_dir: Path
     model_tag: str = "default"
+    # Token counts and seconds of the last call, if the inner client reports them; replayed
+    # from the cache entry on a hit (older entries have none). last_cached: answered from disk?
+    last_usage: dict[str, Any] | None = field(default=None, init=False)
+    last_cached: bool | None = field(default=None, init=False)
 
     def __post_init__(self) -> None:
         self.cache_dir.mkdir(parents=True, exist_ok=True)
+
+    def _hit(self, path: Path) -> dict[str, Any] | None:
+        if not path.exists():
+            return None
+        cached: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+        self.last_usage = cached.get("usage")
+        self.last_cached = True
+        return cached
+
+    def _miss_usage(self) -> dict[str, Any] | None:
+        self.last_usage = getattr(self.inner, "last_usage", None)
+        self.last_cached = False
+        return self.last_usage
 
     def complete(self, prompt: str, *, max_tokens: int = 512, temperature: float = 0.0) -> str:
         key = _hash_key(self.model_tag, "complete", prompt, max_tokens, temperature)
         path = self.cache_dir / f"{key}.json"
 
-        if path.exists():
-            cached: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+        if (cached := self._hit(path)) is not None:
             return str(cached["result"])
 
         result = self.inner.complete(prompt, max_tokens=max_tokens, temperature=temperature)
+        usage = self._miss_usage()
         path.write_text(
             json.dumps(
                 {
@@ -56,6 +73,7 @@ class CachingLLMClient:
                     "max_tokens": max_tokens,
                     "temperature": temperature,
                     "result": result,
+                    "usage": usage,
                 }
             ),
             encoding="utf-8",
@@ -68,13 +86,13 @@ class CachingLLMClient:
         key = _hash_key(self.model_tag, "complete_samples", prompt, n, max_tokens, temperature)
         path = self.cache_dir / f"{key}.json"
 
-        if path.exists():
-            cached: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+        if (cached := self._hit(path)) is not None:
             return [str(s) for s in cached["result"]]
 
         result = self.inner.complete_samples(
             prompt, n, max_tokens=max_tokens, temperature=temperature
         )
+        usage = self._miss_usage()
         path.write_text(
             json.dumps(
                 {
@@ -84,6 +102,7 @@ class CachingLLMClient:
                     "max_tokens": max_tokens,
                     "temperature": temperature,
                     "result": result,
+                    "usage": usage,
                 }
             ),
             encoding="utf-8",
@@ -94,17 +113,18 @@ class CachingLLMClient:
         key = _hash_key(self.model_tag, "true_false_confidence", statement)
         path = self.cache_dir / f"{key}.json"
 
-        if path.exists():
-            cached: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+        if (cached := self._hit(path)) is not None:
             return float(cached["result"])
 
         result = self.inner.true_false_confidence(statement)
+        usage = self._miss_usage()
         path.write_text(
             json.dumps(
                 {
                     "method": "true_false_confidence",
                     "statement": statement,
                     "result": result,
+                    "usage": usage,
                 }
             ),
             encoding="utf-8",

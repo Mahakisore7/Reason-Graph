@@ -21,7 +21,6 @@ import argparse
 import json
 import math
 import random
-import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -29,6 +28,7 @@ from huggingface_hub import hf_hub_download
 from sklearn.linear_model import LogisticRegression
 
 from scripts.backends import add_backend_args, make_backend
+from src.data.felm import is_claim
 from src.inference.hmt import LogisticEmission
 
 # Same 5 bins (4 edges) as the official repo's configs/hmm.yaml, so our numbers stay
@@ -58,22 +58,7 @@ class FelmAnswer:
 
 FIT_FRACTION = 0.5
 SPLIT_SEED = 42
-# FELM's segmenter sometimes emits non-claims as their own segment -- bare list numbers
-# ("2."), filler ("Sure!", "Regenerate response"), single list items ("Mud."). On inspection
-# all 64 segments under 4 words are like this, all labelled true; real claims start at ~5
-# words ("This is known as unihemispheric sleep.").
-MIN_WORDS = 4
-# List openers: "Sure, here are some papers on summarization:\n\n1." -- an intro plus the first
-# list number, not a claim. All 14 in the data are labelled true; the LLM rightly rates them as
-# not-true, which taught the calibration table that low confidence means true. Some segments
-# contain a literal backslash-n instead of a real newline, so both are matched. A line break
-# before the number is required, so "The ratio is 3:1." is not mistaken for one.
-_LIST_OPENER = re.compile(r":[ \t]*(\n|\\n)(\s|\\n)*\d+[.)]?\s*$")
-
-
-def is_claim(segment: str) -> bool:
-    """False for segments that aren't checkable statements: too short, or a list opener."""
-    return len(segment.split()) >= MIN_WORDS and not _LIST_OPENER.search(segment)
+# Cleaning rules (MIN_WORDS, list openers) live in src/data/felm.py, shared by every dataset.
 
 
 def fit_logistic(confidences: list[float], labels: list[bool]) -> LogisticEmission:

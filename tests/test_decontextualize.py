@@ -34,3 +34,13 @@ def test_rewrite_must_entail_the_original() -> None:
     assert keep_if_faithful(good, ORIGINAL, nli) == good
     assert keep_if_faithful(dropped, ORIGINAL, nli) == ORIGINAL
     assert keep_if_faithful(ORIGINAL, ORIGINAL, nli) == ORIGINAL
+
+
+def test_output_path_keeps_the_felm_science_name() -> None:
+    from scripts.decontextualize_felm import output_path
+    from scripts.fit_emission_model import standalone_path
+
+    assert output_path("felm-science", "m") == standalone_path("m")
+    assert (
+        str(output_path("felm-wk", "m")).replace("\\", "/") == "results/felm_wk_standalone_m.json"
+    )

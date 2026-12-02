@@ -12,18 +12,22 @@ that made the segment false) or swaps in a different sentence is rejected, and t
 kept instead.
 
 Writes results/felm_science_standalone_<model>.json; pass --standalone to the fit and
-evaluation scripts to use it.
+evaluation scripts to use it. With --dataset (Phase 15) other benchmarks are rewritten the same
+way into results/<dataset>_standalone_<model>.json; pass that file to
+scripts/generate_artifacts.py with --standalone-file.
 
-Usage: python scripts/decontextualize_felm.py --backend hf [--model NAME]
+Usage: python scripts/decontextualize_felm.py --backend hf [--model NAME] [--dataset NAME]
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+from pathlib import Path
 
 from scripts.backends import add_backend_args, make_backend
-from scripts.fit_emission_model import load_felm_science_answers, standalone_path
+from scripts.fit_emission_model import standalone_path
+from src.data import DATASETS, load_dataset
 from src.llm.prompts import decontextualize_prompt
 from src.tree.nli_labeler import CrossEncoderDirectionalNLI, DirectionalNLI
 
@@ -47,18 +51,26 @@ def keep_if_faithful(rewritten: str, original: str, nli: DirectionalNLI) -> str:
     return original
 
 
+def output_path(dataset: str, run_name: str) -> Path:
+    """FELM-Science keeps its original file name, which the existing scripts read."""
+    if dataset == "felm-science":
+        return standalone_path(run_name)
+    return Path(f"results/{dataset.replace('-', '_')}_standalone_{run_name}.json")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     add_backend_args(parser)
     parser.add_argument(
         "--limit", type=int, default=None, help="only the first N answers (smoke test)"
     )
+    parser.add_argument("--dataset", choices=DATASETS, default="felm-science")
     args = parser.parse_args()
     backend = make_backend(args)
     llm = backend.cached("standalone")
     print(f"LLM: {backend.model}")
 
-    answers = load_felm_science_answers()[: args.limit]
+    answers = load_dataset(args.dataset)[: args.limit]
     total = sum(len(a.segments) for a in answers)
     nli = CrossEncoderDirectionalNLI()
     rewrites: dict[str, str] = {}
@@ -83,7 +95,7 @@ def main() -> None:
     for original, rewritten in list(changed.items())[:15]:
         print(f"  - {original}\n    -> {rewritten}")
 
-    out_path = standalone_path(backend.run_name)
+    out_path = output_path(args.dataset, backend.run_name)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(
         json.dumps(

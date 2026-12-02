@@ -392,3 +392,47 @@ enough to afford. Details in [04-dataset-felm-science.md](04-dataset-felm-scienc
 - *Deviations:* samples come from the verifier, not the original generator (ChatGPT); 10 samples
   instead of 20. F1 is cross-fitted for every method; oracle-threshold F1 is reported separately
   only to compare with printed numbers.
+
+## Journal plan — measurements and gate outcomes (pilot)
+
+**D41. Compute measured on Kaggle (R1).**
+- *Measured* (2× T4, Hugging Face `generate`, Llama-3-8B, 5 answers / 27 sentences): depth 1 has
+  4.0 nodes per sentence, depth 2 has 11.3 (no tree hit the 30-node cap). New calls cost about
+  3.5 s (`complete`), 11 s (`complete_samples`) and 0.2 s (confidence); sampling and generation
+  are 97% of the time, at about 20 generated tokens/s.
+- *Estimates:* about 7.6 min per answer at depth 2 without cache, 2.3 min at depth 1.
+  FELM-Science at depth 2 (R2) ≈ 13–14 GPU-hours; held-out sets (270 answers) ≈ 34 h per verifier
+  at depth 2, ≈ 10 h at depth 1; baseline sampling ≈ 10 h per verifier.
+
+**D42. R2 = all of FELM-Science at depth 2.**
+- *Why:* matches BTProp's depth, and gives full-tree development data for the fit half, which
+  the pilot never had (D48). Running on Kaggle with live upload and resume.
+
+**D43. Generation backend stays Hugging Face for now.**
+- *Why:* it is the path the pilot and R2 use; a backend change mid-study would confound results.
+  A batched-generation / vLLM speed test, with an output parity check, is deferred until after
+  R2 and only matters if the full depth-2 grid is chosen (see D49).
+
+**D44. Phase 11 gate: the pilot graph gain is not evidence propagation along NLI links.**
+- *Evidence (05-results §3h):* shuffled links of the same kind match the real ones; removing the
+  coupling removes the gain; reversing link direction hurts (all links: −0.102 AP, interval
+  excludes 0).
+- *Consequence:* the hypothesis changes before scaling, as the gate prescribed. Any graph result
+  must now beat shuffled links and plain answer-level pooling; the answer-pooling control was
+  added to the Phase 12 comparison.
+
+**D49. Phase 12 gate (pilot): not passed.**
+- *Evidence:* order-invariant soft factors with strengths fitted on the fit half score AP 0.386
+  vs 0.403 for trees and 0.475 for the old order-dependent tables, and equal their own
+  no-coupling control. Fitted contradiction strength is 0.
+- *Caveat:* strengths were fitted on root-only fit-half graphs (no fit-half trees exist yet); the
+  R2 depth-2 run provides full development data to re-check before the protocol is locked.
+- *Consequence:* the evidence currently supports the analysis-paper path in plan §7, not a
+  method-beats-BTProp claim. The choice of paper is the team's (pending).
+
+**D52. Phase 13 gate (pilot): not passed.**
+- *Evidence:* on the 74 sentences with samples, five-sample discrete entropy is at chance (AUROC
+  0.478) and fusing it with P(True) lowers AP. Consistent with BTProp's own 52.5 AUROC for
+  semantic uncertainty on FELM-Science.
+- *Consequence:* entropy stays as a reported negative ablation; no GPU budget goes to
+  full-coverage sampling for it. The matched semantic-entropy baseline (Phase 14) still runs.

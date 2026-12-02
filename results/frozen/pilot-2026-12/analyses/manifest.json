@@ -1,0 +1,26 @@
+{
+  "created": "2026-12-02",
+  "inputs": "results/shards/felm-science-test-meta-llama-3-8b-instruct-d1-standalone (replay matches pilot-2026-12 exactly) and the fit half (root confidences)",
+  "files": [
+    {
+      "path": "fusion_ablation_felm-science-test-meta-llama-3-8b-instruct-d1-standalone.json",
+      "sha256": "6080432469cd485ac5c10e3afb7639c6f32cf6c883e8bdfb73e3dca775e02f30",
+      "bytes": 6522
+    },
+    {
+      "path": "graph_controls_felm-science-test-meta-llama-3-8b-instruct-d1-standalone.json",
+      "sha256": "5c347fc486221fe77fde5d66d61814391a3da0c71d1f9cd9caee08ee6794ed6c",
+      "bytes": 32544
+    },
+    {
+      "path": "link_factor_comparison_felm-science-test-meta-llama-3-8b-instruct-d1-standalone.json",
+      "sha256": "70710b04b5fa0487912cbf899b6b9df1c1738cd90d61d0f322f2c1afa9ded81d",
+      "bytes": 79965
+    },
+    {
+      "path": "link_strengths_fit-meta-llama-3-8b-instruct-standalone.json",
+      "sha256": "ce77754142a02584537bffa4d4ab76fd331da559553c87a54ab8650a112424b5",
+      "bytes": 738
+    }
+  ]
+}

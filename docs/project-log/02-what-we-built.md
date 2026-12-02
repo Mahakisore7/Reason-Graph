@@ -170,6 +170,88 @@ other plus 0.1 (an unpaired bootstrap would not); identical scorers give [0, 0];
 resamples are counted; the fit/test answer IDs are disjoint and cover all 123 answers; a fresh
 clone reproduces every manifest hash.
 
+## Phase 10 — generate once, score many times
+
+**In one sentence:** one GPU run per dataset and model now saves everything later experiments
+need, and all scoring replays it on a CPU.
+
+**What was built:**
+- `src/tree/nli_labeler.py`, `src/tree/nli_cache.py` — NLI class probabilities (labels are their
+  argmax, so nothing changed), a disk cache that logs every pair, and `ReplayNLI`, which refuses
+  anything not saved.
+- `src/llm/recording.py` — every LLM call recorded (prompt, result, seconds, tokens, cache hit);
+  `build_belief_tree` attaches the calls made while expanding a node to that node, so sampled
+  answers are kept. Optional node cap for depth 2.
+- `src/artifacts/` — one record per answer (sentences, trees, NLI for every tree edge and both
+  directions of every sentence pair), atomic checksummed shards that resume after a kill and can
+  upload each shard as it is written.
+- `scripts/generate_artifacts.py`, `scripts/replay_from_shards.py`, `scripts/run_summary.py`,
+  `notebooks/kaggle_generate_v2.ipynb`.
+
+**How we know it's right:** shard tests (resume equals an uninterrupted run, tampering detected,
+runs cannot mix). End to end: the pilot test half was regenerated offline from `llm_cache/`, then
+replayed from shards; every tree and graph score of all 304 sentences equals the frozen pilot
+exactly, with the same 168 / 72 links and 16 / 5 cyclic answers.
+
+## Phase 11 — graph diagnostics
+
+`src/inference/exact.py` gives exact answers by enumeration and collapses each belief tree into one
+exact factor on its root, so answer graphs with root-only links can be solved exactly.
+`src/inference/controls.py` builds control versions of an answer's links: shuffled within the
+answer (each sentence keeps its link count and labels), reversed, cut to a forest, replaced by
+their one-sided effects, plus duplicated sentences and label noise. `scripts/graph_controls.py`
+runs them all from shards next to the real graph and exact inference, with paired intervals
+against the trees. For the human audit, `docs/annotation-guidelines.md` defines the labels,
+`scripts/sample_audit.py` writes blind sheets with separate keys, and
+`scripts/audit_agreement.py` reports Cohen's kappa, NLI precision per relation and rewrite
+label-change rates. Checked by hand-computed values (0.275 entailment bias, kappa 0.4) and an
+end-to-end run on synthetic shards.
+
+## Phase 12 — reliability-aware link factors
+
+`src/inference/link_factors.py` replaces conditional link tables with order-invariant
+compatibility potentials: each relation penalises only the assignments it forbids, by
+e^(-λ). `src/tree/relation_distribution.py` maps both NLI directions to a distribution over
+relations (D47), optionally temperature-calibrated on human-labelled pairs.
+`build_soft_answer_graph` in `src/pipeline.py` uses them for cross-sentence links only.
+`scripts/fit_link_strengths.py` fits three strengths by exact conditional likelihood on
+root-collapsed development graphs (L2 toward weak propagation, chosen by grouped CV; D48), and
+`scripts/compare_link_factors.py` produces the comparison incl. unary-only and
+independent-fusion controls. Tests: neutral links change nothing; swapping endpoints and
+direction leaves every marginal the same; hand values 0.3442 / 0.6558; known strengths are
+recovered from synthetic answers.
+
+## Phase 13 — semantic uncertainty
+
+`src/uncertainty/semantic_entropy.py` groups the correction step's sampled answers into meaning
+clusters by question-conditioned bidirectional entailment and measures their spread as discrete
+semantic entropy (D50). `scripts/se_coverage.py` reports which sentences have samples (pilot test
+half: 74 of 304, of which 12 of 49 false, so pilot results are descriptive only).
+`src/uncertainty/emission.py` and `scripts/fusion_ablation.py` compare P(True), entropy, their
+logistic fusion, the graph, the graph with an entropy observation, and a reuse control, all on the
+same sentences (D51). `docs/error-type-rubric.md` defines the error-type labels. Checked against
+hand values (0, ln 5, 0.6730).
+
+## Phase 14 — baselines run by us
+
+`src/baselines/selfcheck.py` scores SelfCheckGPT-NLI (P(true) = 1 - mean over sampled responses
+of contradiction / (contradiction + entailment)) and its prompt variant.
+`scripts/generate_baseline_samples.py` saves, as shards, 10 verifier responses per question with
+NLI for every (response, sentence) pair, plus claim questions with 10 answers each for the
+semantic-entropy baseline. `scripts/score_baselines.py` scores them aligned sentence by sentence
+with the main run, cross-fitted F1 for every method, oracle-threshold F1 kept apart (D53).
+`docs/baselines.md` records protocols and deviations.
+
+## Phase 15 — datasets and a second verifier (code)
+
+`src/data/` loads FELM-Science (the same 62 / 61 answer split as the pilot, checked against the
+frozen manifest), FELM world knowledge (178 answers, 140 false segments) and Factcheck-Bench
+(92 answers, 129 false sentences; claim labels available separately), split by answer and
+question. `docs/datasets.md` records roles, licences and open protocol questions.
+`generate_artifacts.py --dataset` runs any of them. `HuggingFaceClient` supports
+Qwen2.5-7B-Instruct (all True/False variants are single tokens); `scripts/verifier_parity.py`
+checks it on a GPU.
+
 ## Not built yet
 
 - Review deck and final report (Phases 6, 8); optional: depth-2 trees, the other two datasets

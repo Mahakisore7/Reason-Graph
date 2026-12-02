@@ -71,3 +71,20 @@ It can only **read** this one repo, and it expires. Never paste it into a notebo
 
 - Step 5 prints how many segments were rewritten, how many rewrites the safety check rejected, and
   15 examples. Skim them: each rewrite should say the same thing as the original, only clearer.
+
+## Generation v2 — complete artifacts, uploaded as you go (Phase 10)
+
+`notebooks/kaggle_generate_v2.ipynb` replaces the old run for all new generation. It saves
+trees, every LLM call (with sampled answers, tokens and seconds) and NLI class probabilities as
+checksummed shards (`scripts/generate_artifacts.py`), and uploads each shard to a private
+Hugging Face dataset as soon as it is written. If a session dies, run the notebook again: it
+downloads the finished shards and continues.
+
+1. Create a Hugging Face access token with write scope; add it as the Kaggle secret `HF_TOKEN`.
+2. Set `HF_REPO` in the first cell to `<your-username>/reason-graph-artifacts`.
+3. Optional: attach the pilot `llm_cache.zip` as a dataset so depth-1 calls replay from cache.
+4. GPU T4 ×2, Internet on, *Run All* with `RUN_FULL = False` (R1: 5 answers at depth 1 and 2,
+   about 30–60 minutes). Send back `r1_summary.txt`; it sizes the full grid (D41–D43).
+5. Then `RUN_FULL = True` for R2 (all FELM-Science answers at depth 2). Rerun after any timeout.
+
+On a laptop, `python scripts/run_summary.py results/shards/<run_id>` prints the same cost summary.

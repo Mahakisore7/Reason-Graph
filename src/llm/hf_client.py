@@ -8,8 +8,9 @@ money; running the weights directly gives them to us exactly. Meant for a GPU ma
 
 from __future__ import annotations
 
+import time
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import cached_property
 from typing import Any
 
@@ -45,6 +46,8 @@ class HuggingFaceClient:
 
     model_name: str = DEFAULT_MODEL
     device_map: str | None = "auto"
+    # Prompt/completion tokens and seconds of the last call (read by CachingLLMClient).
+    last_usage: dict[str, Any] | None = field(default=None, init=False)
 
     @cached_property
     def _tokenizer(self) -> Any:
@@ -96,6 +99,7 @@ class HuggingFaceClient:
     def _generate(self, prompt: str, n: int, max_tokens: int, temperature: float) -> list[str]:
         import torch
 
+        start = time.perf_counter()
         input_ids = self._chat_input_ids([{"role": "user", "content": prompt}])
         sampling: dict[str, Any] = (
             {"do_sample": True, "temperature": temperature, "num_return_sequences": n}
@@ -110,10 +114,16 @@ class HuggingFaceClient:
                 pad_token_id=self._tokenizer.eos_token_id,
                 **sampling,
             )
+        new_tokens = [row[input_ids.shape[1] :] for row in output]
         texts = [
-            str(self._tokenizer.decode(row[input_ids.shape[1] :], skip_special_tokens=True)).strip()
-            for row in output
+            str(self._tokenizer.decode(row, skip_special_tokens=True)).strip() for row in new_tokens
         ]
+        pad = self._tokenizer.eos_token_id
+        self.last_usage = {
+            "prompt_tokens": int(input_ids.shape[1]),
+            "completion_tokens": sum(int((row != pad).sum()) for row in new_tokens),
+            "seconds": time.perf_counter() - start,
+        }
         # Greedy decoding gives the same text every time, so n copies of one answer.
         return texts if temperature > 0 else texts * n
 
@@ -130,9 +140,15 @@ class HuggingFaceClient:
     def true_false_confidence(self, statement: str) -> float:
         import torch
 
+        start = time.perf_counter()
         input_ids = self._chat_input_ids(llama_confidence_messages(statement))
         with torch.no_grad():
             logits = self._model(input_ids).logits[0, -1]
+        self.last_usage = {
+            "prompt_tokens": int(input_ids.shape[1]),
+            "completion_tokens": 0,
+            "seconds": time.perf_counter() - start,
+        }
         probs = torch.softmax(logits.float(), dim=-1).tolist()
         true_ids, false_ids = self._true_false_ids
         return true_probability(probs, true_ids, false_ids)

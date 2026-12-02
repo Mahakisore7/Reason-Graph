@@ -9,6 +9,11 @@
    premises and 5 corrections are kept; a correction identical to its parent is skipped.
 4. Decomposition and premise children get an LLM confidence and can be expanded further;
    corrections are leaves with confidence fixed at 1.0 (they carry a separate emission model).
+
+With a RecordingLLMClient, every LLM call made while expanding a node (including the sampled
+premise lists and correction answers, and the children's confidence calls) is attached to that
+node as `calls`; the root also gets its own confidence call. `max_nodes` caps a tree (depth 2 can
+grow large); when it binds, the tree is marked `truncated`.
 """
 
 from __future__ import annotations
@@ -16,8 +21,10 @@ from __future__ import annotations
 from collections import deque
 from dataclasses import dataclass, field
 from itertools import count
+from typing import Protocol
 
 from src.llm.base import LLMClient
+from src.llm.recording import CallRecord, RecordingLLMClient
 from src.tree.relationships import Relationship, RelationshipLabeler
 from src.tree.strategies import (
     correction_strategy,
@@ -31,6 +38,10 @@ MAX_PREMISES = 3
 MAX_CORRECTIONS = 5
 
 
+class _AddChildren(Protocol):
+    def __call__(self, statements: list[str], strategy: str, limit: int) -> None: ...
+
+
 @dataclass
 class RawNode:
     node_id: str
@@ -40,6 +51,7 @@ class RawNode:
     relationship_to_parent: Relationship | None
     strategy: str  # "root" | "decomposition" | "premise" | "correction"
     children: list[str] = field(default_factory=list)
+    calls: list[CallRecord] = field(default_factory=list)
 
 
 @dataclass
@@ -49,6 +61,7 @@ class RawBeliefTree:
 
     nodes: dict[str, RawNode]
     root_id: str
+    truncated: bool = False
 
 
 def build_belief_tree(
@@ -57,10 +70,14 @@ def build_belief_tree(
     root_statement: str,
     *,
     max_depth: int = 1,
+    max_nodes: int | None = None,
 ) -> RawBeliefTree:
     """Builds the tree breadth-first from root_statement, expanding nodes above max_depth."""
     next_id = (f"n{i}" for i in count())
+    recorder = llm if isinstance(llm, RecordingLLMClient) else None
+    truncated = False
 
+    root_mark = recorder.mark() if recorder else 0
     root_id = next(next_id)
     nodes: dict[str, RawNode] = {
         root_id: RawNode(
@@ -72,6 +89,8 @@ def build_belief_tree(
             strategy="root",
         )
     }
+    if recorder:
+        nodes[root_id].calls.extend(recorder.since(root_mark))
 
     queue: deque[tuple[str, int]] = deque([(root_id, 0)])
     while queue:
@@ -79,6 +98,7 @@ def build_belief_tree(
         parent = nodes[node_id]
         if depth >= max_depth or parent.strategy == "correction":
             continue
+        mark = recorder.mark() if recorder else 0
 
         def add_children(
             statements: list[str],
@@ -88,9 +108,13 @@ def build_belief_tree(
             parent: RawNode = parent,
             depth: int = depth,
         ) -> None:
+            nonlocal truncated
             added = 0
             for statement in statements:
                 if added == limit:
+                    break
+                if max_nodes is not None and len(nodes) >= max_nodes:
+                    truncated = True
                     break
                 if strategy == "correction" and statement == parent.statement:
                     continue
@@ -112,20 +136,24 @@ def build_belief_tree(
                 queue.append((child_id, depth + 1))
                 added += 1
 
-        if parent.strategy == "root":
-            claims = decomposition_strategy(llm, parent.statement)
-            if is_no_claims(claims):
-                continue
-            if len(claims) > 1:
-                add_children(claims, "decomposition", limit=len(claims))
-                continue
+        _expand(llm, parent, add_children)
+        if recorder:
+            parent.calls.extend(recorder.since(mark))
 
-        for strategy in select_strategies(llm, parent.statement):
-            if strategy == "premises":
-                add_children(premises_strategy(llm, parent.statement), "premise", MAX_PREMISES)
-            else:
-                add_children(
-                    correction_strategy(llm, parent.statement), "correction", MAX_CORRECTIONS
-                )
+    return RawBeliefTree(nodes=nodes, root_id=root_id, truncated=truncated)
 
-    return RawBeliefTree(nodes=nodes, root_id=root_id)
+
+def _expand(llm: LLMClient, parent: RawNode, add_children: _AddChildren) -> None:
+    if parent.strategy == "root":
+        claims = decomposition_strategy(llm, parent.statement)
+        if is_no_claims(claims):
+            return
+        if len(claims) > 1:
+            add_children(claims, "decomposition", len(claims))
+            return
+
+    for strategy in select_strategies(llm, parent.statement):
+        if strategy == "premises":
+            add_children(premises_strategy(llm, parent.statement), "premise", MAX_PREMISES)
+        else:
+            add_children(correction_strategy(llm, parent.statement), "correction", MAX_CORRECTIONS)

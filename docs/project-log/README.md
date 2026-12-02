@@ -27,7 +27,10 @@ so it can be read before a mentor review or used to explain the project to someo
 | 3 | Our novelty 1: one graph per answer + loopy belief propagation | Done. With contradiction links dropped (chosen on fit half): AUROC 0.773 vs tree 0.741 — results 3f |
 | 5 | Whole method in one call: `verify_statement`, `verify_answer`, demo script | Done |
 | 4 | Our novelty 2: cheap surrogate confidence scorer | Done. Retrospectively, replacing all child confidences (63% of calls) did not lower AUROC — results 3e |
-| 9 | Journal plan: pilot frozen, paired intervals, docs corrected | Done on branches `phase-9/*` — results/frozen/pilot-2026-12, D38–D40 |
+| 9 | Journal plan: pilot frozen, paired intervals, docs corrected | Done, merged (PRs #16–#19) — results/frozen/pilot-2026-12, D38–D40 |
+| 10 | Artifact pipeline: NLI probabilities, call recording, shards, Kaggle v2 | Code merged (#20–#24, #35); pilot reproduces exactly from shards. R1 timing run pending |
+| 11–14 | Diagnostics, soft link factors, semantic entropy, baselines | Code merged (#23, #25–#32); pilot analyses running; GPU runs pending |
+| 15 | Dataset loaders (FELM-wk, Factcheck-Bench), Qwen2.5 support | Code merged (#33, #34); protocol after the Phase 12–14 gates |
 
 ## Open items
 

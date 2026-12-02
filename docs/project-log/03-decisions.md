@@ -348,3 +348,47 @@ enough to afford. Details in [04-dataset-felm-science.md](04-dataset-felm-scienc
   plan addresses each of these (P1–P12) and defines fallbacks if a gate fails.
 - *Open items:* write access for the second author's GitHub account; private artifact store;
   permission from the BTProp authors to reuse their prompts (email not yet sent).
+
+## Journal plan — Phases 10–15 (design decisions; outcome decisions follow the runs)
+
+**D47. How two NLI directions become a distribution over relations.**
+- *What:* contradiction mass c = 1 - (1 - c_f)(1 - c_b); the remaining 1 - c is split in
+  proportion to e_f·e_b (equivalence), e_f(1 - e_b) (i ⇒ j), (1 - e_f)e_b (j ⇒ i) and
+  (1 - e_f)(1 - e_b) (neutral). An optional temperature on the log-probabilities is fitted on
+  human-labelled pairs from the fit half only.
+- *Why:* hard labels treated a 0.51 contradiction like a 0.99 one, and the only fix we had was to
+  delete every contradiction link. Until the Phase 11 audit validates it, the softmax is described
+  as a heuristic confidence, not a calibrated probability.
+
+**D48. Fit three link strengths by exact likelihood; no general EM.**
+- *What:* λ_ent, λ_eq, λ_con ≥ 0, fitted by the exact conditional likelihood of all root labels on
+  root-collapsed development graphs, with an L2 penalty toward weak propagation chosen by grouped
+  CV. Within-tree BTProp transitions stay fixed.
+- *Why:* every development sentence has a human label, so the likelihood is exact by enumeration.
+  General EM over loopy graphs would need approximate E-steps and global normalisation for little
+  gain with three parameters.
+- *Constraint found:* trees were only ever built for the pilot test half; the fit half has root
+  confidences only. On the pilot, strengths are therefore fitted on root-only fit-half graphs;
+  full-tree development data comes from the depth-2 runs.
+
+**D50. Semantic entropy estimator.**
+- *What:* count-based discrete entropy over the correction step's 5 samples, clusters by
+  question-conditioned bidirectional entailment ≥ 0.5 in a deterministic order.
+- *Why / cost:* it reuses samples we already have, at no extra LLM cost, but it is coarse and
+  covers a selected subset (pilot test half: 74 of 304 sentences, 12 of 49 false). It is not the
+  original probability-weighted estimator; the matched baseline is Phase 14.
+
+**D51. How entropy enters the model.**
+- *What:* as a second observation on sentence roots. The product p(S | Z)·p(H | Z) is kept as a
+  conditional-independence ablation beside a joint logistic scorer used as root evidence; a reuse
+  control removes correction children, which share samples with entropy.
+
+**D53. Baseline protocols.**
+- *What:* every baseline runs on the same statements, split, verifier and metric code as our
+  method. SelfCheckGPT-NLI: 10 responses at temperature 1.0, DeBERTa-v3-large,
+  P(true) = 1 - mean contradiction / (contradiction + entailment). Semantic entropy: claim
+  questions written by the verifier, 10 answers each at temperature 1.0, question-conditioned
+  bidirectional-entailment clusters, discrete entropy.
+- *Deviations:* samples come from the verifier, not the original generator (ChatGPT); 10 samples
+  instead of 20. F1 is cross-fitted for every method; oracle-threshold F1 is reported separately
+  only to compare with printed numbers.

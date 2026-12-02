@@ -313,3 +313,50 @@ favourable). Our answer graph reaches AUROC and AUC-PR within about one point of
 BTProp, but that is a different test set, not a like-for-like win. The "3–9% over the best
 baseline" in the paper is an average over datasets and backbones; on Llama-3 and FELM-Science its
 AUROC equals SelfCheckGPT's (77.8).
+
+## 3h. Pilot analyses — what explains the graph gain? (Phases 11–13, D44, D49, D52)
+
+All on the pilot test half (304 sentences, 49 false, 61 answers), replayed from shards that
+reproduce the frozen pilot exactly; strengths fitted on the fit half. Curve calibration. Files:
+`results/frozen/pilot-2026-12/analyses/`. These are development diagnostics, not final claims.
+
+**Controls (Phase 11).** AP; interval = paired 95% vs trees.
+
+| Variant | AP | vs trees |
+|---|---|---|
+| Trees (BTProp) | 0.403 | — |
+| Real links, no contradiction | 0.475 | +0.072 (−0.044, +0.196) |
+| Same links shuffled within the answer (50 seeds) | 0.476 ± 0.012 | 58% of seeds ≥ real |
+| Links' one-sided effects only, no coupling | 0.403 | +0.001 (−0.046, +0.040) |
+| Links reversed (parent ↔ child) | 0.363 | −0.040 (−0.106, +0.037) |
+| All links, reversed | 0.301 | −0.102 (−0.169, −0.025) |
+| Exact inference instead of loopy BP | 0.461 | +0.058 (−0.044, +0.166) |
+
+Loopy vs exact on the 16 / 5 cyclic answers: largest error 0.058 / 0.024 (curve; 0.255 with the
+5-bucket table), 4 / 0 ranking changes. Duplicating a sentence 1, 2, 4 times moves its score by
+0.07, 0.11, 0.14 on average (up to 0.52). Flipping 10 / 20 / 40% of link labels: AP 0.466 /
+0.444 / 0.433.
+
+**Link factors (Phase 12).** Strengths fitted on the fit half by exact likelihood:
+entailment λ = 4.99 (4.51–5.40), equivalence 1.81 (0–4.65), **contradiction 0 (0–0)**.
+
+| Variant | AP | vs trees |
+|---|---|---|
+| Old tables, no contradiction | 0.475 | +0.072 (−0.044, +0.196) |
+| Order-invariant, hard labels, λ = 3 | 0.356 | −0.047 (−0.125, +0.025) |
+| Order-invariant, soft labels, λ = 3 | 0.359 | −0.044 (−0.117, +0.016) |
+| Order-invariant, soft, fitted λ | 0.386 | −0.017 (−0.065, +0.026) |
+| … same with coupling removed | 0.387 | −0.016 (−0.049, +0.012) |
+| Independent fusion (no graph) | 0.399 | −0.004 (−0.124, +0.109) |
+| Answer-level pooling (no graph) | 0.415 | +0.012 (−0.116, +0.145) |
+
+**Semantic entropy (Phase 13).** 74 sentences have 5 correction samples (12 false). Entropy
+alone: AP 0.173 (chance 0.162), AUROC 0.478. P(True) 0.361; their fusion 0.259; graph 0.475;
+graph + entropy 0.502 (12 false sentences: not interpretable).
+
+**What this shows:** the pilot's graph gain does not come from NLI identifying which sentences
+support each other. Random links of the same kind do as well; the gain needs the coupling but
+vanishes when the link factor no longer depends on which sentence is called "parent", and an
+order-invariant graph with fitted strengths is no better than its own no-coupling control. NLI
+contradictions carry no usable evidence (fitted λ = 0). Five-sample entropy carries no signal
+here. Loopy BP itself is accurate on these graphs.

@@ -1,0 +1,255 @@
+{
+  "sentences": 74,
+  "false": 12,
+  "answers": 42,
+  "metrics": {
+    "ptrue": {
+      "ap": 0.36052553673818166,
+      "auroc": 0.7379032258064516
+    },
+    "se": {
+      "ap": 0.17319079962761852,
+      "auroc": 0.478494623655914
+    },
+    "fused": {
+      "ap": 0.25922083407614716,
+      "auroc": 0.6626344086021505
+    },
+    "graph": {
+      "ap": 0.47513373870281767,
+      "auroc": 0.7849462365591398
+    },
+    "graph_se": {
+      "ap": 0.5022182897182896,
+      "auroc": 0.7903225806451613
+    },
+    "graph_fused": {
+      "ap": 0.4874625374625375,
+      "auroc": 0.7876344086021505
+    },
+    "graph_se_reuse": {
+      "ap": 0.38648297223614825,
+      "auroc": 0.771505376344086
+    }
+  },
+  "comparisons": [
+    {
+      "baseline": "ptrue",
+      "candidate": "se",
+      "metric": "ap",
+      "diff": -0.18733473711056314,
+      "ci_low": -0.4561937077237498,
+      "ci_high": 0.0002846874515086723,
+      "n_skipped": 0
+    },
+    {
+      "baseline": "ptrue",
+      "candidate": "se",
+      "metric": "auroc",
+      "diff": -0.2594086021505376,
+      "ci_low": -0.47683620433620433,
+      "ci_high": 0.017244588744588174,
+      "n_skipped": 0
+    },
+    {
+      "baseline": "ptrue",
+      "candidate": "fused",
+      "metric": "ap",
+      "diff": -0.10130470266203451,
+      "ci_low": -0.2594464968645078,
+      "ci_high": 0.024133660614325536,
+      "n_skipped": 0
+    },
+    {
+      "baseline": "ptrue",
+      "candidate": "fused",
+      "metric": "auroc",
+      "diff": -0.07526881720430112,
+      "ci_low": -0.13438025723787156,
+      "ci_high": -0.010244278985238588,
+      "n_skipped": 0
+    },
+    {
+      "baseline": "ptrue",
+      "candidate": "graph",
+      "metric": "ap",
+      "diff": 0.114608201964636,
+      "ci_low": -0.08767410410449696,
+      "ci_high": 0.3457106623044896,
+      "n_skipped": 0
+    },
+    {
+      "baseline": "ptrue",
+      "candidate": "graph",
+      "metric": "auroc",
+      "diff": 0.04704301075268813,
+      "ci_low": -0.04576637972262079,
+      "ci_high": 0.14286644345238106,
+      "n_skipped": 0
+    },
+    {
+      "baseline": "ptrue",
+      "candidate": "graph_se",
+      "metric": "ap",
+      "diff": 0.14169275298010797,
+      "ci_low": -0.03667974333984416,
+      "ci_high": 0.3750437004812079,
+      "n_skipped": 0
+    },
+    {
+      "baseline": "ptrue",
+      "candidate": "graph_se",
+      "metric": "auroc",
+      "diff": 0.05241935483870963,
+      "ci_low": -0.02721742543171116,
+      "ci_high": 0.1414197257850507,
+      "n_skipped": 0
+    },
+    {
+      "baseline": "ptrue",
+      "candidate": "graph_fused",
+      "metric": "ap",
+      "diff": 0.12693700072435582,
+      "ci_low": -0.07360767199651952,
+      "ci_high": 0.36387208555290557,
+      "n_skipped": 0
+    },
+    {
+      "baseline": "ptrue",
+      "candidate": "graph_fused",
+      "metric": "auroc",
+      "diff": 0.04973118279569888,
+      "ci_low": -0.03521482429933139,
+      "ci_high": 0.14352797809829043,
+      "n_skipped": 0
+    },
+    {
+      "baseline": "ptrue",
+      "candidate": "graph_se_reuse",
+      "metric": "ap",
+      "diff": 0.025957435497966586,
+      "ci_low": -0.11304197034545045,
+      "ci_high": 0.15969188577369045,
+      "n_skipped": 0
+    },
+    {
+      "baseline": "ptrue",
+      "candidate": "graph_se_reuse",
+      "metric": "auroc",
+      "diff": 0.03360215053763438,
+      "ci_low": -0.04262784090909098,
+      "ci_high": 0.14224595088819228,
+      "n_skipped": 0
+    },
+    {
+      "baseline": "graph",
+      "candidate": "ptrue",
+      "metric": "ap",
+      "diff": -0.114608201964636,
+      "ci_low": -0.34571066230448994,
+      "ci_high": 0.08767410410449691,
+      "n_skipped": 0
+    },
+    {
+      "baseline": "graph",
+      "candidate": "ptrue",
+      "metric": "auroc",
+      "diff": -0.04704301075268813,
+      "ci_low": -0.1428664434523811,
+      "ci_high": 0.04576637972262074,
+      "n_skipped": 0
+    },
+    {
+      "baseline": "graph",
+      "candidate": "se",
+      "metric": "ap",
+      "diff": -0.30194293907519915,
+      "ci_low": -0.6160957709101226,
+      "ci_high": -0.0036285317838889598,
+      "n_skipped": 0
+    },
+    {
+      "baseline": "graph",
+      "candidate": "se",
+      "metric": "auroc",
+      "diff": -0.30645161290322576,
+      "ci_low": -0.48514934615142413,
+      "ci_high": -0.04102080123266563,
+      "n_skipped": 0
+    },
+    {
+      "baseline": "graph",
+      "candidate": "fused",
+      "metric": "ap",
+      "diff": -0.2159129046266705,
+      "ci_low": -0.46128063125707447,
+      "ci_high": 0.034825182310267516,
+      "n_skipped": 0
+    },
+    {
+      "baseline": "graph",
+      "candidate": "fused",
+      "metric": "auroc",
+      "diff": -0.12231182795698925,
+      "ci_low": -0.21182886823400762,
+      "ci_high": -0.00370868117041928,
+      "n_skipped": 0
+    },
+    {
+      "baseline": "graph",
+      "candidate": "graph_se",
+      "metric": "ap",
+      "diff": 0.02708455101547197,
+      "ci_low": -0.0026098654503475356,
+      "ci_high": 0.12506983202628977,
+      "n_skipped": 0
+    },
+    {
+      "baseline": "graph",
+      "candidate": "graph_se",
+      "metric": "auroc",
+      "diff": 0.005376344086021501,
+      "ci_low": -0.01776360244432678,
+      "ci_high": 0.03095321931589537,
+      "n_skipped": 0
+    },
+    {
+      "baseline": "graph",
+      "candidate": "graph_fused",
+      "metric": "ap",
+      "diff": 0.012328798759719817,
+      "ci_low": -0.029005127284933912,
+      "ci_high": 0.09027893870314084,
+      "n_skipped": 0
+    },
+    {
+      "baseline": "graph",
+      "candidate": "graph_fused",
+      "metric": "auroc",
+      "diff": 0.0026881720430107503,
+      "ci_low": -0.012503955696202483,
+      "ci_high": 0.023419203747072518,
+      "n_skipped": 0
+    },
+    {
+      "baseline": "graph",
+      "candidate": "graph_se_reuse",
+      "metric": "ap",
+      "diff": -0.08865076646666942,
+      "ci_low": -0.30947979797979797,
+      "ci_high": 0.11387801460070521,
+      "n_skipped": 0
+    },
+    {
+      "baseline": "graph",
+      "candidate": "graph_se_reuse",
+      "metric": "auroc",
+      "diff": -0.013440860215053752,
+      "ci_low": -0.0941187548465714,
+      "ci_high": 0.08336148648648627,
+      "n_skipped": 0
+    }
+  ],
+  "split": "test",
+  "note": "grouped CV by answer within this split; fits use human labels"
+}

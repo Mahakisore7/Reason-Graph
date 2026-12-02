@@ -87,6 +87,14 @@ failure-case analysis, complete enough to write the final report directly from.
 **DoD:** final deliverable submitted; `uv sync && uv run pytest` passes on a fresh clone, verified
 by someone who didn't write the code; `docs/` and code are in a state a stranger could pick up.
 
+## [Phases 9–19 — Journal Plan](journal-plan.md)
+
+The path from the course project to a journal paper: freeze the pilot, save complete artifacts,
+diagnose the graph gain, reliability-aware link factors, semantic uncertainty, baselines run by
+us, locked-protocol runs on held-out datasets and a second verifier, final evaluation and the
+manuscript. Each phase has its own doc (`phase-9-*.md` to `phase-19-*.md`) with branches, gates
+and a Definition of Done.
+
 ---
 
 **How to use these docs:** each phase doc contains the full interface contract you're building —

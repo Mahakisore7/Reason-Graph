@@ -180,4 +180,14 @@ yarn-error.log
 /llm_cache/
 /results/*.csv
 /results/*.json
+/results/*.jsonl
+/results/*.parquet
+/results/*.txt
+/results/shards/
 !/results/.gitkeep
+# Frozen numbers that back the paper are committed on purpose (Phase 9 / Phase 18)
+!/results/frozen/
+
+# Archives moved between Kaggle and laptops (cache bundles, result zips)
+*.zip
+*.tar.gz

@@ -11,6 +11,7 @@ folds. No statement ever helps choose its own cut-off.
 
 from __future__ import annotations
 
+import math
 import random
 from collections.abc import Sequence
 
@@ -22,8 +23,21 @@ def auroc(labels: Sequence[bool], p_true: Sequence[float]) -> float:
 
 
 def auc_pr_false(labels: Sequence[bool], p_true: Sequence[float]) -> float:
-    """Average precision for finding the false statements."""
+    """Average precision (AP) for finding the false statements -- sklearn's step-wise sum,
+    not the trapezoidal area under the PR curve. Reported as "AP" from Phase 9 on (D39)."""
     return float(average_precision_score([not y for y in labels], [1 - p for p in p_true]))
+
+
+def brier(labels: Sequence[bool], p_true: Sequence[float]) -> float:
+    return sum((p - float(y)) ** 2 for y, p in zip(labels, p_true, strict=True)) / len(labels)
+
+
+def log_loss(labels: Sequence[bool], p_true: Sequence[float], *, eps: float = 1e-6) -> float:
+    total = 0.0
+    for y, p in zip(labels, p_true, strict=True):
+        p = min(max(p, eps), 1 - eps)
+        total -= math.log(p if y else 1 - p)
+    return total / len(labels)
 
 
 def best_threshold(labels: Sequence[bool], p_true: Sequence[float]) -> float:
@@ -74,5 +88,7 @@ def all_metrics(
         "auroc": auroc(labels, p_true),
         "auc_pr_false": auc_pr_false(labels, p_true),
         "f1_false": cross_fitted_f1(labels, p_true, groups),
+        "brier": brier(labels, p_true),
+        "log_loss": log_loss(labels, p_true),
         "false_rate": sum(not y for y in labels) / len(labels),  # AUC-PR of random guessing
     }

@@ -1,0 +1,2 @@
+# Frozen results are hashed in their manifest: keep them byte-exact on every platform.
+results/frozen/** -text

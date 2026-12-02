@@ -100,3 +100,31 @@ def test_nli_from_records_merges_answers() -> None:
         {"nli": [{"premise": "c", "hypothesis": "d", "probs": probs}]},
     ]
     assert set(nli_from_records(records)) == {("a", "b"), ("c", "d")}
+
+
+def test_replay_comparison_ignores_answer_order(tmp_path: Path) -> None:
+    import json
+
+    from scripts.replay_from_shards import compare
+
+    def answers(order: list[int], shift: float = 0.0) -> dict[str, object]:
+        rows = [
+            {
+                "sentences": [
+                    {"statement": f"s{k}", "label": True, "curve_graph": 0.1 * k + shift}
+                ],
+                "links": [],
+            }  # fmt: skip
+            for k in order
+        ]
+        return {"answers": rows}
+
+    new, old = tmp_path / "new", tmp_path / "old"
+    new.mkdir()
+    old.mkdir()
+    name = "felm_science_graph_x.json"
+    (old / name).write_text(json.dumps(answers([0, 1, 2])))
+    (new / name).write_text(json.dumps(answers([2, 0, 1])))
+    assert compare(new, old) == []
+    (new / name).write_text(json.dumps(answers([2, 0, 1], shift=0.01)))
+    assert compare(new, old) == ["felm_science_graph_x.json: curve_graph differs by up to 0.01"]

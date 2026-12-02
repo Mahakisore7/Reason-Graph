@@ -38,6 +38,11 @@ _UNKNOWN_PHRASES = [
 
 PREMISE_SAMPLES = 2
 CORRECTION_SAMPLES = 5
+# Generation settings of the correction path. They are part of the LLM cache key, so changing
+# them needs a PIPELINE_VERSION bump (scripts/backends.py).
+CORRECTION_QUESTION_TOKENS = 300
+CORRECTION_ANSWER_TOKENS = 200
+CORRECTION_TEMPERATURE = 0.7
 
 
 def filter_claims(statements: list[str]) -> list[str]:
@@ -101,23 +106,34 @@ def premises_strategy(llm: LLMClient, statement: str) -> list[str]:
     return premises
 
 
-def correction_strategy(llm: LLMClient, statement: str) -> list[str]:
-    """Statement correction ("perturbation"): ask for the key wh-question, sample 5 answers at
-    temperature 0.7, and have the LLM revise the statement to agree with each answer. Corrected
-    versions that contradict the original are evidence it's false."""
-    response = llm.complete(perturb_question_prompt(statement), max_tokens=300)
+def parse_key_question(response: str) -> str | None:
+    """The key question from the perturb-question response: the text after the last
+    "Question..." label, or None."""
     question = None
     for line in response.strip().split("\n"):
         if line.startswith("Question"):
             # Official: line.strip("Question: ") -- strips those *characters* from both ends,
             # which can eat the end of the question; take the text after the label instead.
             question = _after_label(line)
+    return question or None
+
+
+def correction_strategy(llm: LLMClient, statement: str) -> list[str]:
+    """Statement correction ("perturbation"): ask for the key wh-question, sample 5 answers at
+    temperature 0.7, and have the LLM revise the statement to agree with each answer. Corrected
+    versions that contradict the original are evidence it's false."""
+    question = parse_key_question(
+        llm.complete(perturb_question_prompt(statement), max_tokens=CORRECTION_QUESTION_TOKENS)
+    )
     if not question:
         return []
 
     revised = []
     for answer in llm.complete_samples(
-        question, CORRECTION_SAMPLES, max_tokens=200, temperature=0.7
+        question,
+        CORRECTION_SAMPLES,
+        max_tokens=CORRECTION_ANSWER_TOKENS,
+        temperature=CORRECTION_TEMPERATURE,
     ):
         output = llm.complete(perturb_fillin_prompt(answer, statement), max_tokens=100)
         output = output.strip().replace("*", "")

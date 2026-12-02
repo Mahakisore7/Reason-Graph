@@ -15,6 +15,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
+from src.inference.exact import root_only_graph
 from src.inference.hmt import (
     DecompositionTransition,
     EmissionModel,
@@ -22,10 +23,12 @@ from src.inference.hmt import (
     TreeNode,
     posterior_root_true,
 )
+from src.inference.link_factors import LinkStrengths, Relation, compatibility_factor
 from src.inference.loopy import FactorGraph, LoopyBPResult, add_tree, pairwise_factor, run_loopy_bp
 from src.llm.base import LLMClient
 from src.tree.builder import RawBeliefTree, build_belief_tree
 from src.tree.nli_labeler import DirectionalNLI, NLIRelationshipLabeler
+from src.tree.relation_distribution import relation_distribution
 from src.tree.relationships import DEFAULT_TRANSITION_PARAMS, Relationship, RelationshipLabeler
 
 # Corrections have confidence fixed at 1.0 and their own emission in the official code
@@ -275,3 +278,70 @@ def verify_answer(
         converged=result.converged,
         trees=trees,
     )
+
+
+# ---- Phase 12: reliability-aware, order-invariant links ------------------------------------
+
+
+@dataclass(frozen=True)
+class SoftLink:
+    """A link between sentences i < j with a distribution over relations (from NLI), instead of
+    one hard label. I_ENTAILS_J means sentence i entails sentence j."""
+
+    i: int
+    j: int
+    q: dict[Relation, float]
+
+
+def soft_links(
+    statements: list[str], nli: DirectionalNLI, *, temperature: float = 1.0
+) -> list[SoftLink]:
+    """One soft link per unordered pair of sentences, from both NLI directions (D47)."""
+    links = []
+    for i in range(len(statements)):
+        for j in range(i + 1, len(statements)):
+            forward = nli.probabilities(statements[i], statements[j])
+            backward = nli.probabilities(statements[j], statements[i])
+            q = relation_distribution(forward, backward, temperature=temperature)
+            links.append(SoftLink(i, j, q))
+    return links
+
+
+def soft_graph(
+    trees: list[RawBeliefTree],
+    links: list[SoftLink],
+    calibration: Calibration,
+    strengths: LinkStrengths,
+    *,
+    root_only: bool = False,
+) -> AnswerGraph:
+    """Trees keep the BTProp transitions; links between sentence roots are compatibility
+    factors. root_only=True collapses each tree into one exact factor on its root, so the graph
+    has one variable per sentence and exact inference applies."""
+    hmts = [build_hidden_markov_tree(raw, calibration) for raw in trees]
+    root_names = [f"s{k}/{raw.root_id}" for k, raw in enumerate(trees)]
+    if root_only:
+        graph = root_only_graph(hmts, root_names)
+    else:
+        graph = FactorGraph()
+        for k, hmt in enumerate(hmts):
+            add_tree(graph, hmt, f"s{k}/")
+    for link in links:
+        graph.add_factor(
+            compatibility_factor(root_names[link.i], root_names[link.j], link.q, strengths)
+        )
+    return AnswerGraph(graph, root_names)
+
+
+def build_soft_answer_graph(
+    trees: list[RawBeliefTree],
+    statements: list[str],
+    nli: DirectionalNLI,
+    calibration: Calibration,
+    strengths: LinkStrengths,
+    *,
+    temperature: float = 1.0,
+    root_only: bool = False,
+) -> AnswerGraph:
+    links = soft_links(statements, nli, temperature=temperature)
+    return soft_graph(trees, links, calibration, strengths, root_only=root_only)

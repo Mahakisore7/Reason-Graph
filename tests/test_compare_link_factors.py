@@ -111,3 +111,17 @@ def test_fixed_strengths_are_used_when_given(tmp_path: Path) -> None:
         answers, CURVE, strengths=LinkStrengths(0.0, 0.0, 0.0), num_folds=2, resamples=20
     )
     assert zero["scores"]["oi_soft_fitted"] == pytest.approx(zero["scores"]["trees"])
+
+
+def test_pooling_features_use_only_the_other_sentences() -> None:
+    import math
+
+    from scripts.compare_link_factors import pooling_features
+
+    rows = pooling_features([0.5, 0.9, 0.1])
+    logit = lambda p: math.log(p / (1 - p))  # noqa: E731
+    assert rows[0][0] == 0.0
+    assert rows[0][1] == pytest.approx((logit(0.9) + logit(0.1)) / 2)  # = 0
+    assert rows[1][2] == pytest.approx(logit(0.1))
+    assert rows[2][1] == pytest.approx((0.0 + logit(0.9)) / 2)
+    assert pooling_features([0.7]) == [[pytest.approx(logit(0.7)), 0.0, 0.0, 1.0]]

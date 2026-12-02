@@ -11,6 +11,10 @@ Variants, all on the same sentences and the same trees and calibration (smooth c
     oi_soft_fitted_unary_only   control: each link replaced by its two one-sided effects, no coupling
     independent_fusion          control: logistic regression on the tree posterior plus link-derived
                                 features, grouped CV -- an equally informed scorer with no graph
+    answer_pooling              control: logistic regression on the tree posterior plus the mean and
+                                minimum posterior of the OTHER sentences of the answer, grouped CV.
+                                Phase 11 found shuffled links as good as real ones (D44), so a
+                                graph must beat plain answer-level pooling to claim anything.
 
 If a flat classifier with the same inputs matches the graph, the graph adds nothing.
 
@@ -73,7 +77,9 @@ VARIANTS = (
     "oi_soft_fitted",
     "oi_soft_fitted_unary_only",
     "independent_fusion",
+    "answer_pooling",
 )
+_CV_VARIANTS = ("independent_fusion", "answer_pooling")
 _HARD_TO_RELATION = {
     # CrossLink(child=j, parent=i) with j > i; the label is for premise=child, hypothesis=parent.
     Relationship.ENTAILMENT: Relation.J_ENTAILS_I,
@@ -145,6 +151,45 @@ def _logit(p: float) -> float:
     return math.log(p / (1 - p))
 
 
+def pooling_features(tree_post: Sequence[float]) -> list[list[float]]:
+    """Per sentence: its own logit, and the mean and minimum logit of the other sentences of the
+    answer (0 when it is alone), plus the answer length."""
+    logits = [_logit(p) for p in tree_post]
+    rows = []
+    for k, own in enumerate(logits):
+        others = logits[:k] + logits[k + 1 :]
+        mean = sum(others) / len(others) if others else 0.0
+        low = min(others) if others else 0.0
+        rows.append([own, mean, low, float(len(logits))])
+    return rows
+
+
+def cross_fitted_logistic(
+    features: Sequence[Sequence[float]],
+    labels: Sequence[bool],
+    groups: Sequence[str],
+    split: Sequence[Sequence[int]],
+    ids: Sequence[str],
+) -> list[float]:
+    """P(true) per sentence from a logistic regression fitted on the other folds' answers."""
+    out = [0.0] * len(labels)
+    for members in split:
+        member_ids = {ids[i] for i in members}
+        train = [k for k, g in enumerate(groups) if g not in member_ids]
+        test = [k for k, g in enumerate(groups) if g in member_ids]
+        if not test:
+            continue
+        y = [labels[k] for k in train]
+        if len(set(y)) < 2:
+            for k in test:
+                out[k] = sum(y) / len(y)
+            continue
+        model = LogisticRegression(C=1.0, max_iter=1000).fit([features[k] for k in train], y)
+        for k, p in zip(test, model.predict_proba([features[k] for k in test])[:, 1], strict=True):
+            out[k] = float(p)
+    return out
+
+
 def compare(
     answers: Sequence[AnswerData],
     calibration: Calibration,
@@ -171,10 +216,11 @@ def compare(
         fixed = strengths
         fitted_for = lambda i: fixed  # noqa: E731
 
-    scores: dict[str, list[float]] = {v: [] for v in VARIANTS if v != "independent_fusion"}
+    scores: dict[str, list[float]] = {v: [] for v in VARIANTS if v not in _CV_VARIANTS}
     labels: list[bool] = []
     groups: list[str] = []
     features: list[list[float]] = []
+    pooled: list[list[float]] = []
     for idx, (answer, fit_answer) in enumerate(zip(answers, fit_answers, strict=True)):
         trees, statements = answer.trees, answer.statements
         tree_post = [posterior_root_true(build_hidden_markov_tree(t, calibration)) for t in trees]
@@ -202,25 +248,12 @@ def compare(
         scores["oi_soft_fitted_unary_only"] += root_marginals(unary_only(fitted_graph))
         for p, f in zip(tree_post, link_features(len(statements), soft), strict=True):
             features.append([_logit(p), *f])
+        pooled += pooling_features(tree_post)
         labels += answer.labels
         groups += [answer.answer_id] * len(statements)
 
-    fusion = [0.0] * len(labels)
-    for members in split:
-        member_ids = {ids[i] for i in members}
-        train = [k for k, g in enumerate(groups) if g not in member_ids]
-        test = [k for k, g in enumerate(groups) if g in member_ids]
-        if not test:
-            continue
-        y = [labels[k] for k in train]
-        if len(set(y)) < 2:
-            for k in test:
-                fusion[k] = sum(y) / len(y)
-            continue
-        model = LogisticRegression(C=1.0, max_iter=1000).fit([features[k] for k in train], y)
-        for k, p in zip(test, model.predict_proba([features[k] for k in test])[:, 1], strict=True):
-            fusion[k] = float(p)
-    scores["independent_fusion"] = fusion
+    scores["independent_fusion"] = cross_fitted_logistic(features, labels, groups, split, ids)
+    scores["answer_pooling"] = cross_fitted_logistic(pooled, labels, groups, split, ids)
 
     group_index = {g: n for n, g in enumerate(dict.fromkeys(groups))}
     int_groups = [group_index[g] for g in groups]

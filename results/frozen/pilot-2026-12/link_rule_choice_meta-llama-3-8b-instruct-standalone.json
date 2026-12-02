@@ -1,0 +1,33 @@
+{
+  "fit_sentences": 291,
+  "criterion": "auroc",
+  "chosen": "no_contradiction",
+  "none": {
+    "auroc": 0.7237196765498651,
+    "auc_pr_false": 0.4590134383380686,
+    "f1_false": 0.36363636363636365,
+    "false_rate": 0.18213058419243985,
+    "num_links": 0
+  },
+  "any": {
+    "auroc": 0.6985888695100682,
+    "auc_pr_false": 0.30834909004817307,
+    "f1_false": 0.4233576642335766,
+    "false_rate": 0.18213058419243985,
+    "num_links": 185
+  },
+  "strict": {
+    "auroc": 0.727287141271603,
+    "auc_pr_false": 0.4004503717630279,
+    "f1_false": 0.416,
+    "false_rate": 0.18213058419243985,
+    "num_links": 140
+  },
+  "no_contradiction": {
+    "auroc": 0.7356112256223243,
+    "auc_pr_false": 0.4203615004232903,
+    "f1_false": 0.3620689655172414,
+    "false_rate": 0.18213058419243985,
+    "num_links": 66
+  }
+}

@@ -16,12 +16,39 @@ from typing import Any
 
 from src.llm.prompts import llama_confidence_messages
 
+# Second verifier (Phase 15): Qwen/Qwen2.5-7B-Instruct needs no special handling -- its chat
+# template renders the same three-turn prompt (with Qwen's default system line) and every
+# True/False variant is one token. Check on a GPU with scripts/verifier_parity.py.
+#
 # The model the BTProp paper itself evaluates. The official meta-llama/ repo needs a manual
 # licence approval; this is an ungated copy of the same weights (same Llama 3 licence).
 DEFAULT_MODEL = "NousResearch/Meta-Llama-3-8B-Instruct"
 
 _TRUE_VARIANTS = ("True", " True", "true", " true", "TRUE")
 _FALSE_VARIANTS = ("False", " False", "false", " false", "FALSE")
+
+
+def single_token_ids(tokenizer: Any, variants: Sequence[str]) -> set[int]:
+    """Token IDs of the variants that are ONE token -- only those can be the very next token."""
+    ids = set()
+    for v in variants:
+        encoded = tokenizer.encode(v, add_special_tokens=False)
+        if len(encoded) == 1:
+            ids.add(int(encoded[0]))
+    return ids
+
+
+def true_false_token_ids(tokenizer: Any) -> tuple[set[int], set[int]]:
+    """(True IDs, False IDs) for a verifier's tokenizer. Checked for Llama-3-8B-Instruct and
+    Qwen2.5-7B-Instruct: all ten variants are single tokens in both. A tokenizer with no
+    single-token spelling of either word would make every confidence 0.5, so it is refused."""
+    true_ids = single_token_ids(tokenizer, _TRUE_VARIANTS)
+    false_ids = single_token_ids(tokenizer, _FALSE_VARIANTS)
+    if not true_ids or not false_ids:
+        raise ValueError("tokenizer has no single-token spelling of 'True' or 'False'")
+    if true_ids & false_ids:
+        raise ValueError("a token counts as both 'True' and 'False'")
+    return true_ids, false_ids
 
 
 def true_probability(
@@ -76,16 +103,7 @@ class HuggingFaceClient:
 
     @cached_property
     def _true_false_ids(self) -> tuple[set[int], set[int]]:
-        # Only variants that are a single token can be the model's very next token.
-        def single_token_ids(variants: tuple[str, ...]) -> set[int]:
-            ids = set()
-            for v in variants:
-                encoded = self._tokenizer.encode(v, add_special_tokens=False)
-                if len(encoded) == 1:
-                    ids.add(encoded[0])
-            return ids
-
-        return single_token_ids(_TRUE_VARIANTS), single_token_ids(_FALSE_VARIANTS)
+        return true_false_token_ids(self._tokenizer)
 
     def _chat_input_ids(self, messages: list[dict[str, str]]) -> Any:
         # Render the chat template to text first, then tokenize: apply_chat_template's own

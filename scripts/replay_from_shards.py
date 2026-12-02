@@ -230,8 +230,42 @@ def replay(run_dir: Path, calibration_path: Path, out: Path, name: str) -> list[
     return written
 
 
+def _aligned_rows(
+    a: dict[str, Any], b: dict[str, Any]
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[str]]:
+    """Per-sentence rows of two result files, paired regardless of answer order (generation keeps
+    dataset order; the pilot kept split-shuffle order). Answers are matched by their sentences;
+    flat prediction lists by (statement, label, raw confidence)."""
+    problems: list[str] = []
+    if "answers" in a:
+        by_sentences = {tuple(s["statement"] for s in x["sentences"]): x for x in a["answers"]}
+        rows_a, rows_b = [], []
+        for x in b["answers"]:
+            key = tuple(s["statement"] for s in x["sentences"])
+            if key not in by_sentences:
+                problems.append(f"answer missing: {key[0][:60]!r}")
+                continue
+            y = by_sentences[key]
+            if len(y["links"]) != len(x["links"]):
+                problems.append(f"link count differs for answer {key[0][:60]!r}")
+            rows_a += y["sentences"]
+            rows_b += x["sentences"]
+        if len(by_sentences) != len(b["answers"]):
+            problems.append("different number of answers")
+        return rows_a, rows_b, problems
+
+    def order(r: dict[str, Any]) -> tuple[str, bool, float]:
+        return (r["statement"], bool(r["label"]), float(r["raw"]))
+
+    rows_a, rows_b = sorted(a["predictions"], key=order), sorted(b["predictions"], key=order)
+    if [order(r)[:2] for r in rows_a] != [order(r)[:2] for r in rows_b]:
+        problems.append("different sentences")
+    return rows_a, rows_b, problems
+
+
 def compare(new: Path, old: Path, tol: float = 1e-9) -> list[str]:
-    """Differences between per-sentence scores of two results folders (same file names)."""
+    """Differences between per-sentence scores of two results folders (same file names),
+    independent of the order in which answers were scored."""
     problems = []
     for path in sorted(new.glob("felm_science_*.json")):
         reference = old / path.name
@@ -239,13 +273,9 @@ def compare(new: Path, old: Path, tol: float = 1e-9) -> list[str]:
             problems.append(f"{path.name}: no reference file")
             continue
         a, b = (json.loads(p.read_text(encoding="utf-8")) for p in (path, reference))
-        if "predictions" in a:
-            rows_a, rows_b = a["predictions"], b["predictions"]
-        else:
-            rows_a = [s for x in a["answers"] for s in x["sentences"]]
-            rows_b = [s for x in b["answers"] for s in x["sentences"]]
-        if [r["statement"] for r in rows_a] != [r["statement"] for r in rows_b]:
-            problems.append(f"{path.name}: different sentences or order")
+        rows_a, rows_b, found = _aligned_rows(a, b)
+        problems += [f"{path.name}: {f}" for f in found]
+        if found or not rows_b:
             continue
         for key in rows_b[0]:
             if key in ("statement", "label") or not isinstance(rows_b[0][key], float):

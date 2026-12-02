@@ -178,6 +178,7 @@ yarn-error.log
 # see docs/phases/git-workflow.md)
 /data/
 /llm_cache/
+/nli_cache/
 /results/*.csv
 /results/*.json
 /results/*.jsonl

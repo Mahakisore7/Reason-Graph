@@ -236,3 +236,33 @@ def perturb_fillin_prompt(background: str, statement: str) -> str:
 
 def decontextualize_prompt(question: str, answer: str, sentence: str) -> str:
     return DECONTEXTUALIZE.format(question=question, answer=answer, sentence=sentence)
+
+
+# ---- Baseline prompts (Phase 14) -------------------------------------------------------------
+# These are OURS, not BTProp's: written for the baselines we run on our own splits.
+
+
+def selfcheck_response_prompt(question: str) -> str:
+    """Asks the verifier to answer the original FELM question, so its sampled answers can be
+    compared with each sentence of the benchmark answer (SelfCheckGPT, Manakul et al., 2023)."""
+    return f"Answer the following question.\n\nQuestion: {question}\nAnswer:"
+
+
+def selfcheck_support_prompt(context: str, sentence: str) -> str:
+    """SelfCheckGPT's prompt variant: is the sentence supported by one sampled answer?"""
+    return (
+        f"Context: {context}\n\nSentence: {sentence}\n\n"
+        "Is the sentence supported by the context above? Answer Yes or No.\n\nAnswer:"
+    )
+
+
+def claim_questions_prompt(claim: str) -> str:
+    """Questions whose answer is the claim's key fact, for the long-form semantic-entropy
+    baseline (following the paragraph-length setup of Farquhar et al., 2024)."""
+    return (
+        "Write up to 3 questions whose answer is the key fact stated in the claim below. "
+        "Each question must be answerable without seeing the claim and must not contain its "
+        "answer.\n"
+        "Output one per line as 'Question 1: ...', 'Question 2: ...'.\n\n"
+        f"Claim: {claim}"
+    )

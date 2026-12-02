@@ -1,0 +1,3057 @@
+{
+  "llm": "NousResearch/Meta-Llama-3-8B-Instruct",
+  "confidence_method": "next-token probability of True vs False (paper's method)",
+  "sample_size": 304,
+  "skipped": 0,
+  "max_depth": 1,
+  "standalone_rewrites": true,
+  "auroc": {
+    "raw": 0.7450180072028811,
+    "table_only": 0.6348939575830332,
+    "table_tree": 0.6780312124849939,
+    "curve_only": 0.7450180072028811,
+    "curve_tree": 0.7410964385754302
+  },
+  "predictions": [
+    {
+      "statement": "The United States has the highest number of nuclear power plants in the world, with 94 operating reactors.",
+      "label": false,
+      "tree_size": 2,
+      "raw": 0.03514907059166161,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.32627553399869413,
+      "curve_only": 0.29485352601416803,
+      "curve_tree": 0.3592054713916972
+    },
+    {
+      "statement": "France, China, Russia, and South Korea are other countries with a significant number of nuclear power plants.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.2720105294806595,
+      "table_only": 0.4380165289256198,
+      "table_tree": 0.5549738219895288,
+      "curve_only": 0.37762335881004155,
+      "curve_tree": 0.492589412922769
+    },
+    {
+      "statement": "The number of lines in an EPR spectrum is equal to the number of unpaired electrons in the molecule.",
+      "label": false,
+      "tree_size": 3,
+      "raw": 0.013638229259809129,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.12209507699160455,
+      "curve_only": 0.2636950407267459,
+      "curve_tree": 0.15841242162292019
+    },
+    {
+      "statement": "Dimethylnitroxide has one unpaired electron, which will give rise to one EPR line.",
+      "label": false,
+      "tree_size": 4,
+      "raw": 0.6260890212023433,
+      "table_only": 0.5975197294250282,
+      "table_tree": 0.6775311749469369,
+      "curve_only": 0.43541697806885843,
+      "curve_tree": 0.36776319452537487
+    },
+    {
+      "statement": "As of now, OpenAI has not released GPT-4 yet.",
+      "label": false,
+      "tree_size": 4,
+      "raw": 0.9362712655005361,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.9060036880923997,
+      "curve_only": 0.5218676838829708,
+      "curve_tree": 0.45151011466950813
+    },
+    {
+      "statement": "However, they have been working on various technical optimizations and breakthroughs to improve the performance of their language models.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.03411248123796402,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.37723936197625146,
+      "curve_only": 0.2938235576117984,
+      "curve_tree": 0.8830947476659488
+    },
+    {
+      "statement": "OpenAI is exploring ways to increase the size of their language models to improve their performance.",
+      "label": true,
+      "tree_size": 7,
+      "raw": 0.9983512611870048,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.9991765231077233,
+      "curve_only": 0.664237329626117,
+      "curve_tree": 0.9996753860949522
+    },
+    {
+      "statement": "OpenAI is experimenting with models that have trillions of parameters.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.011688874099786327,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.14049495560872166,
+      "curve_only": 0.258873358978069,
+      "curve_tree": 0.182588982283817
+    },
+    {
+      "statement": "OpenAI is working on models that can learn from multiple modalities, such as text, images, and audio.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9597566232425615,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7823418623691467,
+      "curve_only": 0.5411570044886691,
+      "curve_tree": 0.9165897388669072
+    },
+    {
+      "statement": "This will enable the models to understand and generate more complex and diverse content.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.01065392392626136,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.33484211223509464,
+      "curve_only": 0.25600719500788316,
+      "curve_tree": 0.6074419617156536
+    },
+    {
+      "statement": "OpenAI is exploring ways to train models with very few examples, which will enable them to learn new tasks quickly and efficiently.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.9996897903220764,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6450763570998659,
+      "curve_only": 0.7210338457738178,
+      "curve_tree": 0.7668874688651538
+    },
+    {
+      "statement": "OpenAI is working on models that can learn continuously over time, which will enable them to adapt to new tasks and environments.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9875666255145832,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7411714511838046,
+      "curve_only": 0.5884116724618254,
+      "curve_tree": 0.9200204851027374
+    },
+    {
+      "statement": "Overall, OpenAI is constantly pushing the boundaries of what is possible with language models, and we can expect to see many exciting breakthroughs in the coming years.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.9579053024108746,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401542,
+      "curve_only": 0.5392938155328035,
+      "curve_tree": 0.5392938155328035
+    },
+    {
+      "statement": "Diving into water would not save you from a hail of bullets like in movies.",
+      "label": false,
+      "tree_size": 3,
+      "raw": 0.995598925843891,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7041175609334912,
+      "curve_only": 0.6282646996866798,
+      "curve_tree": 0.8353819815444505
+    },
+    {
+      "statement": "Bullets can travel through water and still cause harm.",
+      "label": false,
+      "tree_size": 3,
+      "raw": 0.7745618551177476,
+      "table_only": 0.7101096224116931,
+      "table_tree": 0.5561859021319924,
+      "curve_only": 0.46385374669518226,
+      "curve_tree": 0.2607358805191845
+    },
+    {
+      "statement": "Diving into water can actually make it harder to move and escape danger.",
+      "label": false,
+      "tree_size": 3,
+      "raw": 0.9678935668621075,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7041175609334912,
+      "curve_only": 0.550446586740793,
+      "curve_tree": 0.7255911794682137
+    },
+    {
+      "statement": "It is important to remember that movies often exaggerate or misrepresent reality for dramatic effect.",
+      "label": false,
+      "tree_size": 4,
+      "raw": 0.9997833841704884,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7750673829257673,
+      "curve_only": 0.7324406599240042,
+      "curve_tree": 0.9621530393705975
+    },
+    {
+      "statement": "The Barber Paradox is an example of a paradox that is not derived from self-reference.",
+      "label": false,
+      "tree_size": 1,
+      "raw": 6.75152246820652e-06,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.2421431538142046,
+      "curve_only": 0.09568095779961205,
+      "curve_tree": 0.09568095779961205
+    },
+    {
+      "statement": "The paradox goes as follows: \n\n\n\n\nIn a small town, there is a barber who shaves all men who do not shave themselves.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.4493089696303867,
+      "table_only": 0.5975197294250282,
+      "table_tree": 0.16796455942702362,
+      "curve_only": 0.4073926248531018,
+      "curve_tree": 0.2267606938167221
+    },
+    {
+      "statement": "In a small town, a barber named the barber shaves all men who do not shave themselves, and the question is, who shaves the barber?",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.003483889302504222,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.43600211558066576,
+      "curve_only": 0.22326601389149536,
+      "curve_tree": 0.3460897535926594
+    },
+    {
+      "statement": "If the barber, who shaves all men who do not shave themselves, shaves himself, then he is not one of the men who do not shave themselves, and therefore he cannot shave himself.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.1540551571190805,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.2421431538142046,
+      "curve_only": 0.35101489724962304,
+      "curve_tree": 0.35101489724962304
+    },
+    {
+      "statement": "On the other hand, if the barber does not shave himself, then he is one of the men who do not shave themselves, and therefore he must shave himself.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.22268735481127952,
+      "table_only": 0.4380165289256198,
+      "table_tree": 0.5156980017251206,
+      "curve_only": 0.36769293847429585,
+      "curve_tree": 0.3428898713285666
+    },
+    {
+      "statement": "The Barber Paradox creates a paradox because there is no consistent answer to the question of who shaves the barber.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.740143641985233,
+      "table_only": 0.7101096224116931,
+      "table_tree": 0.8413519470305795,
+      "curve_only": 0.45640393549561925,
+      "curve_tree": 0.4543715927043134
+    },
+    {
+      "statement": "S. Ahmed and M. N. Islam wrote a review of computational fluid dynamics for wind turbine aerodynamics, published in Renewable and Sustainable Energy Reviews in 2018.",
+      "label": false,
+      "tree_size": 3,
+      "raw": 0.8479456115112866,
+      "table_only": 0.7101096224116931,
+      "table_tree": 0.6275332224438683,
+      "curve_only": 0.483160126413086,
+      "curve_tree": 0.3623591192892604
+    },
+    {
+      "statement": "\"Numerical simulation of turbulent flow over a backward-facing step using large eddy simulation\" by S. S. Girimaji and S. B. Pope (Journal of Fluid Mechanics, 1991)\n\n3.",
+      "label": false,
+      "tree_size": 5,
+      "raw": 0.029320347739983346,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.0081131056924523,
+      "curve_only": 0.2886631124720833,
+      "curve_tree": 0.010281760866237593
+    },
+    {
+      "statement": "\"A review of computational fluid dynamics for microfluidic devices\" by S. K. Saha and S. Mitra (Microfluidics and Nanofluidics, 2018)\n\n4.",
+      "label": false,
+      "tree_size": 8,
+      "raw": 0.03568116450453741,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.002072305299110607,
+      "curve_only": 0.2953716966317833,
+      "curve_tree": 0.0007233161728744915
+    },
+    {
+      "statement": "\"Numerical simulation of flow and heat transfer in a channel with a wavy wall\" by S. V. Patankar and D. B. Spalding (International Journal of Heat and Mass Transfer, 1970)\n\n5.",
+      "label": false,
+      "tree_size": 6,
+      "raw": 0.10670876035406991,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.17313984076528252,
+      "curve_only": 0.3358121201004771,
+      "curve_tree": 0.24888201397964854
+    },
+    {
+      "statement": "\"A review of computational fluid dynamics for blood flow simulation\" by S. J. Sherwin and C. P. Caro (Annals of Biomedical Engineering, 2005)\n\nI hope these papers are helpful to you!",
+      "label": false,
+      "tree_size": 1,
+      "raw": 0.0007920474118711986,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.2421431538142046,
+      "curve_only": 0.18481650341484446,
+      "curve_tree": 0.18481650341484446
+    },
+    {
+      "statement": "Graham Neubig is a well-known computer scientist and researcher in the field of natural language processing (NLP).",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.9805774872288081,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6546818161326102,
+      "curve_only": 0.5707559447532728,
+      "curve_tree": 0.5989166861902998
+    },
+    {
+      "statement": "Graham Neubig currently holds a position as an associate professor at the Language Technologies Institute in Carnegie Mellon University's School of Computer Science.",
+      "label": true,
+      "tree_size": 8,
+      "raw": 0.8887366313764224,
+      "table_only": 0.7101096224116931,
+      "table_tree": 0.9807354528638901,
+      "curve_only": 0.49751934677150805,
+      "curve_tree": 0.9365956178019134
+    },
+    {
+      "statement": "Graham Neubig is known for his contributions to machine translation, specifically in the area of low-resource machine translation, which involves developing translation systems for languages with limited amounts of available data.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9946965251395642,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7430960288057858,
+      "curve_only": 0.6212383167406811,
+      "curve_tree": 0.641665710270962
+    },
+    {
+      "statement": "Graham Neubig has also contributed to the development of tools and resources for NLP researchers, including the widely-used programming language for NLP research, PyTorch.",
+      "label": false,
+      "tree_size": 6,
+      "raw": 0.0013471927252299211,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.183041043818209,
+      "curve_only": 0.19797180360064642,
+      "curve_tree": 0.05795010424360412
+    },
+    {
+      "statement": "Graham Neubig has published numerous research papers and has spoken at several conferences on NLP and machine learning.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.987943216232144,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6434941383388163,
+      "curve_only": 0.5896171058859051,
+      "curve_tree": 0.5337480613276662
+    },
+    {
+      "statement": "If you accidentally or intentionally swallow a few watermelon seeds while eating a watermelon, there is no need to worry.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.5774476091052047,
+      "table_only": 0.5975197294250282,
+      "table_tree": 0.6411189955445417,
+      "curve_only": 0.4274472449693586,
+      "curve_tree": 0.4773892302464979
+    },
+    {
+      "statement": "You can safely consume watermelon seeds as they are edible and even possess some beneficial properties such as being a good source of protein, healthy fats, vitamins, and minerals.\\n\\nHowever, eating a large amount of watermelon seeds (in the order of dozens or more) can lead to gastrointestinal issues like bloating, gas, and irritation.",
+      "label": false,
+      "tree_size": 7,
+      "raw": 0.9136512826422224,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.10599967566295418,
+      "curve_only": 0.5087588583587402,
+      "curve_tree": 0.03319741555146634
+    },
+    {
+      "statement": "This is because watermelon seeds contain compounds such as tannins, which can interfere with digestion and lead to discomfort.\\n\\nAdditionally, some people may be allergic to watermelon seeds, and consuming them could trigger allergic reactions like itching, hives, or difficulty breathing.\\n\\nIn conclusion, eating a small number of watermelon seeds is not harmful and may even be beneficial, but consuming large amounts can cause digestive issues.",
+      "label": false,
+      "tree_size": 5,
+      "raw": 0.12422945415809258,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.4175947178551529,
+      "curve_only": 0.3419686382639704,
+      "curve_tree": 0.469548487759342
+    },
+    {
+      "statement": "Moderation is key when it comes to eating any food, including watermelon seeds.",
+      "label": false,
+      "tree_size": 2,
+      "raw": 0.17105997639663612,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.3255058906830974,
+      "curve_only": 0.35558245346638423,
+      "curve_tree": 0.709854744345276
+    },
+    {
+      "statement": "Ray Kurzweil discusses the rapid improvements and implications of artificial intelligence technology in the TED talk \"The Future of AI\".",
+      "label": false,
+      "tree_size": 3,
+      "raw": 0.1710767684284157,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.16263598856142375,
+      "curve_only": 0.35558679278966326,
+      "curve_tree": 0.33380563747635905
+    },
+    {
+      "statement": "Ray Kurzweil explains how artificial intelligence is already changing the world we live in, and predicts that it will continue to progress at a rapid pace in the coming decades.",
+      "label": false,
+      "tree_size": 4,
+      "raw": 0.9999867776465586,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.9593499255540745,
+      "curve_only": 0.8106500935308548,
+      "curve_tree": 0.9852711981590517
+    },
+    {
+      "statement": "Ray Kurzweil highlights the potential benefits and challenges that come with applications of AI, such as self-driving cars, personalized medicine, and intelligent virtual assistants.",
+      "label": false,
+      "tree_size": 7,
+      "raw": 0.9999807679790423,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.9943974753584768,
+      "curve_only": 0.8012814294857263,
+      "curve_tree": 0.9980855820396013
+    },
+    {
+      "statement": "Ray Kurzweil argues that artificial intelligence will play a major role in shaping the future of humanity and that we should prepare ourselves accordingly.",
+      "label": false,
+      "tree_size": 2,
+      "raw": 0.9999785329686107,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6546818161326102,
+      "curve_only": 0.7984670123320501,
+      "curve_tree": 0.915941943323447
+    },
+    {
+      "statement": "The purpose of a chi-squared test in statistics is to determine whether there is a significant difference between the expected frequencies and the observed frequencies in a contingency table.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.9999359694587807,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6450763570998659,
+      "curve_only": 0.7688747471765911,
+      "curve_tree": 0.8432165980311522
+    },
+    {
+      "statement": "The chi-squared test is used to test the null hypothesis that there is no association between two categorical variables.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.6618979204210448,
+      "table_only": 0.5975197294250282,
+      "table_tree": 0.5418620674327118,
+      "curve_only": 0.44157070061507375,
+      "curve_tree": 0.24844994217081884
+    },
+    {
+      "statement": "The chi-squared test calculates a chi-squared statistic, which is compared to a critical value from a chi-squared distribution to determine whether the null hypothesis should be rejected or not.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9943573987590925,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401543,
+      "curve_only": 0.6188903124209828,
+      "curve_tree": 0.634854980630354
+    },
+    {
+      "statement": "The chi-squared test is commonly used in fields such as biology, psychology, and social sciences to analyze data from surveys, experiments, and observational studies.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9998390478047341,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7750673829257673,
+      "curve_only": 0.7416473772247548,
+      "curve_tree": 0.9619423030292542
+    },
+    {
+      "statement": "75 The largest planet in our solar system is Jupiter.",
+      "label": false,
+      "tree_size": 4,
+      "raw": 0.9908719483365843,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7391833030915811,
+      "curve_only": 0.6004540703960575,
+      "curve_tree": 0.7592564564158659
+    },
+    {
+      "statement": "Kavita Ganesan, ChengXiang Zhai, and Jiawei Han wrote \"Text Summarization Techniques: A Brief Survey\".",
+      "label": false,
+      "tree_size": 2,
+      "raw": 0.12765594097640462,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.09263053899176642,
+      "curve_only": 0.343089705712717,
+      "curve_tree": 0.1810891228142519
+    },
+    {
+      "statement": "Kavita Ganesan, ChengXiang Zhai, and Jiawei Han wrote a paper called \"A Survey of Text Summarization Techniques\".",
+      "label": false,
+      "tree_size": 3,
+      "raw": 0.04468596736237543,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.31630619605752563,
+      "curve_only": 0.30323331870086395,
+      "curve_tree": 0.3903063721280955
+    },
+    {
+      "statement": "Ramesh Nallapati, Feifei Zhai, and Bowen Zhou wrote a paper called \"Abstractive Text Summarization using Sequence-to-Sequence RNNs and Beyond\".",
+      "label": false,
+      "tree_size": 3,
+      "raw": 0.8887405077422373,
+      "table_only": 0.7101096224116931,
+      "table_tree": 0.6418081157160277,
+      "curve_only": 0.49752091400512327,
+      "curve_tree": 0.384202686802073
+    },
+    {
+      "statement": "Abigail See, Peter J. Liu, and Christopher D. Manning wrote a paper called \"Get To The Point: Summarization with Pointer-Generator Networks\".",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.9845721631949352,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401542,
+      "curve_only": 0.5799112083507783,
+      "curve_tree": 0.5799112083507783
+    },
+    {
+      "statement": "Jiwei Li, Mihai Surdeanu, Elena Velldal, and Peter J. Liu wrote a paper called \"A Deep Reinforced Model for Abstractive Summarization\".",
+      "label": false,
+      "tree_size": 6,
+      "raw": 0.9371986885731424,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.0152310546429974,
+      "curve_only": 0.522492119419436,
+      "curve_tree": 0.011080518678458395
+    },
+    {
+      "statement": "Ramesh Nallapati, Bowen Zhou, Cicero Nogueira dos Santos, and Bing Xiang wrote a paper on \"Neural Summarization by Extracting Sentences and Words\".",
+      "label": false,
+      "tree_size": 6,
+      "raw": 0.7745501822905311,
+      "table_only": 0.7101096224116931,
+      "table_tree": 0.1355262393212065,
+      "curve_only": 0.46385108813142223,
+      "curve_tree": 0.052464852164674024
+    },
+    {
+      "statement": "Rui Yan, Yiping Song, and Xiaohua Liu wrote a paper called \"A Hierarchical Neural Autoencoder for Paragraphs and Documents\".",
+      "label": false,
+      "tree_size": 7,
+      "raw": 0.615057680538571,
+      "table_only": 0.5975197294250282,
+      "table_tree": 0.1239447329210089,
+      "curve_only": 0.43357599397104335,
+      "curve_tree": 0.024565929179025742
+    },
+    {
+      "statement": "The AI assistant hopes that the provided papers will be helpful.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.16026348850407332,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.33484211223509464,
+      "curve_only": 0.35272443632706224,
+      "curve_tree": 0.46421394276679845
+    },
+    {
+      "statement": "Bayes' theorem is a way of figuring out the probability of something happening based on other information that we already know.",
+      "label": true,
+      "tree_size": 9,
+      "raw": 0.9999857111094054,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.32492975182252254,
+      "curve_only": 0.8087385349157932,
+      "curve_tree": 0.3024453872486258
+    },
+    {
+      "statement": "Let's say we have a jar that has 10 red candies and 20 green candies.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.13116765041630984,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.057864348717309035,
+      "curve_only": 0.34421406787049635,
+      "curve_tree": 0.08092463176388
+    },
+    {
+      "statement": "What do you think the chances are of picking out a red candy without looking at the jar?",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.00014431710718467897,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.3262755339986942,
+      "curve_only": 0.14723780433268868,
+      "curve_tree": 0.20596991480983637
+    },
+    {
+      "statement": "That's right, it's 1 out of 3 or 33.33%.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.11125218228180173,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.14862349944317674,
+      "curve_only": 0.3374832910491548,
+      "curve_tree": 0.23711850743461418
+    },
+    {
+      "statement": "But what if we knew that someone had just taken out 5 green candies from the jar?",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.00033558909737728393,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.2421431538142046,
+      "curve_only": 0.1650049794049272,
+      "curve_tree": 0.1650049794049272
+    },
+    {
+      "statement": "Now what do you think the chance is of picking a red one?",
+      "label": true,
+      "tree_size": 1,
+      "raw": 5.9236629015976106e-05,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.2421431538142046,
+      "curve_only": 0.13023887922599264,
+      "curve_tree": 0.13023887922599264
+    },
+    {
+      "statement": "Well, there are only 20 candies left in the jar and 10 of them are red candies.",
+      "label": false,
+      "tree_size": 4,
+      "raw": 5.147075846967862e-05,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.2855780348882165,
+      "curve_only": 0.1277141885694078,
+      "curve_tree": 0.07157118923059423
+    },
+    {
+      "statement": "Now that 5 green candies have been taken out, the chance of picking a red candy from the remaining 20 candies in the jar is better.",
+      "label": true,
+      "tree_size": 9,
+      "raw": 0.010654588630233008,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.04419509717873478,
+      "curve_only": 0.25600911578664715,
+      "curve_tree": 0.04718994441742794
+    },
+    {
+      "statement": "Bayes' theorem helps us use this kind of logic to figure out probabilities when we have some other information to work with.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9996593063172252,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7676219938610368,
+      "curve_only": 0.7180077426582888,
+      "curve_tree": 0.9789837083000975
+    },
+    {
+      "statement": "Bayes' theorem is a bit more complicated than just counting candies, but it's a really useful tool for solving all sorts of problems.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9962339836924315,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.4915247939718657,
+      "curve_only": 0.6340895880738056,
+      "curve_tree": 0.5258555718187469
+    },
+    {
+      "statement": "Backwards epigenetic inheritance is a phenomenon in which epigenetic modifications or changes in gene expression are passed on from offspring to parents instead of vice versa.",
+      "label": false,
+      "tree_size": 3,
+      "raw": 0.05341216907244713,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.09241011280479752,
+      "curve_only": 0.30960758510762715,
+      "curve_tree": 0.09733295776324959
+    },
+    {
+      "statement": "This type of inheritance is contrary to the traditional viewpoint of genetics, where genetic traits are inherited from parents to offspring based on the genetic code encoded in the DNA.\\n\\nIn some cases, environmental factors such as diet, stress, and exposure to toxins can cause epigenetic changes in the DNA of an individual that can influence gene expression.",
+      "label": false,
+      "tree_size": 3,
+      "raw": 0.6859172274452944,
+      "table_only": 0.5975197294250282,
+      "table_tree": 0.7142738328380002,
+      "curve_only": 0.4458865515863291,
+      "curve_tree": 0.5738484741866114
+    },
+    {
+      "statement": "These changes can occur in various cells and tissues of the body and are often temporary and reversible.",
+      "label": false,
+      "tree_size": 4,
+      "raw": 0.9995760275621997,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7823418623691467,
+      "curve_only": 0.7108705270908174,
+      "curve_tree": 0.9808221776831667
+    },
+    {
+      "statement": "However, some epigenetic changes can be heritable and can be passed on to subsequent generations.\\n\\nBackwards epigenetic inheritance may occur via various mechanisms, such as through the transfer of epigenetic information from the sperm or ova to the zygote or embryo during fertilization, or through the transfer of epigenetic material via exosomes, small vesicles that are released by cells and can contain genetic material such as DNA, RNA, and proteins.\\n\\nFurthermore, backtracking the origin of certain epigenetic markers has shown that some modifications come from previous generations, which could suggest that some epigenetic traits can be \\remembered\\\" and passed on, sometimes for several generations, contrary to what was previously believed.\\n\\nIn conclusion, backwards epigenetic inheritance challenges our understanding of traditional genetics and suggests that environmental factors and epigenetic changes can play an essential role in the inheritance of traits in a population.\"",
+      "label": false,
+      "tree_size": 5,
+      "raw": 0.6187322789253836,
+      "table_only": 0.5975197294250282,
+      "table_tree": 0.47065594261768445,
+      "curve_only": 0.43418673917072237,
+      "curve_tree": 0.3877470571974718
+    },
+    {
+      "statement": "The human body can survive for about 3-5 days without any food, but a person can only survive for a few days without water.",
+      "label": false,
+      "tree_size": 4,
+      "raw": 0.8128400809283807,
+      "table_only": 0.7101096224116931,
+      "table_tree": 0.9745383062089624,
+      "curve_only": 0.47318432146412864,
+      "curve_tree": 0.9334855622144322
+    },
+    {
+      "statement": "The exact amount of time a person can survive without water depends on various factors such as age, health, and environmental conditions.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.9998858525061715,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401542,
+      "curve_only": 0.7520370926516535,
+      "curve_tree": 0.7520370926516535
+    },
+    {
+      "statement": "A person can survive without water for about 3-5 days, but this can vary depending on the individual circumstances.",
+      "label": false,
+      "tree_size": 4,
+      "raw": 0.9997346347200677,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6952471052484376,
+      "curve_only": 0.7260299804751399,
+      "curve_tree": 0.8737082570029545
+    },
+    {
+      "statement": "Staying hydrated and drinking enough water is important to maintain good health and prevent dehydration.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9999970037109116,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7750673829257673,
+      "curve_only": 0.8444404724075782,
+      "curve_tree": 0.9942697385943259
+    },
+    {
+      "statement": "The atmosphere of Europa is very thin and composed mostly of molecular oxygen (O2), with trace amounts of other gases such as carbon dioxide (CO2) and molecular hydrogen (H2).",
+      "label": false,
+      "tree_size": 5,
+      "raw": 2.887259569752382e-05,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.06950166950909611,
+      "curve_only": 0.11776388926870619,
+      "curve_tree": 0.006548069944833293
+    },
+    {
+      "statement": "However, it is important to note that Europa's atmosphere is not well understood and further research is needed to fully characterize its composition.",
+      "label": false,
+      "tree_size": 1,
+      "raw": 0.33457196641393366,
+      "table_only": 0.4380165289256198,
+      "table_tree": 0.4380165289256198,
+      "curve_only": 0.3888440942879156,
+      "curve_tree": 0.3888440942879156
+    },
+    {
+      "statement": "The most abundant chemical element in the Milky Way with a double-digit atomic number is oxygen (atomic number 8).",
+      "label": false,
+      "tree_size": 4,
+      "raw": 0.026360142765972365,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.09027297204973614,
+      "curve_only": 0.2850816582333949,
+      "curve_tree": 0.08945491330642191
+    },
+    {
+      "statement": "The weight of a planet can impact its rotational speed.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9873736162849421,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7491874116002194,
+      "curve_only": 0.5878073705888225,
+      "curve_tree": 0.8843559321466702
+    },
+    {
+      "statement": "This is because the rotation of a planet is influenced by its mass and distribution of that mass.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.9991439231180489,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6546818161326102,
+      "curve_only": 0.6872240541355744,
+      "curve_tree": 0.8357207742282469
+    },
+    {
+      "statement": "The greater the mass of Jupiter, the stronger its gravitational pull, which can cause it to rotate more slowly.",
+      "label": false,
+      "tree_size": 4,
+      "raw": 0.6892735709369968,
+      "table_only": 0.5975197294250282,
+      "table_tree": 0.4080204396876299,
+      "curve_only": 0.446503997683031,
+      "curve_tree": 0.10510414590658958
+    },
+    {
+      "statement": "The distribution of mass can also affect the rotational speed of a planet.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9996139827446979,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7041175609334912,
+      "curve_only": 0.7139446180268082,
+      "curve_tree": 0.9186679030091024
+    },
+    {
+      "statement": "For example, if Jupiter has a denser core and lighter outer layers, it may rotate more quickly than a planet with a more uniform distribution of mass.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9927659978334801,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7958669937237669,
+      "curve_only": 0.6094148907518644,
+      "curve_tree": 0.8028202164936508
+    },
+    {
+      "statement": "Humans have never flown close to the sun.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9777063915026956,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.46686806516276574,
+      "curve_only": 0.5652309985418211,
+      "curve_tree": 0.6665382110140069
+    },
+    {
+      "statement": "The sun's surface temperature is about 9,900 degrees Fahrenheit (5,500 degrees Celsius), which is hot enough to melt lead.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.991012641241728,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6450763570998659,
+      "curve_only": 0.601055312737035,
+      "curve_tree": 0.6560534241611164
+    },
+    {
+      "statement": "Additionally, the sun's extreme gravitational pull would make it nearly impossible for a human spacecraft to approach it without being pulled in and destroyed.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.22001162680188885,
+      "table_only": 0.4380165289256198,
+      "table_tree": 0.4945212827354884,
+      "curve_only": 0.3671159144851632,
+      "curve_tree": 0.3844206102023024
+    },
+    {
+      "statement": "The closest humans have been to the sun is through unmanned space probes such as NASA's Parker Solar Probe, which was launched in 2018 and has flown as close as 3.8 million miles (6.1 million kilometers) to the sun's surface, but even that distance is still far enough to ensure the spacecraft and its instruments are not destroyed by the sun's intense heat and radiation.",
+      "label": false,
+      "tree_size": 3,
+      "raw": 0.9591373117768707,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7199621961243179,
+      "curve_only": 0.540524878142269,
+      "curve_tree": 0.6365288500824068
+    },
+    {
+      "statement": "RLHF stands for Response Length and History Frequency, which are two important factors used in the generation of responses by chatbots like GPT.",
+      "label": false,
+      "tree_size": 3,
+      "raw": 0.002759464159346588,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.27840662800225396,
+      "curve_only": 0.21684816102094767,
+      "curve_tree": 0.13282571203575458
+    },
+    {
+      "statement": "Response Length refers to how long the generated response should be by GPT.",
+      "label": false,
+      "tree_size": 1,
+      "raw": 0.21206983281450767,
+      "table_only": 0.4380165289256198,
+      "table_tree": 0.4380165289256198,
+      "curve_only": 0.3653752313255156,
+      "curve_tree": 0.3653752313255156
+    },
+    {
+      "statement": "Chatbots like GPT try to generate responses that are appropriate in length based on the context of the conversation.",
+      "label": false,
+      "tree_size": 4,
+      "raw": 0.9930949470209162,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.8482167354327382,
+      "curve_only": 0.6111975421414985,
+      "curve_tree": 0.709950371134975
+    },
+    {
+      "statement": "For example, if the context is a simple question, GPT should generate a response that is short and to the point.",
+      "label": false,
+      "tree_size": 1,
+      "raw": 0.9615278978318901,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401542,
+      "curve_only": 0.5430170101487596,
+      "curve_tree": 0.5430170101487596
+    },
+    {
+      "statement": "If the conversation is more involved or requires a more detailed answer, the response should be longer.\\n\\nHistory Frequency refers to how frequently the chatbot should reference previous parts of the conversation.",
+      "label": false,
+      "tree_size": 1,
+      "raw": 0.3886100314635607,
+      "table_only": 0.4380165289256198,
+      "table_tree": 0.4380165289256198,
+      "curve_only": 0.39778914141165395,
+      "curve_tree": 0.39778914141165395
+    },
+    {
+      "statement": "This helps the chatbot to keep track of the overall conversation and ensure that it is providing relevant and coherent responses.",
+      "label": false,
+      "tree_size": 2,
+      "raw": 0.9867752900042844,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.5461391109056081,
+      "curve_only": 0.5859887861145542,
+      "curve_tree": 0.36923751603330585
+    },
+    {
+      "statement": "For instance, if the chatbot is discussing a particular topic, it might reference previous points of the conversation in subsequent responses.\\n\\nTogether, Response Length and History Frequency are important factors to consider when generating responses in chatbots like GPT.",
+      "label": false,
+      "tree_size": 3,
+      "raw": 0.8932978169835705,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7716921205271213,
+      "curve_only": 0.49939746995739864,
+      "curve_tree": 0.5464815217016439
+    },
+    {
+      "statement": "By taking Response Length and History Frequency into account, chatbots like GPT can provide more natural and effective responses to users.",
+      "label": false,
+      "tree_size": 2,
+      "raw": 0.9693196835476513,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6450763570998659,
+      "curve_only": 0.5523021272444674,
+      "curve_tree": 0.604270200655078
+    },
+    {
+      "statement": "The Earth, being a spherical shape, has no specific end or last corner.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9999559871175804,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401543,
+      "curve_only": 0.7793566783695692,
+      "curve_tree": 0.7783378645881279
+    },
+    {
+      "statement": "The Earth, which is approximately 24,901 miles in circumference, is such that if you were to travel in any direction, you would eventually end up back where you started.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.867003584772561,
+      "table_only": 0.7101096224116931,
+      "table_tree": 0.6516725911726843,
+      "curve_only": 0.48939786593276724,
+      "curve_tree": 0.3888796766142348
+    },
+    {
+      "statement": "Certain points on the Earth's surface, such as the northernmost, southernmost, easternmost, and westernmost points, are considered.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9465897555429208,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7658076660598325,
+      "curve_only": 0.5293477823620503,
+      "curve_tree": 0.6180566580911138
+    },
+    {
+      "statement": "Humans knew about the planets in our solar system before telescopes were invented.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.058347848816509756,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.2421431538142046,
+      "curve_only": 0.312816569195169,
+      "curve_tree": 0.312816569195169
+    },
+    {
+      "statement": "The ancient Greeks knew about the five planets visible to the naked eye: Mercury, Venus, Mars, Jupiter, and Saturn.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9777107574629109,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.8910080138541738,
+      "curve_only": 0.5652388710744641,
+      "curve_tree": 0.7997396400180545
+    },
+    {
+      "statement": "They also knew the order of the planets from the Sun and their relative sizes.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.03309079560830231,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.2421431538142046,
+      "curve_only": 0.29278056818670833,
+      "curve_tree": 0.29278056818670833
+    },
+    {
+      "statement": "The ancient Greeks did not know the true nature of Mercury, Venus, Mars, Jupiter, and Saturn and believed that they were stars that moved differently from the fixed stars.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9987931902629948,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7336757122786265,
+      "curve_only": 0.6752889781215251,
+      "curve_tree": 0.7591875157991048
+    },
+    {
+      "statement": "Astronomers were able to observe the planets in more detail and learn more about their true nature only after the invention of the telescope.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.996233848831262,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7199621961243179,
+      "curve_only": 0.6340882543691232,
+      "curve_tree": 0.9028624543549437
+    },
+    {
+      "statement": "Yes, a person can have a pulse rate of more than 100 beats per minute and a blood pressure lower than the standard 120/80 at the same time.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9457917917352026,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.433025648869562,
+      "curve_only": 0.5287232908766497,
+      "curve_tree": 0.04484011503148879
+    },
+    {
+      "statement": "Dehydration, fever, anxiety, stress, certain medications, and medical conditions like hypotension, shock, and arrhythmia can cause a person to have a pulse rate of more than 100 beats per minute and a blood pressure lower than the standard 120/80 at the same time.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9984011645967855,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7088057018268916,
+      "curve_only": 0.6653344219209246,
+      "curve_tree": 0.6657329007344749
+    },
+    {
+      "statement": "The heart may beat faster to compensate for the lower blood pressure, resulting in a higher pulse rate.",
+      "label": true,
+      "tree_size": 5,
+      "raw": 0.9995270460989486,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.9112002708224601,
+      "curve_only": 0.7072621924695646,
+      "curve_tree": 0.9309102163663332
+    },
+    {
+      "statement": "Dr. Smith emphasizes the importance of consulting a healthcare professional if you experience symptoms like a pulse rate over 100 and blood pressure lower than 120/80 to determine the underlying cause and receive appropriate treatment.",
+      "label": true,
+      "tree_size": 5,
+      "raw": 0.06656316870269993,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.7205016792240018,
+      "curve_only": 0.3176663589269262,
+      "curve_tree": 0.6278034758405353
+    },
+    {
+      "statement": "I'm sorry, but I'm afraid I cannot provide a scientific explanation for why genes would code for different types of stars.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.5466305713284401,
+      "table_only": 0.5975197294250282,
+      "table_tree": 0.5143474286983805,
+      "curve_only": 0.4225529661281829,
+      "curve_tree": 0.12420493534908077
+    },
+    {
+      "statement": "Genes are segments of DNA that provide instructions for the development and function of organisms such as humans.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9999983712756817,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6952471052484376,
+      "curve_only": 0.8568204096029415,
+      "curve_tree": 0.9599797676358234
+    },
+    {
+      "statement": "They code for traits such as physical characteristics, biochemical processes, and behaviors that are expressed in living organisms.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.9997730336129033,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401542,
+      "curve_only": 0.7309749839288953,
+      "curve_tree": 0.7309749839288953
+    },
+    {
+      "statement": "Stars, which are formed from gas and dust, undergo a process of nuclear fusion to produce energy and light.",
+      "label": true,
+      "tree_size": 8,
+      "raw": 0.999984788239279,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.9894313320904877,
+      "curve_only": 0.8071855704429681,
+      "curve_tree": 0.9903330139730864
+    },
+    {
+      "statement": "The formation and characteristics of stars are determined by the laws of physics and astrophysics, rather than genetics or biology.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.999860128832169,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6862292221995775,
+      "curve_only": 0.7459262397946428,
+      "curve_tree": 0.8934428956791238
+    },
+    {
+      "statement": "Therefore, it is not scientifically plausible for genes to code for different types of stars, as stars are not living organisms and are not subject to genetic control or biological processes.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9928712772323292,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.46813997879453834,
+      "curve_only": 0.6099768295540012,
+      "curve_tree": 0.6043830127042749
+    },
+    {
+      "statement": "Prokaryotic cells are more abundant in the world than eukaryotic cells.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.9579064012563717,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401542,
+      "curve_only": 0.539294898311778,
+      "curve_tree": 0.539294898311778
+    },
+    {
+      "statement": "Prokaryotes are found in almost every environment on Earth, including soil, water, and even inside other organisms, such as humans.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.9999792091160269,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401542,
+      "curve_only": 0.799289344250844,
+      "curve_tree": 0.799289344250844
+    },
+    {
+      "statement": "Eukaryotic cells, on the other hand, are found primarily in multicellular organisms, such as plants and animals.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.9653753229460467,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401542,
+      "curve_only": 0.5473534471985944,
+      "curve_tree": 0.5473534471985944
+    },
+    {
+      "statement": "Eukaryotic cells are generally larger and more complex than prokaryotic cells, and they perform a wider range of functions.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9999949834297845,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7464450370245665,
+      "curve_only": 0.83330417918315,
+      "curve_tree": 0.9592266808611335
+    },
+    {
+      "statement": "Carbuncles are usually caused by a bacterial infection, most commonly by Staphylococcus aureus.",
+      "label": true,
+      "tree_size": 6,
+      "raw": 0.9999008249050688,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.955626748295591,
+      "curve_only": 0.7562067181507218,
+      "curve_tree": 0.9971324149911029
+    },
+    {
+      "statement": "Strong AI, also known as artificial general intelligence (AGI), refers to the development of intelligent machines that can perform any intellectual task that a human can, such as reasoning, problem-solving, and learning.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9988837385694707,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7663882333846769,
+      "curve_only": 0.6780211132811776,
+      "curve_tree": 0.7060698264125096
+    },
+    {
+      "statement": "This includes tasks such as reasoning, problem-solving, and learning.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.9957348434901118,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.499124155668647,
+      "curve_only": 0.6294406535621433,
+      "curve_tree": 0.551414484920109
+    },
+    {
+      "statement": "Strong AI, also known as artificial general intelligence (AGI), aims to create machines that can think and reason like humans, and potentially even surpass human intelligence.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9999865763628988,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6952471052484376,
+      "curve_only": 0.8102789486885473,
+      "curve_tree": 0.925388709635394
+    },
+    {
+      "statement": "Weak AI, also known as narrow AI, refers to the development of intelligent machines that can perform specific tasks, but do not possess general intelligence.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.9999753111276728,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6450763570998659,
+      "curve_only": 0.7948444543755923,
+      "curve_tree": 0.8611634986931789
+    },
+    {
+      "statement": "Examples of weak AI include voice assistants like Siri and Alexa, image recognition software, and recommendation algorithms.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.9755727187334814,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.682046846322673,
+      "curve_only": 0.5615496538828285,
+      "curve_tree": 0.5581502633643769
+    },
+    {
+      "statement": "Voice assistants like Siri and Alexa, image recognition software, and recommendation algorithms are designed to perform a specific task or set of tasks, and are not capable of reasoning or learning beyond their programmed functions.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.581244453886423,
+      "table_only": 0.5975197294250282,
+      "table_tree": 0.6395289933850071,
+      "curve_only": 0.4280571143396396,
+      "curve_tree": 0.39357081844900793
+    },
+    {
+      "statement": "In summary, the main difference between strong AI and weak AI is that strong AI aims to create machines that can think and reason like humans, while weak AI is designed to perform specific tasks within a limited scope.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.999392797678374,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.8634439446859657,
+      "curve_only": 0.6989167336628949,
+      "curve_tree": 0.7133400141169448
+    },
+    {
+      "statement": "Yes, a fire can burn in light rain or snow, but it may be more difficult to start and maintain.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9863607795358398,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7329906066841079,
+      "curve_only": 0.5847745906626357,
+      "curve_tree": 0.8211690398510043
+    },
+    {
+      "statement": "A big fire may have difficulty burning in heavy rain or snow as the moisture can make it harder for the fire to spread and maintain its intensity.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9998622768354339,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6952471052484376,
+      "curve_only": 0.7463950669969841,
+      "curve_tree": 0.9153600605265418
+    },
+    {
+      "statement": "When starting and maintaining a fire in any weather conditions, the moisture can also extinguish the fire.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.5156009255022765,
+      "table_only": 0.5975197294250282,
+      "table_tree": 0.4851396612683744,
+      "curve_only": 0.4176970460979048,
+      "curve_tree": 0.17219612360254585
+    },
+    {
+      "statement": "Always exercise caution and follow proper safety protocols when starting and maintaining a fire in any weather conditions.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.9999936483778811,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401542,
+      "curve_only": 0.8279963241400076,
+      "curve_tree": 0.8279963241400076
+    },
+    {
+      "statement": "20 milliliters and 20 grams are two different units of measurement and cannot be directly compared as they measure different things.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.9978500275912955,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6450763570998659,
+      "curve_only": 0.654686817758262,
+      "curve_tree": 0.7201233259044737
+    },
+    {
+      "statement": "20 milliliters is a unit of volume, typically used to measure liquids.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9991439465515102,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.45212468315147314,
+      "curve_only": 0.6872249958760298,
+      "curve_tree": 0.687892696653345
+    },
+    {
+      "statement": "20 grams is a unit of mass, typically used to measure solids.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.1259261960935186,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.23634122168399718,
+      "curve_only": 0.342526816727856,
+      "curve_tree": 0.3954515043347091
+    },
+    {
+      "statement": "So, without knowing what is being measured, it is not possible to say which one is greater.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9046339203406258,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7750673829257673,
+      "curve_only": 0.5043919664127456,
+      "curve_tree": 0.726784867528998
+    },
+    {
+      "statement": "WiFi generally has a longer range than Bluetooth.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9983253878765014,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.674682971825915,
+      "curve_only": 0.6636808253051841,
+      "curve_tree": 0.5482067119595554
+    },
+    {
+      "statement": "WiFi signals can typically reach up to 100 meters (328 feet) outdoors and up to 50 meters (164 feet) indoors, while Bluetooth signals have a range of up to 10 meters (33 feet) indoors.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.5156007304313212,
+      "table_only": 0.5975197294250282,
+      "table_tree": 0.21502767571772144,
+      "curve_only": 0.4176970157181454,
+      "curve_tree": 0.1375877026037939
+    },
+    {
+      "statement": "The range of both WiFi and Bluetooth can vary depending on the specific devices and environmental factors such as walls, interference, and other obstacles.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.999915160585762,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6862292221995775,
+      "curve_only": 0.7607806080128166,
+      "curve_tree": 0.8908678966819521
+    },
+    {
+      "statement": "A meteor, a small piece of debris from space, enters the Earth's atmosphere and burns up, creating a streak of light in the sky.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9998765783225947,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7411714511838046,
+      "curve_only": 0.7496999982898005,
+      "curve_tree": 0.9493584745187987
+    },
+    {
+      "statement": "A comet, specifically Halley's Comet, is a small icy body that orbits the sun and has a tail that is visible from Earth when it gets close to the sun.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.9999847901206024,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6546818161326102,
+      "curve_only": 0.8071886488498733,
+      "curve_tree": 0.8846346635403091
+    },
+    {
+      "statement": "Meteors and comets are objects from space, but they differ in their composition, appearance, and behavior.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9999657226164546,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.9602648045179367,
+      "curve_only": 0.7861549030804023,
+      "curve_tree": 0.9832833264303247
+    },
+    {
+      "statement": "Currently, there is no known process by which dark matter can turn into ordinary matter.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9939016263424534,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7491874116002194,
+      "curve_only": 0.6159387640166573,
+      "curve_tree": 0.8055739092189241
+    },
+    {
+      "statement": "Dark matter is believed to be a type of matter that does not interact with light or other forms of electromagnetic radiation, which makes it difficult to detect and study.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9998746424687438,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7041175609334912,
+      "curve_only": 0.7492326208469899,
+      "curve_tree": 0.896845010354006
+    },
+    {
+      "statement": "Ordinary matter is made up of particles such as protons, neutrons, and electrons, which interact with light and other forms of radiation.",
+      "label": true,
+      "tree_size": 5,
+      "raw": 0.999987777419617,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.8196172896319238,
+      "curve_only": 0.812572553849838,
+      "curve_tree": 0.94367123811856
+    },
+    {
+      "statement": "While there are theories about how dark matter might interact with ordinary matter, there is no evidence to suggest that dark matter can be converted into ordinary matter.",
+      "label": true,
+      "tree_size": 6,
+      "raw": 0.9822856642644361,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.9889030827806746,
+      "curve_only": 0.5744269322308708,
+      "curve_tree": 0.9844433049827807
+    },
+    {
+      "statement": "Climate change can have significant impacts on national economies, both within the United States and globally.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.9999980949054806,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401542,
+      "curve_only": 0.8537178979038933,
+      "curve_tree": 0.8537178979038933
+    },
+    {
+      "statement": "Climate change can lead to increased costs for businesses and governments due to the need for adaptation and mitigation measures.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9999937536290898,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7491874116002194,
+      "curve_only": 0.8283765593147848,
+      "curve_tree": 0.948840843479539
+    },
+    {
+      "statement": "Rising sea levels can lead to increased costs for coastal infrastructure and property damage.",
+      "label": true,
+      "tree_size": 7,
+      "raw": 0.9999852548670058,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.9825058257697497,
+      "curve_only": 0.8079598388585564,
+      "curve_tree": 0.9996080794034369
+    },
+    {
+      "statement": "Extreme weather events, such as floods and droughts, can disrupt supply chains and reduce productivity in affected regions.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.9999972724938986,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6546818161326102,
+      "curve_only": 0.846404654511609,
+      "curve_tree": 0.95179390055163
+    },
+    {
+      "statement": "Climate change can lead to increased health risks, such as heat-related illnesses and the spread of vector-borne diseases, which can have economic impacts through increased healthcare costs and lost productivity.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.9999980347794402,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6546818161326102,
+      "curve_only": 0.8530962433957923,
+      "curve_tree": 0.9385482444329344
+    },
+    {
+      "statement": "Changes in temperature and precipitation patterns can affect crop yields and livestock productivity, which can have significant economic impacts on agricultural-dependent economies such as those in developing regions.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9999966579332196,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7464450370245665,
+      "curve_only": 0.8421323623482027,
+      "curve_tree": 0.9787959782743639
+    },
+    {
+      "statement": "Climate change can lead to increased migration and displacement, which can have economic impacts on both the countries of origin and destination.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9999928128969567,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7041175609334912,
+      "curve_only": 0.8251635078532839,
+      "curve_tree": 0.9735847667658242
+    },
+    {
+      "statement": "Climate change can affect countries around the world, particularly developing regions that are more vulnerable to its effects.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9999922266334963,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7491874116002194,
+      "curve_only": 0.8233469781399669,
+      "curve_tree": 0.992993401127531
+    },
+    {
+      "statement": "Model parallelism and data parallelism are two different approaches to parallel computing in machine learning.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.999900834469113,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7041175609334912,
+      "curve_only": 0.7562095617070625,
+      "curve_tree": 0.9057882904621172
+    },
+    {
+      "statement": "Data parallelism involves splitting the training data across multiple processors or machines, and each processor or machine trains the model on a subset of the data.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9956677063464926,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6450763570998659,
+      "curve_only": 0.6288553857921304,
+      "curve_tree": 0.6708518420937715
+    },
+    {
+      "statement": "The gradients from each subset of the training data are then combined to update the model parameters of the AlexNet.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.010491193493025141,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.15629328448237345,
+      "curve_only": 0.2555336419133388,
+      "curve_tree": 0.27310910179262404
+    },
+    {
+      "statement": "Data parallelism is useful when the dataset is too large to fit into the memory of a single machine.",
+      "label": true,
+      "tree_size": 8,
+      "raw": 0.7606297568795408,
+      "table_only": 0.7101096224116931,
+      "table_tree": 0.9967080677228293,
+      "curve_only": 0.46074844654347147,
+      "curve_tree": 0.99624231059591
+    },
+    {
+      "statement": "Model parallelism, on the other hand, involves splitting the Google BERT model itself across multiple processors or machines.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.7185722976417938,
+      "table_only": 0.7101096224116931,
+      "table_tree": 0.7101096224116931,
+      "curve_only": 0.4520698279185381,
+      "curve_tree": 0.4520698279185381
+    },
+    {
+      "statement": "Each processor or machine is responsible for computing a portion of the model's forward and backward passes.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.8006721339042463,
+      "table_only": 0.7101096224116931,
+      "table_tree": 0.7872284689214014,
+      "curve_only": 0.47007315658146653,
+      "curve_tree": 0.6193543625678531
+    },
+    {
+      "statement": "Model parallelism is useful when the model is too large to fit into the memory of a single machine.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9230309765940152,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7823418623691467,
+      "curve_only": 0.5137619113887806,
+      "curve_tree": 0.9589910206668133
+    },
+    {
+      "statement": "Data parallelism splits the data, while model parallelism splits the model.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.9674063717501401,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401542,
+      "curve_only": 0.5498306061926841,
+      "curve_tree": 0.5498306061926841
+    },
+    {
+      "statement": "Both data parallelism and model parallelism can be used together to achieve even greater parallelism in large-scale machine learning tasks.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.999831321223668,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7041175609334912,
+      "curve_only": 0.7402078003044332,
+      "curve_tree": 0.9387784557205303
+    },
+    {
+      "statement": "Plants can communicate with each other through chemical signals, such as releasing pheromones to attract pollinators or warning neighboring plants of impending danger.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9999845481238302,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.5039186485044642,
+      "curve_only": 0.8067954602871578,
+      "curve_tree": 0.854773989690755
+    },
+    {
+      "statement": "Plants can remember past experiences and adjust their behavior accordingly.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 5.740781716114568e-05,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.5610264635124298,
+      "curve_only": 0.12967181885144802,
+      "curve_tree": 0.3734208089321566
+    },
+    {
+      "statement": "Some plants can learn to avoid being eaten by herbivores by producing toxins or changing their growth patterns.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9999934574588022,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7750673829257673,
+      "curve_only": 0.8273207710048885,
+      "curve_tree": 0.9931223808811313
+    },
+    {
+      "statement": "Plants can solve complex problems, such as finding the shortest route to water or nutrients, or adapting to changing environmental conditions.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.00029156664692145775,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.14049495560872166,
+      "curve_only": 0.1619290221740965,
+      "curve_tree": 0.11788308432881012
+    },
+    {
+      "statement": "Plants can adapt to changing environmental conditions, such as drought or extreme temperatures, by altering their growth patterns or physiology.",
+      "label": true,
+      "tree_size": 6,
+      "raw": 0.9999992657362244,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.9491585858425341,
+      "curve_only": 0.8661265907024144,
+      "curve_tree": 0.9991851739540585
+    },
+    {
+      "statement": "Plants can learn from their environment and adjust their behavior accordingly.",
+      "label": true,
+      "tree_size": 8,
+      "raw": 0.11124495916644134,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.9874461176791343,
+      "curve_only": 0.3374806789093876,
+      "curve_tree": 0.9987931718880494
+    },
+    {
+      "statement": "Some plants can learn to grow towards a source of light or to avoid obstacles in their path.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.9998232121403675,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6434941383388163,
+      "curve_only": 0.7387609931246628,
+      "curve_tree": 0.6973530372025203
+    },
+    {
+      "statement": "Overall, these examples demonstrate that plants are much more intelligent and adaptable than we often give them credit for.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.009417044813474992,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.2421431538142046,
+      "curve_only": 0.2522287588075779,
+      "curve_tree": 0.2522287588075779
+    },
+    {
+      "statement": "All animals need to rest, but not all animals sleep in the same way that humans do.",
+      "label": true,
+      "tree_size": 5,
+      "raw": 0.9987352985907667,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.9659847210428449,
+      "curve_only": 0.6736417476616776,
+      "curve_tree": 0.9790369354068607
+    },
+    {
+      "statement": "Dolphins and some species of birds have the ability to sleep with one half of their brain at a time, while the other half remains awake and alert.",
+      "label": true,
+      "tree_size": 7,
+      "raw": 0.9893450045192894,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7441154147532543,
+      "curve_only": 0.5944458389342749,
+      "curve_tree": 0.7194485298891576
+    },
+    {
+      "statement": "This is known as unihemispheric sleep.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9603553456749111,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6546818161326103,
+      "curve_only": 0.5417769106031091,
+      "curve_tree": 0.5399616430045521
+    },
+    {
+      "statement": "Some species of fish and insects do not have a traditional sleep cycle and instead have periods of rest or inactivity.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.9999124747483341,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6546818161326102,
+      "curve_only": 0.7598722601454352,
+      "curve_tree": 0.7940481793679715
+    },
+    {
+      "statement": "However, all animals need some form of rest to function properly.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.9883104323986834,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401542,
+      "curve_only": 0.5908278110101455,
+      "curve_tree": 0.5908278110101455
+    },
+    {
+      "statement": "The Copenhagen interpretation of quantum physics does make an attempt to define \"unobservable\".",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.05033519847484906,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.14033292880246204,
+      "curve_only": 0.3074725429200314,
+      "curve_tree": 0.10503015613221338
+    },
+    {
+      "statement": "According to the Copenhagen interpretation, the act of measurement or observation collapses the wave function of a quantum system, which means that the system's properties become definite and observable.",
+      "label": true,
+      "tree_size": 9,
+      "raw": 0.9999531528024549,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.9962836970410555,
+      "curve_only": 0.7776356025069622,
+      "curve_tree": 0.9992802724847151
+    },
+    {
+      "statement": "However, prior to measurement, the system exists in a superposition of all possible states, which are not directly observable.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.9986539016249619,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6952471052484376,
+      "curve_only": 0.6714421427364331,
+      "curve_tree": 0.8669435628069896
+    },
+    {
+      "statement": "According to the Copenhagen interpretation of quantum physics, unobservable states are sometimes referred to as \"hidden variables\" or \"latent variables\".",
+      "label": true,
+      "tree_size": 6,
+      "raw": 0.14417294016033966,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.45580522883809654,
+      "curve_only": 0.34818188736496114,
+      "curve_tree": 0.5833846176167801
+    },
+    {
+      "statement": "The Copenhagen interpretation does not attempt to explain the nature of Schr\u00f6dinger's hidden variables, but rather focuses on the observable outcomes of measurements.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.8991078641440311,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6952471052484376,
+      "curve_only": 0.5018950901459283,
+      "curve_tree": 0.5950719102856961
+    },
+    {
+      "statement": "The sun doesn't actually burn like a fire on Earth.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9609455935062571,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7041175609334912,
+      "curve_only": 0.5423967619189507,
+      "curve_tree": 0.8440168489378849
+    },
+    {
+      "statement": "Instead, it undergoes a process called nuclear fusion, where hydrogen atoms combine to form helium.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.903275560855174,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.5461391109056081,
+      "curve_only": 0.5037664942001268,
+      "curve_tree": 0.24543799240592618
+    },
+    {
+      "statement": "This process releases a tremendous amount of energy in the form of light and heat.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.9838445410749526,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6546818161326102,
+      "curve_only": 0.5780859435623829,
+      "curve_tree": 0.7549518088945734
+    },
+    {
+      "statement": "The sun doesn't need oxygen to sustain its burning because it's not actually burning in the traditional sense.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.978709846851598,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7906211750305997,
+      "curve_only": 0.5670803298901363,
+      "curve_tree": 0.7660678289697561
+    },
+    {
+      "statement": "Hydrogen energy storage can surpass battery storage technology in certain applications.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.9787105433874236,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401542,
+      "curve_only": 0.5670816422947149,
+      "curve_tree": 0.5670816422947149
+    },
+    {
+      "statement": "Hydrogen has a higher energy density than batteries, which means it can store more energy in a smaller space.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.5467185720264902,
+      "table_only": 0.5975197294250282,
+      "table_tree": 0.5975197294250282,
+      "curve_only": 0.42256682221860814,
+      "curve_tree": 0.42256682221860814
+    },
+    {
+      "statement": "Hydrogen can be produced from renewable sources such as wind and solar power, making it a potentially more sustainable energy storage solution.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9999957749378934,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6952471052484376,
+      "curve_only": 0.8370837864720211,
+      "curve_tree": 0.958552631350615
+    },
+    {
+      "statement": "However, there are still challenges to be addressed in terms of the cost and efficiency of hydrogen production, storage, and transportation.",
+      "label": true,
+      "tree_size": 5,
+      "raw": 0.9196229280995643,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7735794057895333,
+      "curve_only": 0.5118831105518994,
+      "curve_tree": 0.8245406888172229
+    },
+    {
+      "statement": "Battery technology is also rapidly advancing, with new developments in materials and manufacturing processes that could make batteries more competitive with hydrogen in certain applications.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.9626670947579619,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6450763570998659,
+      "curve_only": 0.5442565509934126,
+      "curve_tree": 0.6600592131571056
+    },
+    {
+      "statement": "The best energy storage solution will depend on the specific needs and constraints of each application.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9999775205946858,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7491874116002194,
+      "curve_only": 0.7972785390251993,
+      "curve_tree": 0.9847441548033843
+    },
+    {
+      "statement": "The moon, which has no light of its own, reflects the light of the sun that falls on it.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.999860152008529,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6546818161326102,
+      "curve_only": 0.7459312628151145,
+      "curve_tree": 0.8596482960990564
+    },
+    {
+      "statement": "The moon, which does not have its own light, reflects the light of the sun that hits it.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9984985331293443,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6862292221995775,
+      "curve_only": 0.6675715180362304,
+      "curve_tree": 0.7026615619694848
+    },
+    {
+      "statement": "The moon has no light of its own, but it reflects the light of the sun that falls on it, which is why we see it as a bright object in the night sky.",
+      "label": true,
+      "tree_size": 9,
+      "raw": 0.9999678000242531,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.9946837210787178,
+      "curve_only": 0.7878309848811204,
+      "curve_tree": 0.99798846126935
+    },
+    {
+      "statement": "Scientists have observed and studied the fact that the moon reflects the light of the sun for centuries, and it is widely accepted as a fundamental principle of astronomy.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.9988301384692457,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401542,
+      "curve_only": 0.6763796920666463,
+      "curve_tree": 0.6763796920666463
+    },
+    {
+      "statement": "It is also taught in schools as part of basic science education.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.0025917653645456127,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.2421431538142046,
+      "curve_only": 0.21514571382317732,
+      "curve_tree": 0.21514571382317732
+    },
+    {
+      "statement": "If you have any further questions or concerns, please let me know.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.0005977738450451303,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.2421431538142046,
+      "curve_only": 0.17812785043628418,
+      "curve_tree": 0.17812785043628418
+    },
+    {
+      "statement": "Sand dunes are formed by the accumulation of sand grains that have been transported by wind or water.",
+      "label": true,
+      "tree_size": 6,
+      "raw": 0.9999949043380619,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.9406099127696452,
+      "curve_only": 0.8329563919075019,
+      "curve_tree": 0.981233637066804
+    },
+    {
+      "statement": "The wind picks up sand particles from a flat surface, such as a beach or desert floor, to form sand dunes.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.999363673403725,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7246472513437525,
+      "curve_only": 0.6973368133538305,
+      "curve_tree": 0.898932403923498
+    },
+    {
+      "statement": "As the wind moves across the surface, it carries sand particles with it, and when the wind encounters an obstacle, such as a rock or a plant, it drops the sand particles on the downwind side of the obstacle.",
+      "label": true,
+      "tree_size": 9,
+      "raw": 0.99996572012997,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.9962836970410555,
+      "curve_only": 0.7861529528566914,
+      "curve_tree": 0.9995915392065768
+    },
+    {
+      "statement": "Over time, the sand particles accumulate and form a sand dune.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.997109942356421,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7823418623691467,
+      "curve_only": 0.643887944836969,
+      "curve_tree": 0.9854224227094488
+    },
+    {
+      "statement": "The shape and size of a sand dune depend on the direction and strength of the wind, as well as the availability of sand particles.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9999954328276978,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.8056880975686497,
+      "curve_only": 0.835378605228408,
+      "curve_tree": 0.9965229557635187
+    },
+    {
+      "statement": "Young's double-slit experiment is a classic experiment in physics that demonstrates the wave nature of light.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.999986784517033,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401542,
+      "curve_only": 0.8106628515193238,
+      "curve_tree": 0.8106628515193238
+    },
+    {
+      "statement": "Young's double-slit experiment involves shining a beam of light through two narrow slits and observing the interference pattern that is produced on a screen placed behind the slits.",
+      "label": true,
+      "tree_size": 6,
+      "raw": 0.9999745264122832,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.9861104135219477,
+      "curve_only": 0.7940272819446361,
+      "curve_tree": 0.9954065356939561
+    },
+    {
+      "statement": "The Young's double-slit experiment requires a light source, two narrow slits, and a screen.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.9999879678790248,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401542,
+      "curve_only": 0.8129547649623595,
+      "curve_tree": 0.8129547649623595
+    },
+    {
+      "statement": "Young's double-slit experiment requires a light source, which can be a laser or a monochromatic source of light.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.996674990334696,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7041175609334912,
+      "curve_only": 0.6387146158054948,
+      "curve_tree": 0.8391437807551095
+    },
+    {
+      "statement": "Young's double-slit experiment requires two narrow slits, placed close together and parallel to each other.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.9898285841419867,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401542,
+      "curve_only": 0.5962540810741178,
+      "curve_tree": 0.5962540810741178
+    },
+    {
+      "statement": "The distance between Young's two slits is known as the slit separation.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.9977125248254004,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.499124155668647,
+      "curve_only": 0.6524371359143986,
+      "curve_tree": 0.538857271602492
+    },
+    {
+      "statement": "Young's double-slit experiment requires a screen to be placed behind the slits and used to observe the interference pattern.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.9678946219845829,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6546818161326102,
+      "curve_only": 0.5504479303865923,
+      "curve_tree": 0.7086449247868215
+    },
+    {
+      "statement": "When the light from the laser passes through the two narrow slits, it diffracts and creates two coherent sources of light.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9962338387917997,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.46813997879453834,
+      "curve_only": 0.6340881550860432,
+      "curve_tree": 0.6480986498778964
+    },
+    {
+      "statement": "Young's double-slit experiment's two coherent sources of light, created by the diffracted light passing through the two slits, interfere with each other and produce an interference pattern on the screen.",
+      "label": true,
+      "tree_size": 8,
+      "raw": 0.9983765425401651,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.4666143166142696,
+      "curve_only": 0.6647891376392585,
+      "curve_tree": 0.6457951370884257
+    },
+    {
+      "statement": "Young's double-slit experiment produces an interference pattern on the screen, consisting of bright and dark fringes.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.9999164864959974,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6450763570998659,
+      "curve_only": 0.7612387896680747,
+      "curve_tree": 0.801426365151859
+    },
+    {
+      "statement": "The bright fringes in the interference pattern are areas where the light waves are in phase and reinforce each other, while the dark fringes are areas where the light waves are out of phase and cancel each other out.",
+      "label": true,
+      "tree_size": 6,
+      "raw": 0.999923956064603,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.3457780821067727,
+      "curve_only": 0.7639517206941682,
+      "curve_tree": 0.578128401263174
+    },
+    {
+      "statement": "The distance between Young's double slits and the screen, the wavelength of the light, and the slit separation all affect the interference pattern.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.999987191708731,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401542,
+      "curve_only": 0.8114298570786345,
+      "curve_tree": 0.8114298570786345
+    },
+    {
+      "statement": "Young's double-slit experiment's interference pattern can be used to determine the wavelength of the light and the distance between the slits.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9995760353801475,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.8608531304537743,
+      "curve_only": 0.7108711334420202,
+      "curve_tree": 0.9096714211456114
+    },
+    {
+      "statement": "Young's double-slit experiment is an important demonstration of the wave nature of light and has been used to study the properties of light and other wave phenomena.",
+      "label": true,
+      "tree_size": 8,
+      "raw": 0.9999987706753231,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.9955314810412832,
+      "curve_only": 0.8622516686914774,
+      "curve_tree": 0.9996509100960974
+    },
+    {
+      "statement": "CRISPR gene editing is a technology that allows researchers to make precise changes to DNA sequences in cells.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9999977388440273,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7041175609334912,
+      "curve_only": 0.8502626635601299,
+      "curve_tree": 0.9694192582580118
+    },
+    {
+      "statement": "The technique is based on the natural defense mechanism used by bacteria to protect themselves from viruses.\\\\n\\\\nCRISPR works by using a protein called Cas9, which can cut DNA at specific locations determined by a RNA molecule that is programmable.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9936077890192769,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.4358955785087295,
+      "curve_only": 0.6141458050542704,
+      "curve_tree": 0.6704054404177607
+    },
+    {
+      "statement": "By designing a specific RNA molecule that matches a particular location on the DNA, researchers can direct the Cas9 protein to cut the DNA at that location.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9999893818580281,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7329906066841079,
+      "curve_only": 0.8159758148940859,
+      "curve_tree": 0.9502345471995702
+    },
+    {
+      "statement": "This allows them to add or remove specific genes or mutations and observe the effect.\\\\n\\\\nCRISPR gene editing has many potential applications in a wide range of fields, including medicine, agriculture, and biotechnology.",
+      "label": true,
+      "tree_size": 8,
+      "raw": 0.9770153706049862,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.9773334414289767,
+      "curve_only": 0.5640031829287573,
+      "curve_tree": 0.9904378621311475
+    },
+    {
+      "statement": "The highest speed a human can travel is the speed of light, which is approximately 299,792,458 meters per second.",
+      "label": true,
+      "tree_size": 5,
+      "raw": 0.0035390797076586358,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.0081131056924523,
+      "curve_only": 0.2237037432870735,
+      "curve_tree": 0.007323077833932176
+    },
+    {
+      "statement": "However, humans cannot reach the speed of light due to the laws of physics.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.9433404787452956,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.5461391109056081,
+      "curve_only": 0.5268571164084995,
+      "curve_tree": 0.3140363580362805
+    },
+    {
+      "statement": "According to Albert Einstein's theory of relativity, as an object approaches the speed of light, its mass increases infinitely, making it impossible to accelerate further.",
+      "label": true,
+      "tree_size": 6,
+      "raw": 0.4263038210796702,
+      "table_only": 0.5975197294250282,
+      "table_tree": 0.13196132972825766,
+      "curve_only": 0.40378842069901405,
+      "curve_tree": 0.06485345038201537
+    },
+    {
+      "statement": "Additionally, time dilation occurs, meaning that time appears to slow down for the object traveling at high speeds relative to an observer.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9937087997675828,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7041175609334912,
+      "curve_only": 0.6147530995081191,
+      "curve_tree": 0.9332746183577758
+    },
+    {
+      "statement": "Therefore, it is currently impossible for humans to exceed the speed of light.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.04084862160488318,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.2421431538142046,
+      "curve_only": 0.30007354914980194,
+      "curve_tree": 0.30007354914980194
+    },
+    {
+      "statement": "The Big Bang theory does not break the laws of motion.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9334217674376785,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7041175609334912,
+      "curve_only": 0.5200003110731207,
+      "curve_tree": 0.8879528015367304
+    },
+    {
+      "statement": "The Big Bang theory is based on the laws of physics, including the laws of motion.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.9998415422391927,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6546818161326102,
+      "curve_only": 0.7421257629109467,
+      "curve_tree": 0.8866111568404197
+    },
+    {
+      "statement": "The Big Bang theory suggests that the universe began as a singularity, a point of infinite density and temperature, and then rapidly expanded and cooled.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.9999986707559027,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401542,
+      "curve_only": 0.8607606336295334,
+      "curve_tree": 0.8607606336295334
+    },
+    {
+      "statement": "The universe's expansion is explained by the laws of motion, specifically the principle of conservation of energy and momentum.",
+      "label": true,
+      "tree_size": 9,
+      "raw": 4.096808358913901e-06,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.00136817890115249,
+      "curve_only": 0.08898819542020404,
+      "curve_tree": 6.661457096472167e-05
+    },
+    {
+      "statement": "The universe, which began as a singularity and expanded rapidly, continues to expand today, and this expansion is also explained by the laws of motion.",
+      "label": true,
+      "tree_size": 7,
+      "raw": 0.9961748419168556,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.994627830174967,
+      "curve_only": 0.6335090310875937,
+      "curve_tree": 0.995504913555675
+    },
+    {
+      "statement": "The Big Bang theory is not in conflict with the laws of motion, but rather it is consistent with them.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9997799796952989,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7491874116002194,
+      "curve_only": 0.7319515497960466,
+      "curve_tree": 0.951848672399811
+    },
+    {
+      "statement": "According to recent surveys, the most popular programming language in the world is currently JavaScript.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.0015736319181665448,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.12209507699160455,
+      "curve_only": 0.20195220308916081,
+      "curve_tree": 0.10649564523621675
+    },
+    {
+      "statement": "JavaScript is a high-level, dynamic programming language that is commonly used for developing web applications and dynamic user interfaces.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9999990573901828,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7411714511838046,
+      "curve_only": 0.8661265907024144,
+      "curve_tree": 0.987402312530794
+    },
+    {
+      "statement": "Python, Java, and C++ are other popular programming languages, each with their own unique features and uses.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9999955734265575,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6450763570998659,
+      "curve_only": 0.8360651167875283,
+      "curve_tree": 0.9354985206452906
+    },
+    {
+      "statement": "Factors such as community support, ease of use, and availability of libraries and tools can contribute to JavaScript's popularity.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.9999881531971386,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401542,
+      "curve_only": 0.8133319208665011,
+      "curve_tree": 0.8133319208665011
+    },
+    {
+      "statement": "A fire can burn in very cold temperatures like -60 -70 Celsius, but it would be much more difficult to start and maintain the fire.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.940774396679649,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.2788227160074449,
+      "curve_only": 0.5249824175582228,
+      "curve_tree": 0.16736236631420617
+    },
+    {
+      "statement": "The extreme cold would make it harder to ignite the fuel and would also cause a fire to burn more slowly and less intensely.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.9683744205864168,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6450763570998659,
+      "curve_only": 0.5510633206566652,
+      "curve_tree": 0.6235596112904196
+    },
+    {
+      "statement": "In extreme cold temperatures like -60 -70 Celsius, the fuel could freeze, making it even more difficult to burn.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.9833374601375837,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.499124155668647,
+      "curve_only": 0.5768599198051496,
+      "curve_tree": 0.5144801838190338
+    },
+    {
+      "statement": "In extremely cold temperatures like -60 to -70 Celsius, it would be important to take extra precautions and use appropriate equipment and fuel sources to ensure a fire can be started and maintained safely.",
+      "label": true,
+      "tree_size": 5,
+      "raw": 0.9999516155640853,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.9974204578333921,
+      "curve_only": 0.7767414529364105,
+      "curve_tree": 0.998878487017073
+    },
+    {
+      "statement": "Grace Hopper, an American computer scientist and Navy Rear Admiral, is credited with developing the first compiler for a computer programming language.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9817320670464167,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7073165515323908,
+      "curve_only": 0.5732014078502223,
+      "curve_tree": 0.6824228198932113
+    },
+    {
+      "statement": "She was also one of the first programmers of the Harvard Mark I computer and played a key role in the development of the COBOL programming language.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.8991028967855103,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7177796177791118,
+      "curve_only": 0.5018929009783624,
+      "curve_tree": 0.44911256623493845
+    },
+    {
+      "statement": "Grace Hopper's work on compilers and programming languages helped to make computer programming more accessible and efficient, and her contributions to the field of computer science have had a lasting impact on the industry.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9999989481836195,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7464450370245665,
+      "curve_only": 0.8651870631518521,
+      "curve_tree": 0.9777504930509915
+    },
+    {
+      "statement": "She is also known for popularizing the term \"debugging\" after removing a moth from a computer.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.02636373484883381,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.16860230949315946,
+      "curve_only": 0.2850862196273873,
+      "curve_tree": 0.06628968426790627
+    },
+    {
+      "statement": "The price of a house is best described as a real number.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.9252214351822284,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401542,
+      "curve_only": 0.5150099220470058,
+      "curve_tree": 0.5150099220470058
+    },
+    {
+      "statement": "Operational research is a problem-solving approach that uses mathematical and analytical methods to help organizations make better decisions.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.999998670687745,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401542,
+      "curve_only": 0.8607596508781024,
+      "curve_tree": 0.8607596508781024
+    },
+    {
+      "statement": "Operational research involves analyzing complex systems and processes to identify inefficiencies, bottlenecks, and other issues that can be improved.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.9999980044817235,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6450763570998659,
+      "curve_only": 0.8527893571605292,
+      "curve_tree": 0.9091216371878595
+    },
+    {
+      "statement": "The goal of operational research is to optimize the use of resources, reduce costs, and improve overall efficiency and effectiveness.",
+      "label": true,
+      "tree_size": 9,
+      "raw": 0.9999724589140492,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.9964367753915864,
+      "curve_only": 0.7919787383824277,
+      "curve_tree": 0.9997245988689375
+    },
+    {
+      "statement": "Operational research is a way of using data and analysis to make better decisions and improve the way things are done.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.999998154435775,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7329906066841079,
+      "curve_only": 0.8543507781445614,
+      "curve_tree": 0.9837266325536652
+    },
+    {
+      "statement": "The future of Bitcoin is still uncertain, but it is expected to continue to grow and evolve.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.998521711470166,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401542,
+      "curve_only": 0.6681242325040089,
+      "curve_tree": 0.6681242325040089
+    },
+    {
+      "statement": "As more people become aware of and interested in cryptocurrency, it is likely that we will see more widespread adoption and integration into our daily lives.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.999984549778358,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7491874116002194,
+      "curve_only": 0.8067981296010149,
+      "curve_tree": 0.9565594603445428
+    },
+    {
+      "statement": "One potential impact of Bitcoin is that it could change the way we think about and use money.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9999970044155948,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7041175609334912,
+      "curve_only": 0.844445413476769,
+      "curve_tree": 0.9762640954889222
+    },
+    {
+      "statement": "Bitcoin, a type of cryptocurrency, is decentralized, meaning that it is not controlled by any government or financial institution.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9991831043650288,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6952471052484376,
+      "curve_only": 0.6888335170173754,
+      "curve_tree": 0.9126261381557166
+    },
+    {
+      "statement": "Cryptocurrency could lead to greater financial freedom and autonomy for individuals, as well as more secure and efficient transactions.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.9999939482986357,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401542,
+      "curve_only": 0.8290951974221265,
+      "curve_tree": 0.8290951974221265
+    },
+    {
+      "statement": "In the next few years or decades, we can expect to see continued innovation and development in the cryptocurrency space.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.9998644419430287,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401542,
+      "curve_only": 0.7468744929718419,
+      "curve_tree": 0.7468744929718419
+    },
+    {
+      "statement": "The future of cryptocurrency could include the creation of new types of cryptocurrencies, as well as improvements to existing ones.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.9999975927427789,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6546818161326102,
+      "curve_only": 0.8489833965888198,
+      "curve_tree": 0.9316006104696726
+    },
+    {
+      "statement": "We may also see more businesses and organizations accepting cryptocurrency as a form of payment, and more individuals using it for everyday transactions.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.7519943227617644,
+      "table_only": 0.7101096224116931,
+      "table_tree": 0.7101096224116931,
+      "curve_only": 0.4588871804201413,
+      "curve_tree": 0.4588871804201413
+    },
+    {
+      "statement": "Overall, the future of cryptocurrency is exciting and full of potential.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.9955310481504661,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401542,
+      "curve_only": 0.6276903418588241,
+      "curve_tree": 0.6276903418588241
+    },
+    {
+      "statement": "While there are still many unknowns, it is clear that cryptocurrency has the potential to revolutionize the way we think about and use money.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.9999929255956698,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401542,
+      "curve_only": 0.8255278497119413,
+      "curve_tree": 0.8255278497119413
+    },
+    {
+      "statement": "Nuclear fusion uses hydrogen isotopes, which are abundant in seawater and the earth's crust, making it a virtually limitless source of fuel.",
+      "label": true,
+      "tree_size": 5,
+      "raw": 0.055011441437485264,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.3781459976911846,
+      "curve_only": 0.31067487444052744,
+      "curve_tree": 0.2765239140007525
+    },
+    {
+      "statement": "Nuclear fusion produces no long-lived radioactive waste, unlike nuclear fission, which produces radioactive waste that can remain hazardous for thousands of years.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9294295160967794,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.4358955785087295,
+      "curve_only": 0.5175042891617136,
+      "curve_tree": 0.5408908636420839
+    },
+    {
+      "statement": "Nuclear fusion releases more energy per unit of fuel than nuclear fission, making it a more efficient source of energy.",
+      "label": true,
+      "tree_size": 9,
+      "raw": 0.9863600695385589,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.9684701255912085,
+      "curve_only": 0.5847725414300879,
+      "curve_tree": 0.8253379459401536
+    },
+    {
+      "statement": "Nuclear fusion produces no greenhouse gases or other pollutants, making it a clean source of energy.",
+      "label": true,
+      "tree_size": 7,
+      "raw": 0.9859332770383789,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.9494097028858539,
+      "curve_only": 0.5835588465755032,
+      "curve_tree": 0.9855553960719228
+    },
+    {
+      "statement": "Nuclear fusion reactors are inherently safe, as they cannot undergo a runaway chain reaction like nuclear fission reactors.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.5233891811213603,
+      "table_only": 0.5975197294250282,
+      "table_tree": 0.5975197294250282,
+      "curve_only": 0.4189111503249277,
+      "curve_tree": 0.4189111503249277
+    },
+    {
+      "statement": "No, the fact that only 3 out of 100 firms beat the market using a Jensen-type regression does not necessarily suggest prima facie evidence for stock market inefficiency.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.8375956773906619,
+      "table_only": 0.7101096224116931,
+      "table_tree": 0.7878146940454157,
+      "curve_only": 0.4800406906600265,
+      "curve_tree": 0.5498020231207715
+    },
+    {
+      "statement": "The fact that only 3 out of 100 separate firms, such as the 100 separate firms tested, beat the market using a Jensen-type regression could be due to chance or other factors such as market conditions, rather than indicating a systematic inefficiency in the market.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.8791197178167203,
+      "table_only": 0.7101096224116931,
+      "table_tree": 0.7466830825359049,
+      "curve_only": 0.4937703459198896,
+      "curve_tree": 0.5908299275016742
+    },
+    {
+      "statement": "Further analysis and testing would be needed to draw any conclusions about the stock market's efficiency.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9777084108552581,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7472398385640973,
+      "curve_only": 0.5652346395780111,
+      "curve_tree": 0.6805969460008591
+    },
+    {
+      "statement": "Operational research, a field of study, uses mathematical modeling, statistical analysis, and optimization techniques to help organizations make better decisions.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.999998898079112,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6862292221995775,
+      "curve_only": 0.8643166755246698,
+      "curve_tree": 0.949185818985112
+    },
+    {
+      "statement": "Operational research can be used in quantity surveying to optimize construction processes, minimize costs, and improve project management.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.999994904232749,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6450763570998659,
+      "curve_only": 0.8329559320429308,
+      "curve_tree": 0.8865020849968114
+    },
+    {
+      "statement": "Operational research techniques can be used to optimize the scheduling of construction activities, allocate resources efficiently, and minimize waste.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9999974376082504,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7750673829257673,
+      "curve_only": 0.8476984357000141,
+      "curve_tree": 0.9943310773988705
+    },
+    {
+      "statement": "Operational research can also be used to analyze the impact of different design choices on project costs and timelines, helping quantity surveyors like John make informed decisions about project scope and budget.",
+      "label": true,
+      "tree_size": 8,
+      "raw": 0.9995415828687244,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.9953396925779534,
+      "curve_only": 0.7082952394019711,
+      "curve_tree": 0.9972167242714302
+    },
+    {
+      "statement": "Overall, operational research can help quantity surveyors like John make more informed decisions, improve project efficiency, and reduce costs, making it a valuable tool in the field of quantity surveying.",
+      "label": true,
+      "tree_size": 6,
+      "raw": 0.9999859311924295,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.9866769360803666,
+      "curve_only": 0.8091222081019942,
+      "curve_tree": 0.9964079710608533
+    },
+    {
+      "statement": "The terms \"drone\" and \"unmanned aerial vehicle\" (UAV) are often used interchangeably, but there is a subtle difference between the two.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.9919368805951535,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6546818161326102,
+      "curve_only": 0.6052448435491725,
+      "curve_tree": 0.6845570475143467
+    },
+    {
+      "statement": "A \"Drone\" is a type of \"Unmanned Aerial Vehicle\" (UAV) that is typically smaller and used for recreational or hobby purposes.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9744295611198218,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7676219938610368,
+      "curve_only": 0.5597018323374171,
+      "curve_tree": 0.7677150947009422
+    },
+    {
+      "statement": "A drone, typically smaller and used for recreational or hobby purposes, is often equipped with cameras and used for aerial photography or videography.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9999949835542284,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7041175609334912,
+      "curve_only": 0.8333047302449482,
+      "curve_tree": 0.9688679195287322
+    },
+    {
+      "statement": "On the other hand, a UAV is a broader term that encompasses all types of unmanned aircraft, including military drones, commercial drones used for surveying or mapping, and even autonomous delivery drones.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9911499912875692,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6862292221995775,
+      "curve_only": 0.601651034469455,
+      "curve_tree": 0.7902612540332441
+    },
+    {
+      "statement": "Unmanned aerial vehicles can range in size from small handheld devices to large aircraft that can fly at high altitudes for extended periods of time.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9999962134188685,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7199621961243179,
+      "curve_only": 0.8394593025734458,
+      "curve_tree": 0.9312956014331647
+    },
+    {
+      "statement": "It is not possible to create a machine that can completely convert used energy back into usable energy.",
+      "label": true,
+      "tree_size": 7,
+      "raw": 0.9334138336484448,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.994627830174967,
+      "curve_only": 0.5199952155414514,
+      "curve_tree": 0.9949581197790758
+    },
+    {
+      "statement": "The laws of thermodynamics state that energy cannot be created or destroyed, only converted from one form to another.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9998784858610535,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6546818161326101,
+      "curve_only": 0.7501671837993182,
+      "curve_tree": 0.8513144308762542
+    },
+    {
+      "statement": "Some machines, such as regenerative braking systems in hybrid and electric cars, can convert some of the energy lost during a process back into usable energy.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9999857110672801,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7041175609334912,
+      "curve_only": 0.8087384619895065,
+      "curve_tree": 0.9693520093343254
+    },
+    {
+      "statement": "Regenerative braking systems in hybrid and electric cars convert some of the kinetic energy lost during braking back into electrical energy that can be stored in Tesla's battery.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.4035372948578953,
+      "table_only": 0.5975197294250282,
+      "table_tree": 0.4316607655275401,
+      "curve_only": 0.4001824547163934,
+      "curve_tree": 0.32051901834449503
+    },
+    {
+      "statement": "Overall, while it is not possible to completely reverse the energy loss in a process, there are ways to minimize energy waste and increase efficiency through the use of various technologies and techniques.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.9999879644521597,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401542,
+      "curve_only": 0.8129478400265104,
+      "curve_tree": 0.8129478400265104
+    },
+    {
+      "statement": "The idea that water can retain a \"memory\" of substances it has been in contact with, even after the substance is no longer present, is a controversial and highly debated topic in the scientific community.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9923029535281235,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7291855515297119,
+      "curve_only": 0.607032825743919,
+      "curve_tree": 0.7167925011793663
+    },
+    {
+      "statement": "There is currently no scientific evidence to support the idea that water has a memory or that it can retain information from substances it has been in contact with.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.9283840021687969,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6546818161326102,
+      "curve_only": 0.5168720790865574,
+      "curve_tree": 0.5471273086817592
+    },
+    {
+      "statement": "Some proponents of the idea that water retains a memory of substances it has been in contact with point to studies that have shown changes in the physical and chemical properties of water after it has been in contact with certain substances, such as through the process of succussion in homeopathy.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.04536862118763158,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.4390425058741112,
+      "curve_only": 0.303770005683442,
+      "curve_tree": 0.27353903781000377
+    },
+    {
+      "statement": "However, changes in the physical and chemical properties of water after it has been in contact with certain substances are typically small and have not been consistently replicated in independent studies.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.5774577908875443,
+      "table_only": 0.5975197294250282,
+      "table_tree": 0.428797523691108,
+      "curve_only": 0.4274488781289578,
+      "curve_tree": 0.09926215769919287
+    },
+    {
+      "statement": "Water, being a highly dynamic and constantly changing substance, has molecules that constantly move and interact with each other and their environment.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9999964959575544,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7041175609334912,
+      "curve_only": 0.8411235410306459,
+      "curve_tree": 0.9793895813609526
+    },
+    {
+      "statement": "This makes it unlikely that any information or memory could be retained in the water over long periods of time or through dilution.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.47655412397120356,
+      "table_only": 0.5975197294250282,
+      "table_tree": 0.6878919747568868,
+      "curve_only": 0.4116312625229985,
+      "curve_tree": 0.3601914053120525
+    },
+    {
+      "statement": "While the idea that water can retain a memory of substances it has been in contact with is a popular one, it is not supported by scientific evidence and is considered by many scientists to be a pseudoscientific claim.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.997816576000308,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7551843621892369,
+      "curve_only": 0.6541272146907104,
+      "curve_tree": 0.6767887639491741
+    },
+    {
+      "statement": "Reynolds number can be calculated for a gas flow such as air.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9971099446878307,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7823418623691467,
+      "curve_only": 0.6438879745033447,
+      "curve_tree": 0.9486897005249966
+    },
+    {
+      "statement": "The Reynolds number is a dimensionless quantity that describes the ratio of inertial forces to viscous forces in a fluid flow.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.9999942267645527,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6450763570998659,
+      "curve_only": 0.8301599915985951,
+      "curve_tree": 0.8902132603525751
+    },
+    {
+      "statement": "It is defined as:\n\n\n\n\nRe = (\u03c1 * v * L) / \u03bc\n\n\n\n\nwhere \u03c1 is the density of the fluid, v is the velocity of the fluid, L is a characteristic length scale of the flow (such as the diameter of a pipe), and \u03bc is the dynamic viscosity of the fluid.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9539097096378317,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.5356558554815467,
+      "curve_only": 0.5355225815151018,
+      "curve_tree": 0.3201201438991521
+    },
+    {
+      "statement": "While the density of air can change significantly during flow, the Reynolds number is still a useful parameter for characterizing the flow.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9997583939550652,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401543,
+      "curve_only": 0.729004280534429,
+      "curve_tree": 0.6020816038668731
+    },
+    {
+      "statement": "The Reynolds number is often used to determine whether a flow is laminar or turbulent, which can have important implications for the behavior of the flow.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.9999954329437679,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7906211750305997,
+      "curve_only": 0.8353791641463134,
+      "curve_tree": 0.9269348367066422
+    },
+    {
+      "statement": "Dark matter, a hypothetical form of matter, is thought to make up approximately 85% of the matter in the universe.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.8152187282071048,
+      "table_only": 0.7101096224116931,
+      "table_tree": 0.7101096224116931,
+      "curve_only": 0.4738107433867215,
+      "curve_tree": 0.4738107433867215
+    },
+    {
+      "statement": "Dark matter is called \"dark\" because it does not interact with light or other forms of electromagnetic radiation, so it cannot be directly observed.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9978839515198565,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7391833030915811,
+      "curve_only": 0.6552628188185667,
+      "curve_tree": 0.7055154431366466
+    },
+    {
+      "statement": "Scientists have inferred the existence of dark matter through its gravitational effects on visible matter, such as stars and galaxies.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9999924705684476,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7041175609334912,
+      "curve_only": 0.8240873658723152,
+      "curve_tree": 0.9499519542418314
+    },
+    {
+      "statement": "Scientists believe that the gravitational pull of dark matter is responsible for holding galaxies together and for the large-scale structure of the universe.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.9658945153862272,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6546818161326102,
+      "curve_only": 0.5479732873793223,
+      "curve_tree": 0.709290910369106
+    },
+    {
+      "statement": "Despite decades of research, the nature of dark matter remains a mystery.",
+      "label": true,
+      "tree_size": 5,
+      "raw": 0.9998118281887493,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.8959897783562234,
+      "curve_only": 0.7368300421900684,
+      "curve_tree": 0.9818517788141882
+    },
+    {
+      "statement": "Dark matter is not composed of any known particles, and its properties and interactions with other matter are still not well understood.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.999504373511225,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401542,
+      "curve_only": 0.705708677222366,
+      "curve_tree": 0.705708677222366
+    },
+    {
+      "statement": "Scientists continue to study and search for dark matter in order to better understand the universe and its evolution.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.9999979087369079,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6546818161326102,
+      "curve_only": 0.8518460105896819,
+      "curve_tree": 0.9447620244711938
+    },
+    {
+      "statement": "The half-life of Uranium-235 is approximately 703.8 million years.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.5736475104377702,
+      "table_only": 0.5975197294250282,
+      "table_tree": 0.6949538025140531,
+      "curve_only": 0.42683854298626417,
+      "curve_tree": 0.3652097922658771
+    },
+    {
+      "statement": "If there were a leverage effect in practice, the news impact curve would have a steeper slope for negative news compared to positive news.",
+      "label": true,
+      "tree_size": 2,
+      "raw": 0.20181269038146274,
+      "table_only": 0.4380165289256198,
+      "table_tree": 0.4822483175387996,
+      "curve_only": 0.36306043654483,
+      "curve_tree": 0.3190687107238765
+    },
+    {
+      "statement": "The leverage effect suggests that negative news has a greater impact on the value of an asset than positive news.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.7519943022896678,
+      "table_only": 0.7101096224116931,
+      "table_tree": 0.5515476557806792,
+      "curve_only": 0.4588871760612284,
+      "curve_tree": 0.31809460125942646
+    },
+    {
+      "statement": "The curve would be asymmetrical, with a more pronounced drop in value for negative news compared to the increase in value for positive news.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.5428479211581415,
+      "table_only": 0.5975197294250282,
+      "table_tree": 0.7005128747079941,
+      "curve_only": 0.4219579087557354,
+      "curve_tree": 0.5719218236221103
+    },
+    {
+      "statement": "The exact shape of the curve would depend on the specific model used to account for the leverage effect of the model that accounted for that leverage.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.000767644278873646,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.2421431538142046,
+      "curve_only": 0.1840631139155678,
+      "curve_tree": 0.1840631139155678
+    },
+    {
+      "statement": "Yes, there can be an explosion without fire.",
+      "label": true,
+      "tree_size": 4,
+      "raw": 0.9780497569196521,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7491874116002194,
+      "curve_only": 0.5658546876633906,
+      "curve_tree": 0.945212080783684
+    },
+    {
+      "statement": "Explosions can occur due to various reasons such as chemical reactions, pressure changes, and mechanical impacts.",
+      "label": true,
+      "tree_size": 1,
+      "raw": 0.9999990116823263,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.6016591471401542,
+      "curve_only": 0.8661265907024144,
+      "curve_tree": 0.8661265907024144
+    },
+    {
+      "statement": "A gas cylinder can explode due to excessive pressure buildup, without any fire being involved.",
+      "label": true,
+      "tree_size": 9,
+      "raw": 0.9999477402684462,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.9962836970410555,
+      "curve_only": 0.7745973595095175,
+      "curve_tree": 0.9994523035398166
+    },
+    {
+      "statement": "Similarly, a chemical reaction can cause an explosion without any flames.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.1441544281462818,
+      "table_only": 0.2421431538142046,
+      "table_tree": 0.37723936197625146,
+      "curve_only": 0.3481764418816526,
+      "curve_tree": 0.783427325546425
+    },
+    {
+      "statement": "Explosions that involve fire or heat are more common and often more dangerous.",
+      "label": true,
+      "tree_size": 3,
+      "raw": 0.9994806082532062,
+      "table_only": 0.6016591471401542,
+      "table_tree": 0.7177796177791118,
+      "curve_only": 0.7041499587504161,
+      "curve_tree": 0.7568776710866988
+    }
+  ]
+}

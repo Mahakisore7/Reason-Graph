@@ -1,0 +1,128 @@
+{
+  "llm": "NousResearch/Meta-Llama-3-8B-Instruct",
+  "num_answers": 61,
+  "num_sentences": 304,
+  "num_scored_nodes": 812,
+  "num_fit_half_training_sentences": 291,
+  "settings": {
+    "folds": 5,
+    "repeats": 5,
+    "seed": 42
+  },
+  "mean_absolute_error_vs_llm": {
+    "all": {
+      "surrogate": 0.24729538434611345,
+      "always_average": 0.25776047126303087
+    },
+    "roots": {
+      "surrogate": 0.27636583939444287,
+      "always_average": 0.28132752051128196
+    },
+    "children": {
+      "surrogate": 0.2298988915612864,
+      "always_average": 0.24365735517746331
+    }
+  },
+  "curve": [
+    {
+      "scheme": "any_node",
+      "fraction": 0.0,
+      "llm_confidence_calls_saved": 0,
+      "llm_confidence_calls_total": 812,
+      "table_tree_auroc_mean": 0.6780312124849939,
+      "curve_tree_auroc_mean": 0.7410964385754302,
+      "table_tree_auroc_std": 0.0,
+      "curve_tree_auroc_std": 0.0
+    },
+    {
+      "scheme": "any_node",
+      "fraction": 0.25,
+      "llm_confidence_calls_saved": 203,
+      "llm_confidence_calls_total": 812,
+      "table_tree_auroc_mean": 0.6568627450980392,
+      "curve_tree_auroc_mean": 0.7266106442577029,
+      "table_tree_auroc_std": 0.004184763672614824,
+      "curve_tree_auroc_std": 0.0047024511586439745
+    },
+    {
+      "scheme": "any_node",
+      "fraction": 0.5,
+      "llm_confidence_calls_saved": 406,
+      "llm_confidence_calls_total": 812,
+      "table_tree_auroc_mean": 0.6148379351740696,
+      "curve_tree_auroc_mean": 0.699639855942377,
+      "table_tree_auroc_std": 0.02296940239410077,
+      "curve_tree_auroc_std": 0.0164058208481627
+    },
+    {
+      "scheme": "any_node",
+      "fraction": 0.75,
+      "llm_confidence_calls_saved": 609,
+      "llm_confidence_calls_total": 812,
+      "table_tree_auroc_mean": 0.6025530212084835,
+      "curve_tree_auroc_mean": 0.6765586234493798,
+      "table_tree_auroc_std": 0.021418477619724687,
+      "curve_tree_auroc_std": 0.02307036289607648
+    },
+    {
+      "scheme": "any_node",
+      "fraction": 1.0,
+      "llm_confidence_calls_saved": 812,
+      "llm_confidence_calls_total": 812,
+      "table_tree_auroc_mean": 0.5531812725090036,
+      "curve_tree_auroc_mean": 0.626890756302521,
+      "table_tree_auroc_std": 0.0,
+      "curve_tree_auroc_std": 0.0
+    },
+    {
+      "scheme": "children_only",
+      "fraction": 0.0,
+      "llm_confidence_calls_saved": 0,
+      "llm_confidence_calls_total": 812,
+      "table_tree_auroc_mean": 0.6780312124849939,
+      "curve_tree_auroc_mean": 0.7410964385754302,
+      "table_tree_auroc_std": 0.0,
+      "curve_tree_auroc_std": 0.0
+    },
+    {
+      "scheme": "children_only",
+      "fraction": 0.25,
+      "llm_confidence_calls_saved": 127,
+      "llm_confidence_calls_total": 812,
+      "table_tree_auroc_mean": 0.661296518607443,
+      "curve_tree_auroc_mean": 0.7444257703081233,
+      "table_tree_auroc_std": 0.014341759025021206,
+      "curve_tree_auroc_std": 0.006382240662919578
+    },
+    {
+      "scheme": "children_only",
+      "fraction": 0.5,
+      "llm_confidence_calls_saved": 254,
+      "llm_confidence_calls_total": 812,
+      "table_tree_auroc_mean": 0.6433453381352541,
+      "curve_tree_auroc_mean": 0.748203281312525,
+      "table_tree_auroc_std": 0.01337230279999605,
+      "curve_tree_auroc_std": 0.009659356687108094
+    },
+    {
+      "scheme": "children_only",
+      "fraction": 0.75,
+      "llm_confidence_calls_saved": 381,
+      "llm_confidence_calls_total": 812,
+      "table_tree_auroc_mean": 0.6286994797919168,
+      "curve_tree_auroc_mean": 0.7511964785914366,
+      "table_tree_auroc_std": 0.010885071652053149,
+      "curve_tree_auroc_std": 0.011526321512655991
+    },
+    {
+      "scheme": "children_only",
+      "fraction": 1.0,
+      "llm_confidence_calls_saved": 508,
+      "llm_confidence_calls_total": 812,
+      "table_tree_auroc_mean": 0.6088435374149659,
+      "curve_tree_auroc_mean": 0.7565426170468187,
+      "table_tree_auroc_std": 0.0,
+      "curve_tree_auroc_std": 0.0
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+"""Generation phase of "generate once, score many times" (Phase 10): for every answer, build every
+sentence's belief tree and save EVERYTHING later experiments need -- trees, confidences, every
+LLM call with its samples, tokens and seconds, and NLI class probabilities for every tree edge
+and for both directions of every sentence pair in the answer -- as checksummed, resumable shards.
+Scoring then runs from shards on any CPU (scripts/replay_from_shards.py).
+
+With --offline it replays saved LLM answers only (the pilot: no GPU needed; NLI still runs once
+and is cached in nli_cache/). With --hf-repo each finished shard is uploaded at once.
+
+Usage:
+    python scripts/generate_artifacts.py --backend hf --standalone --split test --offline
+    python scripts/generate_artifacts.py --backend hf --standalone --split all --max-depth 2 \\
+        --hf-repo <user>/reason-graph-artifacts
+"""
+
+from __future__ import annotations
+
+import argparse
+import subprocess
+import time
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+from scripts.backends import PIPELINE_VERSION, add_backend_args, make_backend
+from scripts.fit_emission_model import (
+    FelmAnswer,
+    add_standalone_arg,
+    load_felm_science_answers,
+    load_standalone,
+)
+from scripts.freeze_artifacts import answer_id, split_ids
+from src.artifacts.records import SCHEMA_VERSION, nli_to_list, tree_to_dict
+from src.artifacts.shards import ShardWriter
+from src.llm.recording import RecordingLLMClient
+from src.tree.builder import build_belief_tree
+from src.tree.nli_cache import CachedNLI
+from src.tree.nli_labeler import CrossEncoderDirectionalNLI, NLIRelationshipLabeler
+
+NLI_MODEL = "cross-encoder/nli-deberta-v3-large"
+
+
+def git_commit() -> str:
+    result = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True)
+    return result.stdout.strip() or "unknown"
+
+
+def select_answers(answers: list[FelmAnswer], split: str) -> list[FelmAnswer]:
+    if split == "all":
+        return answers
+    fit_ids, test_ids = split_ids(answers)
+    wanted = set(fit_ids if split == "fit" else test_ids)
+    return [a for a in answers if answer_id(a) in wanted]
+
+
+def answer_record(
+    answer: FelmAnswer,
+    rewrites: dict[str, str],
+    llm: RecordingLLMClient,
+    nli: CachedNLI,
+    *,
+    max_depth: int,
+    max_nodes: int | None,
+) -> dict[str, Any]:
+    start = time.perf_counter()
+    nli.log.clear()
+    labeler = NLIRelationshipLabeler(nli)
+    sentences = [
+        {
+            "index": k,
+            "original": original,
+            "statement": rewrites.get(original, original),
+            "rewritten": rewrites.get(original, original) != original,
+            "label": label,
+        }
+        for k, (original, label) in enumerate(answer.segments)
+    ]
+    statements = [str(s["statement"]) for s in sentences]
+
+    trees: list[dict[str, Any] | None] = []
+    failures: list[str] = []
+    for k, statement in enumerate(statements):
+        try:
+            tree = build_belief_tree(
+                llm, labeler, statement, max_depth=max_depth, max_nodes=max_nodes
+            )
+            trees.append(tree_to_dict(tree))
+        except Exception as error:  # recorded, never dropped (plan §5)
+            trees.append(None)
+            failures.append(f"sentence {k}: {type(error).__name__}: {error}")
+
+    pairs = [(i, j) for i in range(len(statements)) for j in range(i + 1, len(statements))]
+    directional = [(statements[i], statements[j]) for i, j in pairs]
+    directional += [(statements[j], statements[i]) for i, j in pairs]
+    nli.prefetch(directional)
+    for premise, hypothesis in directional:
+        nli.probabilities(premise, hypothesis)
+
+    return {
+        "answer_id": answer_id(answer),
+        "question": answer.question,
+        "sentences": sentences,
+        "trees": trees,
+        "nli": nli_to_list(nli.log),
+        "cross_pairs": [list(p) for p in pairs],
+        "failures": failures,
+        "seconds": time.perf_counter() - start,
+    }
+
+
+def make_uploader(repo: str, run_id: str) -> Any:
+    from huggingface_hub import HfApi
+
+    api = HfApi()
+
+    def upload(path: Path) -> None:
+        for file in (path, path.parent / "index.json", path.parent / "run.json"):
+            api.upload_file(
+                path_or_fileobj=str(file),
+                path_in_repo=f"{run_id}/{file.name}",
+                repo_id=repo,
+                repo_type="dataset",
+            )
+
+    return upload
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    add_backend_args(parser)
+    add_standalone_arg(parser)
+    parser.add_argument("--split", choices=("fit", "test", "all"), default="test")
+    parser.add_argument("--max-depth", type=int, default=1)
+    parser.add_argument("--max-nodes", type=int, default=None)
+    parser.add_argument("--stage", default="felm-eval", help="LLM cache stage tag")
+    parser.add_argument("--limit", type=int, default=None, help="only the first N answers")
+    parser.add_argument("--shard-size", type=int, default=10)
+    parser.add_argument("--run-id", default=None)
+    parser.add_argument("--hf-repo", default=None, help="upload each shard to this HF dataset")
+    args = parser.parse_args()
+    backend = make_backend(args)
+
+    run_id = args.run_id or (
+        f"felm-science-{args.split}-{backend.run_name}-d{args.max_depth}"
+        + ("-standalone" if args.standalone else "")
+    )
+    meta = {
+        "run_id": run_id,
+        "schema_version": SCHEMA_VERSION,
+        "dataset": "hkust-nlp/felm all.jsonl, domain=science",
+        "split": args.split,
+        "llm": backend.model,
+        "confidence_method": backend.confidence_method,
+        "nli": NLI_MODEL,
+        "prompt_version": PIPELINE_VERSION,
+        "cache_stage": args.stage,
+        "max_depth": args.max_depth,
+        "max_nodes": args.max_nodes,
+        "standalone": bool(args.standalone),
+    }
+    run_dir = Path("results/shards") / run_id
+    on_shard = make_uploader(args.hf_repo, run_id) if args.hf_repo else None
+    writer = ShardWriter(run_dir, meta, shard_size=args.shard_size, on_shard=on_shard)
+    # Provenance that may differ between resumed sessions lives outside the run identity.
+    (run_dir / f"session-{datetime.now(UTC):%Y%m%dT%H%M%S}.txt").write_text(
+        f"git_commit={git_commit()}\n", encoding="utf-8"
+    )
+
+    answers = select_answers(load_felm_science_answers(), args.split)[: args.limit]
+    rewrites = load_standalone(args, backend.run_name) or {}
+    llm = RecordingLLMClient(backend.cached(args.stage))
+    nli = CachedNLI(CrossEncoderDirectionalNLI(NLI_MODEL), Path("nli_cache"), NLI_MODEL)
+
+    done = writer.completed()
+    print(f"{run_id}: {len(answers)} answers, {len(done)} already in shards")
+    for n, answer in enumerate(answers):
+        if answer_id(answer) in done:
+            continue
+        record = answer_record(
+            answer, rewrites, llm, nli, max_depth=args.max_depth, max_nodes=args.max_nodes
+        )
+        writer.add(record)
+        nodes = sum(len(t["nodes"]) for t in record["trees"] if t)
+        print(
+            f"  {n + 1}/{len(answers)}: {len(record['sentences'])} sentences, {nodes} nodes, "
+            f"{len(record['failures'])} failures, {record['seconds']:.1f}s"
+        )
+    writer.flush()
+    print(f"Done: results/shards/{run_id}/")
+
+
+if __name__ == "__main__":
+    main()

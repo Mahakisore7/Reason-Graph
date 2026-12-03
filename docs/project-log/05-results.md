@@ -360,3 +360,42 @@ vanishes when the link factor no longer depends on which sentence is called "par
 order-invariant graph with fitted strengths is no better than its own no-coupling control. NLI
 contradictions carry no usable evidence (fitted λ = 0). Five-sample entropy carries no signal
 here. Loopy BP itself is accurate on these graphs.
+
+## 3i. Depth 2 (R2) — the BTProp depth, with fit-half trees (D49 confirmed)
+
+R2: all 123 FELM-Science answers at depth 2 on Kaggle (Llama-3-8B-Instruct, 2× T4): 5,361 nodes
+(9.0 per sentence), 12,270 LLM calls, 22,472 NLI pairs, 0 failures, 0 trees at the 30-node cap,
+about 11.1 GPU-hours. Split into fit / test by the frozen answer IDs. Strengths fitted on fit-half
+trees; everything else on the test half (304 sentences, 49 false). Curve calibration. Files:
+`results/frozen/r2-felm-science-d2/`.
+
+| | Depth 1 (pilot) | Depth 2 (R2) |
+|---|---|---|
+| Raw Llama confidence, AP / AUROC | 0.329 / 0.745 | 0.329 / 0.745 |
+| BTProp tree | 0.403 / 0.741 | 0.384 / 0.725 |
+| Graph, no contradiction (old tables) | 0.475 / 0.773 | 0.413 / 0.763 |
+| Graph − tree, AP (95%) | +0.072 (−0.044, +0.196) | +0.030 (−0.047, +0.117) |
+
+Strengths fitted on fit-half trees: entailment λ = 3.14 (2.64–3.57), equivalence 1.06 (0–2.82),
+**contradiction 0 (0–0)**.
+
+| Variant (depth 2) | AP | vs trees |
+|---|---|---|
+| Trees | 0.384 | — |
+| Old tables, no contradiction | 0.413 | +0.030 (−0.047, +0.117) |
+| Same links shuffled (50 seeds) | 0.424 ± 0.008 | 92% of seeds ≥ real |
+| One-sided effects only | 0.384 | −0.000 (−0.028, +0.031) |
+| All links reversed | 0.302 | −0.082 (−0.147, −0.015) |
+| Order-invariant, soft, fitted | 0.376 | −0.008 (−0.053, +0.031) |
+| … same, coupling removed | 0.375 | −0.009 |
+| Answer-level pooling (no graph) | 0.412 | +0.028 (−0.131, +0.194) |
+
+Loopy vs exact: largest error 0.055 (all links) / 0.014 (no contradiction), at most one ranking
+change. Duplicating a sentence 1 / 2 / 4 times moves its score by 0.06 / 0.09 / 0.12 on average,
+up to 0.90. Link noise 10 / 20 / 40%: AP 0.410 / 0.402 / 0.398.
+
+**What this shows:** depth 2 does not improve BTProp here (AP 0.403 → 0.384), and every pilot
+finding holds with proper development data: random links do as well as NLI's, the gain needs
+order-dependent tables, an order-invariant graph with fitted strengths equals its own
+no-coupling control, plain answer pooling matches the graph, and NLI contradictions get zero
+weight. Loopy BP is accurate; double counting of repeated claims is large.

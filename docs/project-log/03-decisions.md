@@ -436,3 +436,11 @@ enough to afford. Details in [04-dataset-felm-science.md](04-dataset-felm-scienc
   semantic uncertainty on FELM-Science.
 - *Consequence:* entropy stays as a reported negative ablation; no GPU budget goes to
   full-coverage sampling for it. The matched semantic-entropy baseline (Phase 14) still runs.
+
+**D49 (confirmed on R2, depth 2). The Phase 12 gate is not passed.**
+- *Evidence (05-results §3i):* with strengths fitted on fit-half depth-2 trees (contradiction
+  λ = 0 again), the order-invariant soft graph scores AP 0.376 vs 0.384 for trees and equals its
+  no-coupling control; shuffled links (0.424) beat real ones (0.413); answer pooling (0.412)
+  matches the graph. Depth 2 itself lowers BTProp's AP from 0.403 to 0.384.
+- *Consequence:* no evidence supports a "method beats BTProp" claim. The supported paper is the
+  analysis path of plan §7 (path A); the team's choice is pending. GPU work beyond R2 waits for it.

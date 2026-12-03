@@ -1,0 +1,52 @@
+{
+  "created": "2026-12-03",
+  "run": "r2-felm-science-d2 (Kaggle 2xT4, Llama-3-8B-Instruct, depth 2, max 30 nodes, 123 answers, 0 failures, about 11.1 GPU-hours); split into fit/test by results/frozen/pilot-2026-12/manifest.json answer IDs",
+  "shards": "private HF dataset reason-graph-artifacts/r2-felm-science-d2 (13 checksummed shards)",
+  "files": [
+    {
+      "path": "comparisons_meta-llama-3-8b-instruct-standalone.json",
+      "sha256": "a7aaec9429243f5c9b783ebaf933a9d27f2fc651b04ce8ac30183a94a3db36b1",
+      "bytes": 3232
+    },
+    {
+      "path": "felm_science_auroc_meta-llama-3-8b-instruct-standalone.json",
+      "sha256": "b6b563ad038ba44c612a9321d2beee9b1199f3956a5d764c4939def8255f3e1e",
+      "bytes": 127634
+    },
+    {
+      "path": "felm_science_graph_meta-llama-3-8b-instruct-standalone-no_contradiction.json",
+      "sha256": "870493e15c44ef81358096eb0604d3ce08c470e4afdba4f5d2314129d6482650",
+      "bytes": 158237
+    },
+    {
+      "path": "felm_science_graph_meta-llama-3-8b-instruct-standalone.json",
+      "sha256": "83b003554c311e84cdb6e4d139e7e118b820461e4acd137b6d189a44bf3eae3c",
+      "bytes": 169176
+    },
+    {
+      "path": "graph_controls_r2-felm-science-d2-test.json",
+      "sha256": "705742c7391881a46c0e5d7c71d5cb329f7f31827e1e7e35e840a784dd849b01",
+      "bytes": 32528
+    },
+    {
+      "path": "link_factor_comparison_r2-felm-science-d2-test.json",
+      "sha256": "b77a94560581fdfeec3150207d952b3af0901eb97dd110279615af5a44c55e5e",
+      "bytes": 80099
+    },
+    {
+      "path": "link_strengths_r2-felm-science-d2-fit.json",
+      "sha256": "8af070c4c8530c989f4f88b1f6e65819a67160f1b2abf14d0f6742d337070f69",
+      "bytes": 740
+    },
+    {
+      "path": "run.json",
+      "sha256": "4f59b5c64bda8457522e1a1cec1fbb240e4bb28bbe0cef930c5d5f9cdd88ffa6",
+      "bytes": 433
+    },
+    {
+      "path": "run_summary.json",
+      "sha256": "9e883c8553c51951df45be07af8492b5e95220161fa1ff6b2292bd9fad90f250",
+      "bytes": 1323
+    }
+  ]
+}

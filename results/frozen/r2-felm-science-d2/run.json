@@ -1,0 +1,14 @@
+{
+  "run_id": "r2-felm-science-d2",
+  "schema_version": 1,
+  "dataset": "hkust-nlp/felm all.jsonl, domain=science",
+  "split": "all",
+  "llm": "NousResearch/Meta-Llama-3-8B-Instruct",
+  "confidence_method": "next-token probability of True vs False (paper's method)",
+  "nli": "cross-encoder/nli-deberta-v3-large",
+  "prompt_version": "btprop",
+  "cache_stage": "felm-eval",
+  "max_depth": 2,
+  "max_nodes": 30,
+  "standalone": true
+}

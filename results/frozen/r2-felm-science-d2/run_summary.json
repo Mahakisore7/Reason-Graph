@@ -1,0 +1,50 @@
+{
+  "run": {
+    "run_id": "r2-felm-science-d2",
+    "schema_version": 1,
+    "dataset": "hkust-nlp/felm all.jsonl, domain=science",
+    "split": "all",
+    "llm": "NousResearch/Meta-Llama-3-8B-Instruct",
+    "confidence_method": "next-token probability of True vs False (paper's method)",
+    "nli": "cross-encoder/nli-deberta-v3-large",
+    "prompt_version": "btprop",
+    "cache_stage": "felm-eval",
+    "max_depth": 2,
+    "max_nodes": 30,
+    "standalone": true
+  },
+  "answers": 123,
+  "sentences": 595,
+  "nodes": 5361,
+  "nodes_per_sentence_mean": 9.010084033613445,
+  "truncated_trees": 0,
+  "nli_pairs": 22472,
+  "llm_calls": 12270,
+  "llm_calls_cached": 2667,
+  "by_method": {
+    "complete": {
+      "calls": 6439,
+      "cached": 1358,
+      "prompt_tokens": 2069723,
+      "completion_tokens": 212410,
+      "seconds": 17397.011414763863
+    },
+    "complete_samples": {
+      "calls": 2065,
+      "cached": 393,
+      "prompt_tokens": 513860,
+      "completion_tokens": 719044,
+      "seconds": 21113.774167562922
+    },
+    "true_false_confidence": {
+      "calls": 3766,
+      "cached": 916,
+      "prompt_tokens": 503825,
+      "completion_tokens": 0,
+      "seconds": 549.6262336128942
+    }
+  },
+  "seconds_total": 40112.00030311599,
+  "seconds_per_answer_median": 292.67585694899935,
+  "failures": []
+}

@@ -23,16 +23,18 @@ from pathlib import Path
 from typing import Any
 
 from scripts.backends import PIPELINE_VERSION, add_backend_args, make_backend
-from scripts.fit_emission_model import (
-    FelmAnswer,
-    add_standalone_arg,
-    load_felm_science_answers,
-    load_standalone,
+from scripts.fit_emission_model import FelmAnswer, add_standalone_arg
+from scripts.generate_artifacts import (
+    NLI_MODEL,
+    git_commit,
+    load_rewrites,
+    make_uploader,
+    select_answers,
 )
-from scripts.freeze_artifacts import answer_id
-from scripts.generate_artifacts import NLI_MODEL, git_commit, make_uploader, select_answers
 from src.artifacts.records import SCHEMA_VERSION, nli_to_list
 from src.artifacts.shards import ShardWriter
+from src.data import DATASET_DESCRIPTIONS, DATASETS, Answer, load_dataset
+from src.data.answers import make_answer_id
 from src.llm.prompts import claim_questions_prompt, selfcheck_response_prompt
 from src.llm.recording import RecordingLLMClient
 from src.tree.nli_cache import CachedNLI
@@ -56,7 +58,7 @@ def parse_questions(output: str, limit: int) -> list[str]:
 
 
 def baseline_record(
-    answer: FelmAnswer,
+    answer: FelmAnswer | Answer,
     rewrites: dict[str, str],
     llm: RecordingLLMClient,
     nli: CachedNLI,
@@ -103,7 +105,7 @@ def baseline_record(
             claim_questions.append(items)
 
     return {
-        "answer_id": answer_id(answer),
+        "answer_id": make_answer_id(answer.question, answer.response),
         "question": answer.question,
         "sentences": sentences,
         "responses": list(responses),
@@ -120,6 +122,10 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     add_backend_args(parser)
     add_standalone_arg(parser)
+    parser.add_argument("--dataset", choices=DATASETS, default="felm-science")
+    parser.add_argument(
+        "--standalone-file", default=None, help="rewrites JSON from decontextualize_felm.py"
+    )
     parser.add_argument("--split", choices=("fit", "test", "all"), default="test")
     parser.add_argument("--responses", type=int, default=10)
     parser.add_argument("--answers", type=int, default=10)
@@ -134,14 +140,14 @@ def main() -> None:
     backend = make_backend(args)
 
     run_id = args.run_id or (
-        f"baselines-felm-science-{args.split}-{backend.run_name}"
+        f"baselines-{args.dataset}-{args.split}-{backend.run_name}"
         + ("-standalone" if args.standalone else "")
     )
     meta = {
         "run_id": run_id,
         "schema_version": SCHEMA_VERSION,
         "kind": "baseline-samples",
-        "dataset": "hkust-nlp/felm all.jsonl, domain=science",
+        "dataset": DATASET_DESCRIPTIONS[args.dataset],
         "split": args.split,
         "llm": backend.model,
         "nli": NLI_MODEL,
@@ -154,6 +160,8 @@ def main() -> None:
         "semantic_entropy": not args.no_semantic_entropy,
         "standalone": bool(args.standalone),
     }
+    if args.standalone_file:  # only when used, so earlier run.json files still match on resume
+        meta["standalone_file"] = Path(args.standalone_file).name
     run_dir = Path("results/shards") / run_id
     on_shard = make_uploader(args.hf_repo, run_id) if args.hf_repo else None
     writer = ShardWriter(run_dir, meta, shard_size=args.shard_size, on_shard=on_shard)
@@ -161,16 +169,18 @@ def main() -> None:
         f"git_commit={git_commit()}\n", encoding="utf-8"
     )
 
-    answers = select_answers(load_felm_science_answers(), args.split)[: args.limit]
-    rewrites = load_standalone(args, backend.run_name) or {}
+    answers = select_answers(load_dataset(args.dataset), args.split)[: args.limit]
+    llm_rewrites = load_rewrites(args, backend.run_name)
     llm = RecordingLLMClient(backend.cached(args.stage))
     nli = CachedNLI(CrossEncoderDirectionalNLI(NLI_MODEL), Path("nli_cache"), NLI_MODEL)
 
     done = writer.completed()
     print(f"{run_id}: {len(answers)} answers, {len(done)} already in shards")
     for n, answer in enumerate(answers):
-        if answer_id(answer) in done:
+        if make_answer_id(answer.question, answer.response) in done:
             continue
+        # Same statements as generate_artifacts.answer_record scores.
+        rewrites = {**answer.rewrites, **llm_rewrites} if args.standalone else llm_rewrites
         record = baseline_record(
             answer,
             rewrites,

@@ -9,7 +9,7 @@ labelled context table.
 |---|---|---|
 | P(True), raw and calibrated | `scripts/evaluate_felm.py`, `scripts/replay_from_shards.py` | Pilot |
 | BTProp depth 1 / depth 2 | `scripts/generate_artifacts.py --max-depth 1|2` | Depth 2 needs a GPU run |
-| SelfCheckGPT-NLI | `src/baselines/selfcheck.py`, `scripts/generate_baseline_samples.py`, `scripts/score_baselines.py` | Code ready; GPU run pending |
+| SelfCheckGPT-NLI | `src/baselines/selfcheck.py`, `scripts/generate_baseline_samples.py --dataset`, `scripts/score_baselines.py` | Code ready; GPU runs B1 (Llama) and B2 (Qwen), `notebooks/kaggle_heldout.ipynb` |
 | SelfCheckGPT prompt variant | `selfcheck_prompt_p_true`, `selfcheck_support_prompt` | Scorer ready; sampling of yes/no answers not yet wired |
 | Semantic entropy (long-form) | samples from `generate_baseline_samples.py`; scoring hook in `score_baselines.py --semantic-entropy` | Needs `src/uncertainty/semantic_entropy.py` (Phase 13) |
 | BTProp official code | `UCSB-NLP-Chang/BTProp` | Time-boxed attempt (2 days), outcome recorded as D55 |

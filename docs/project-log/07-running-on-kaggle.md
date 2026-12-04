@@ -88,3 +88,33 @@ downloads the finished shards and continues.
 5. Then `RUN_FULL = True` for R2 (all FELM-Science answers at depth 2). Rerun after any timeout.
 
 On a laptop, `python scripts/run_summary.py results/shards/<run_id>` prints the same cost summary.
+
+## Held-out runs (Phase 15, path A) — `notebooks/kaggle_heldout.ipynb`
+
+Runs the grid locked in `docs/protocol.md` (journal-plan §8: H0–H5, B1–B2, S6). Same setup as
+v2: GPU T4 ×2, Internet on, secret `HF_TOKEN`, and `HF_REPO` set to the same private dataset.
+
+One Kaggle session per stage. Set `STAGE` in the first code cell, then **Save Version → Save &
+Run All (Commit)**. If a session stops at the 12-hour limit, commit again with the same `STAGE`:
+finished shards are downloaded from Hugging Face and skipped.
+
+| Order | `STAGE` | What runs | About |
+|---|---|---|---|
+| 1 | `"llama"` | FELM-wk rewrites (uploaded to `files/` in the HF dataset), Llama on FELM-wk and Factcheck-Bench, seed subset | 8 h |
+| 2 | `"llama-baselines"` | SelfCheckGPT and semantic-entropy samples, Llama, 3 datasets | 9 h |
+| 3 | `"qwen"` | Qwen parity check (stops if AUROC < 0.7 or no True/False tokens), Qwen on FELM-Science, FELM-wk, Factcheck-Bench | 11 h |
+| 4 | `"qwen-baselines"` | SelfCheckGPT samples, Qwen, 3 datasets | 3.5 h |
+
+Stage 1 must finish first (the others read its FELM-wk rewrites). After it, stages 2–4 can run
+in any order. At the end of each stage, download `heldout_<STAGE>.zip` from the Output tab.
+
+Back on a laptop, per run: commit `summary.json` (`run_summary.py`), the FELM-wk rewrites file
+and the Qwen parity report. Qwen's calibration comes from its FELM-Science fit half:
+
+```bash
+python scripts/split_run.py results/shards/h3-felm-science-qwen-d1
+python scripts/fit_calibration_from_shards.py \
+    --run results/shards/h3-felm-science-qwen-d1-fit --name qwen2.5-7b-instruct-standalone
+```
+
+Per the protocol (§10), no held-out metric is computed until every stage has finished.

@@ -289,14 +289,22 @@ def compare(new: Path, old: Path, tol: float = 1e-9) -> list[str]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--run", type=Path, required=True)
-    parser.add_argument("--calibration", type=Path, required=True, help="folder with the fit")
+    parser.add_argument("--calibration", type=Path, default=None, help="folder with the fit")
+    parser.add_argument(
+        "--calibration-file", type=Path, default=None, help="emission JSON (overrides --name)"
+    )
     parser.add_argument("--name", default="meta-llama-3-8b-instruct-standalone")
     parser.add_argument("--out", type=Path, default=None)
     parser.add_argument("--check-against", type=Path, default=None)
     args = parser.parse_args()
 
     out = args.out or Path("results/replay") / args.run.name
-    calibration = args.calibration / f"emission_model_felm_science_{args.name}.json"
+    if args.calibration_file:
+        calibration = args.calibration_file
+    elif args.calibration:
+        calibration = args.calibration / f"emission_model_felm_science_{args.name}.json"
+    else:
+        parser.error("give --calibration or --calibration-file")
     for path in replay(args.run, calibration, out, args.name):
         print(f"Wrote {path}")
     if args.check_against:

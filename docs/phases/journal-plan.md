@@ -194,6 +194,22 @@ The decision is made in Phase 19 from frozen results.
 
 Minimum viable grid if quota runs short: R2, R3, R4, R5.
 
+**Path A grid (D57, replaces R3–R8; locked in `docs/protocol.md`).** All depth 1, held-out sets
+scored whole, estimates from D41:
+
+| Run | Model | Dataset | Purpose | GPU-hours |
+|---|---|---|---|---|
+| H0 | Llama-3-8B | FELM-wk | Stand-alone rewrites (shared by both verifiers) | ≈ 0.5 |
+| H1 | Llama-3-8B | FELM-wk, all | Held-out, method | ≈ 4 |
+| H2 | Llama-3-8B | Factcheck-Bench, all | Held-out, method | ≈ 2 |
+| H3 | Qwen2.5-7B | FELM-Science, all | Second verifier: calibration (fit half) + development | ≈ 5 |
+| H4 | Qwen2.5-7B | FELM-wk, all | Held-out, second verifier | ≈ 4 |
+| H5 | Qwen2.5-7B | Factcheck-Bench, all | Held-out, second verifier | ≈ 2 |
+| B1 | Llama-3-8B | all three datasets | SelfCheckGPT + semantic-entropy samples | ≈ 9 |
+| B2 | Qwen2.5-7B | all three datasets | SelfCheckGPT samples only | ≈ 3.5 |
+| S6 | Llama-3-8B | 20 FELM-wk answers × 2 | Seed variability | ≈ 1 |
+
+
 ---
 
 ## 9. Master checklist

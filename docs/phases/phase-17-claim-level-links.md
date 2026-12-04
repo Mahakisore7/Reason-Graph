@@ -1,5 +1,7 @@
 # Phase 17 — Sparse Claim-Level Links (Conditional)
 
+> **Dropped (D57).** The team chose the analysis paper (path A); this phase is not run. Kept for the record.
+
 Part of the [journal plan](journal-plan.md). Needs: Phase 12 gate passed **and** Phase 11 link
 precision acceptable (D45). Runs on saved shards (NLI only). Closes the rest of P3. **Skipped if
 its preconditions fail** — record the skip as a decision.

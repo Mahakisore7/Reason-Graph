@@ -53,6 +53,8 @@ Counts: `uv run python scripts/dataset_report.py` (writes `results/dataset_repor
 
 ## Open questions for the protocol (`docs/protocol.md`, Phase 15)
 
+**Resolved in `docs/protocol.md` (D56):** 1 exclude (normalised matching finds 1 FELM-wk and 2 Factcheck-Bench overlaps); 2 AP with prevalence, cells weighted equally; 3 whole held-out sets scored with calibration transferred from FELM-Science, halves only for secondary analyses; 4 human `decontext`; 5 run H0; 6 claim level exploratory only; 7 confirmed. The original questions follow.
+
 1. **Overlap:** one Factcheck-Bench question also appears in FELM-Science (none in FELM-wk).
    Exclude that answer from Factcheck-Bench results, or keep it and disclose? (Recommended:
    exclude, since FELM-Science is development data.)

@@ -56,6 +56,17 @@ def select_answers(answers: list[Answer], split: str) -> list[Answer]:
     return [a for a in answers if a.answer_id in wanted]
 
 
+def select_by_ids(answers: list[Answer], ids_file: Path, part: str) -> list[Answer]:
+    """Answers listed under `<part>_answer_ids` in a split file (results/protocol/splits/ or a
+    frozen manifest), in the file's order."""
+    ids = json.loads(ids_file.read_text(encoding="utf-8"))[f"{part}_answer_ids"]
+    by_id = {a.answer_id: a for a in answers}
+    missing = [i for i in ids if i not in by_id]
+    if missing:
+        raise SystemExit(f"{len(missing)} IDs from {ids_file} are not in the dataset")
+    return [by_id[i] for i in ids]
+
+
 def load_rewrites(args: argparse.Namespace, run_name: str) -> dict[str, str]:
     """LLM stand-alone rewrites: --standalone-file if given, else (FELM-Science) the default
     file written by scripts/decontextualize_felm.py. Rewrites shipped by the dataset itself
@@ -158,6 +169,9 @@ def main() -> None:
         "--standalone-file", default=None, help="rewrites JSON from decontextualize_felm.py"
     )
     parser.add_argument("--split", choices=("fit", "test", "all"), default="test")
+    parser.add_argument(
+        "--ids-file", type=Path, default=None, help="split file; overrides --split's own split"
+    )
     parser.add_argument("--max-depth", type=int, default=1)
     parser.add_argument("--max-nodes", type=int, default=None)
     parser.add_argument("--stage", default="felm-eval", help="LLM cache stage tag")
@@ -188,6 +202,8 @@ def main() -> None:
     }
     if args.standalone_file:  # only when used, so earlier run.json files still match on resume
         meta["standalone_file"] = Path(args.standalone_file).name
+    if args.ids_file:
+        meta["ids_file"] = args.ids_file.name
     run_dir = Path("results/shards") / run_id
     on_shard = make_uploader(args.hf_repo, run_id) if args.hf_repo else None
     writer = ShardWriter(run_dir, meta, shard_size=args.shard_size, on_shard=on_shard)
@@ -196,7 +212,11 @@ def main() -> None:
         f"git_commit={git_commit()}\n", encoding="utf-8"
     )
 
-    answers = select_answers(load_dataset(args.dataset), args.split)[: args.limit]
+    dataset = load_dataset(args.dataset)
+    if args.ids_file and args.split != "all":
+        answers = select_by_ids(dataset, args.ids_file, args.split)[: args.limit]
+    else:
+        answers = select_answers(dataset, args.split)[: args.limit]
     rewrites = load_rewrites(args, backend.run_name)
     llm = RecordingLLMClient(backend.cached(args.stage))
     nli = CachedNLI(CrossEncoderDirectionalNLI(NLI_MODEL), Path("nli_cache"), NLI_MODEL)

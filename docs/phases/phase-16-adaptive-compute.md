@@ -1,5 +1,7 @@
 # Phase 16 — Adaptive Computation (Optional Efficiency Claim)
 
+> **Dropped (D57).** The team chose the analysis paper (path A); this phase is not run. Kept for the record.
+
 Part of the [journal plan](journal-plan.md). Needs: Phase 15 locked method. GPU (run R8).
 Closes P8. **Dropped from the paper if its gate fails.**
 

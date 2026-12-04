@@ -444,3 +444,26 @@ enough to afford. Details in [04-dataset-felm-science.md](04-dataset-felm-scienc
   matches the graph. Depth 2 itself lowers BTProp's AP from 0.403 to 0.384.
 - *Consequence:* no evidence supports a "method beats BTProp" claim. The supported paper is the
   analysis path of plan §7 (path A); the team's choice is pending. GPU work beyond R2 waits for it.
+
+## Paper path and protocol lock (Phase 15)
+
+**D57. Paper path A: the analysis paper. Phases 16 and 17 are dropped.**
+- *Why:* D44, D49 (confirmed at depth 2) and D52 all failed their gates; no evidence supports a
+  "method beats BTProp" claim. The supported contribution is the analysis of where the
+  answer-graph gain comes from, tested on held-out data. Chosen by the team on 2026-12-04.
+- *Consequence:* held-out runs at depth 1 with two verifiers (about 30 GPU-hours, D41 rates)
+  instead of the full depth-2 grid (about 90). Adaptive compute (Phase 16) and claim-level links
+  (Phase 17) are not run; their decision numbers D57–D60 are not used for them (D57 is this
+  entry).
+
+**D56. Evaluation protocol locked (`docs/protocol.md`).**
+- *What:* four confirmatory comparisons, each pooled over {FELM-wk, Factcheck-Bench} × {Llama,
+  Qwen}: Graph − Trees, Graph − Shuffled links, Graph − Answer pooling, Trees − SelfCheckGPT-NLI.
+  AP is primary; pooled paired cluster bootstrap with Holm correction; calibration fitted on
+  FELM-Science and transferred; whole held-out datasets scored; split files with answer IDs
+  committed; overlap with FELM-Science excluded (1 FELM-wk and 2 Factcheck-Bench answers, found by
+  normalised question match; `docs/datasets.md` had reported 0 and 1 from exact matching).
+- *Why pooled and transferred:* with 177 and 90 answers, per-cell tests can only detect AP
+  differences of about 0.10–0.14 (protocol §8); pooling and scoring every held-out answer is the
+  most power available without more data.
+- *Merged before any held-out generation run.*

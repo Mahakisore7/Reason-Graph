@@ -1,5 +1,7 @@
 # Phase 15 — Lock the Protocol, Then Run Datasets × Models
 
+> **Locked as `docs/protocol.md` (D56), path A (D57).** Where this plan and the protocol differ (depth 1, pooled confirmatory tests, transferred calibration, run list H0–H5/B1–B2/S6 in journal-plan §8), the protocol wins.
+
 Part of the [journal plan](journal-plan.md). Needs: Phases 12, 13 (gate recorded) and 14 merged;
 N6 (venue sign-off). Uses most of the GPU budget. Closes P1, P2, P5.
 

@@ -1,0 +1,65 @@
+# TODO — Reason-Graph
+
+Last updated: 2026-12-07. Context and how-to: [HANDOFF.md](HANDOFF.md).
+Rule that governs everything below: no held-out metric is computed until all four Kaggle stages
+are complete ([docs/protocol.md](docs/protocol.md) §10).
+
+## Now — GPU runs (Kaggle, `notebooks/kaggle_heldout.ipynb`)
+
+- [ ] Stage 1 `STAGE = "llama"` (about 8 h) — started 2026-12-06; download `heldout_llama.zip`
+- [ ] Stage 2 `STAGE = "llama-baselines"` (about 9 h)
+- [ ] Stage 3 `STAGE = "qwen"` (about 11 h); if the parity check stops it, do not retry — report
+- [ ] Stage 4 `STAGE = "qwen-baselines"` (about 3.5 h)
+
+Kaggle quota is 30 GPU-hours a week; the four stages need about 31.
+
+## Now — no GPU needed
+
+- [ ] Send the licence email to the BTProp authors; record the date in D40
+- [ ] Name two annotators for the audits
+- [ ] Generate audit sheets with `scripts/sample_audit.py` (rewrites and NLI links) and hand
+      them out with `docs/annotation-guidelines.md`
+- [ ] Decide what to do with untracked `results/annotation/question_leak.csv`
+- [ ] Write the Phase 18 scoring script on FELM-Science data only: build the cells, apply the
+      missing-data rule, run `pooled_paired_cluster_bootstrap` and Holm
+- [ ] Write the figure code and test it on FELM-Science (forest plot of the four comparisons,
+      grouped AP bars, shuffled-link histogram, precision–recall, reliability, duplicate drift,
+      loopy vs exact, cost)
+
+## As each stage's zip arrives
+
+- [ ] Unzip into `results/shards/`; check answer counts and failures against the split files
+- [ ] Commit run summaries, the FELM-wk rewrites file and the Qwen parity report under
+      `results/frozen/heldout/`
+- [ ] After stage 3: `split_run.py` on `h3-felm-science-qwen-d1`, then
+      `fit_calibration_from_shards.py`; commit Qwen's calibration file
+- [ ] Record any failure, resume or deviation as a decision entry
+
+## After all four stages (Phase 18)
+
+- [ ] Score the four cells; confirmatory comparisons C1–C4 with Holm correction
+- [ ] Secondary analyses S1–S7 from the protocol
+- [ ] Seed-variability table (S6)
+- [ ] Human audit agreement (`scripts/audit_agreement.py`, S8)
+- [ ] Freeze results with `scripts/freeze_artifacts.py`; update `05-results.md`
+- [ ] Final tables and figures
+- [ ] Tag `phase-15-complete` and `phase-18-complete`
+
+## Manuscript (Phase 19)
+
+- [ ] Rewrite the draft for path A: new title, abstract, questions, contributions
+- [ ] Apply every item in `docs/project-log/08-draft-corrections.md`
+- [ ] Repeat the related-work search for controls on graph or propagation methods
+- [ ] Decide whether the surrogate scorer gets a secondary section
+- [ ] Limitations section: power, small held-out sets, two verifiers, LLM rewrites
+- [ ] Choose the venue with the mentor (Knowledge-Based Systems or IEEE Access are the plan's
+      candidates for an analysis paper)
+- [ ] Licence and attribution statements (FELM CC BY-NC-SA 4.0, Factcheck-Bench Apache-2.0)
+- [ ] Release checklist: code, split files, frozen results, run instructions
+
+## Housekeeping
+
+- [ ] Delete merged local `phase-*` and `agent-base` branches
+- [ ] Remove the sibling worktrees in `../rg-wt/`
+- [ ] Update `docs/project-log/02-what-we-built.md` with the Phase 15 tooling
+- [ ] Second author's GitHub write access (D40 open item)

@@ -1,0 +1,16 @@
+{
+  "run_id": "s6-felm-wk-llama-d1-seed2",
+  "schema_version": 1,
+  "dataset": "hkust-nlp/felm all.jsonl, domain=wk",
+  "split": "test",
+  "llm": "NousResearch/Meta-Llama-3-8B-Instruct",
+  "confidence_method": "next-token probability of True vs False (paper's method)",
+  "nli": "cross-encoder/nli-deberta-v3-large",
+  "prompt_version": "btprop",
+  "cache_stage": "felm-eval-seed2",
+  "max_depth": 1,
+  "max_nodes": 30,
+  "standalone": true,
+  "standalone_file": "felm_wk_standalone_meta-llama-3-8b-instruct.json",
+  "ids_file": "felm-wk.json"
+}

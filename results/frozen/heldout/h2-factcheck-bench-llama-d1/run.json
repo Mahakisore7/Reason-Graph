@@ -1,0 +1,14 @@
+{
+  "run_id": "h2-factcheck-bench-llama-d1",
+  "schema_version": 1,
+  "dataset": "yuxiaw/Factcheck-GPT factcheck-GPT-benchmark.jsonl, sentence level",
+  "split": "all",
+  "llm": "NousResearch/Meta-Llama-3-8B-Instruct",
+  "confidence_method": "next-token probability of True vs False (paper's method)",
+  "nli": "cross-encoder/nli-deberta-v3-large",
+  "prompt_version": "btprop",
+  "cache_stage": "felm-eval",
+  "max_depth": 1,
+  "max_nodes": 30,
+  "standalone": true
+}

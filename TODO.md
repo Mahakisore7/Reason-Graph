@@ -6,7 +6,7 @@ are complete ([docs/protocol.md](docs/protocol.md) §10).
 
 ## Now — GPU runs (Kaggle, `notebooks/kaggle_heldout.ipynb`)
 
-- [ ] Stage 1 `STAGE = "llama"` (about 8 h) — started 2026-12-06; download `heldout_llama.zip`
+- [x] Stage 1 `STAGE = "llama"` — done 2026-12-07, 0 failures, intake in `results/frozen/heldout/`
 - [ ] Stage 2 `STAGE = "llama-baselines"` (about 9 h)
 - [ ] Stage 3 `STAGE = "qwen"` (about 11 h); if the parity check stops it, do not retry — report
 - [ ] Stage 4 `STAGE = "qwen-baselines"` (about 3.5 h)

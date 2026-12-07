@@ -1,0 +1,154 @@
+[
+  {
+    "file": "shard_00000.jsonl",
+    "sha256": "d7ef7c3be07676ab9b407ae1c54b835b0f59af3871d3e7d86cb0d27535291719",
+    "answer_ids": [
+      "71c31c22fb76e7bd",
+      "6e72b5a24269e592",
+      "24520e869d1f36a3",
+      "3409e04fb86f681b",
+      "b8c747b5bd14420a",
+      "b0f65d3d128f40ea",
+      "f233452d2c76524b",
+      "1c7c56dd5c36e5c1",
+      "fddfc566e47de4b3",
+      "d8d2ecd899eb80a7"
+    ]
+  },
+  {
+    "file": "shard_00001.jsonl",
+    "sha256": "2b6187d3faf4099c6d06ac2135f20ca64f1f2a9f347a7936302d71de0d9e36a6",
+    "answer_ids": [
+      "067b80c252db47c2",
+      "e6ce4cb79f48bcdf",
+      "02043d9ad9738a0d",
+      "bd6e4c999cf0c61d",
+      "8577346af684d5a1",
+      "3e3b4a66a2d48871",
+      "18f4608619c7e5d4",
+      "0320c22cebed8b2f",
+      "afccf47ef474eaf4",
+      "d5e0078a4fc1d491"
+    ]
+  },
+  {
+    "file": "shard_00002.jsonl",
+    "sha256": "be75626e8608866f861c1f5666cc3c0eaff5b59638386010de5da912b87a6a07",
+    "answer_ids": [
+      "82d974f553e2938c",
+      "09d919b2c09dcc5c",
+      "bc5595ad5e641559",
+      "921242c257cc4a15",
+      "9c0cf189c7ae3d94",
+      "6ea1cbc740518e6d",
+      "a04e4b046484ee07",
+      "a4e9edf6a1192730",
+      "48c1ffce97bde7a5",
+      "8dc3c7df63f8f698"
+    ]
+  },
+  {
+    "file": "shard_00003.jsonl",
+    "sha256": "51bee10ea6172ae532765a4c3aec0957b7ac2106b1fb06767618184e3772b158",
+    "answer_ids": [
+      "520815ded608936a",
+      "4fac1b0452c9fc90",
+      "87038e20ea692653",
+      "e08e1c5a19e4ff07",
+      "4dc1679ab936ca9e",
+      "95f84a0b3eb1d2f3",
+      "9e9dcc249a1298e6",
+      "0381d31074fa6141",
+      "6fc67b88fe538315",
+      "b972ed49e07c46e0"
+    ]
+  },
+  {
+    "file": "shard_00004.jsonl",
+    "sha256": "792eaacc23e7f20c1fccb33a5d019d268c649e1d93a0f4c9af3f16e8bcfc34ce",
+    "answer_ids": [
+      "fbf269001a7ccda1",
+      "ab0fbb1ff331f7c3",
+      "0ebf1cfbef86a01f",
+      "bac384a7c047bb71",
+      "10fbcec5e8c643d5",
+      "ae09a054a42fc223",
+      "fff8d8e88d8dca87",
+      "e370fdf88e5c2d8e",
+      "275b726cca2c75ab",
+      "753f44d673a75522"
+    ]
+  },
+  {
+    "file": "shard_00005.jsonl",
+    "sha256": "8e093a2a28fab43b75efd6e2b67e73823f6c3c46daca85d977b2e1341b96ef65",
+    "answer_ids": [
+      "f2156a3687fe7b66",
+      "ab04bf8e8761fb81",
+      "be13549c94908c7d",
+      "a45b02676de5f0f1",
+      "f8926c64de0ecd67",
+      "f82d12107356590c",
+      "cc40763504ea440d",
+      "f21f0c4124962cba",
+      "9b80570189075e7b",
+      "dbe0d676bdc7672a"
+    ]
+  },
+  {
+    "file": "shard_00006.jsonl",
+    "sha256": "038cc9e027e0eab5188c1046aa017d8897628826b2e45f04b852843dad83e162",
+    "answer_ids": [
+      "ca0d9c9aead831ab",
+      "1ea44622c43a9740",
+      "82758cec10756e85",
+      "b4e5d83783d560b6",
+      "bf15586c0720186f",
+      "fc2b74c24d2a80a2",
+      "6d45f17ae32c59c7",
+      "84adfac3d5fa8dfc",
+      "ed5e048821d224a9",
+      "b0b19ddf3ebbe5db"
+    ]
+  },
+  {
+    "file": "shard_00007.jsonl",
+    "sha256": "de6b7d4055c8889ccd7bd835f92a3ce957c3da138b6bb2f04537d485d7160446",
+    "answer_ids": [
+      "b3dae76e5a83b8db",
+      "2c6186918cacab34",
+      "23637a87932af5c4",
+      "399f6ad700d55171",
+      "1049bda8c3071b7d",
+      "5f681a9bb0955c1e",
+      "256a8f6d693d79ba",
+      "d7538de016af59e6",
+      "69d6a492caf6906d",
+      "793a90e9510d248c"
+    ]
+  },
+  {
+    "file": "shard_00008.jsonl",
+    "sha256": "13ae8a97d15f3ba8c398a7799b45b5a403a1224c0253d1ac977999a0b8b179f9",
+    "answer_ids": [
+      "273f4c13f0397545",
+      "56df615c3f0727e0",
+      "ca683ed3b62e6836",
+      "e2d4863d36131b68",
+      "0c6810e873d987f8",
+      "9c528a74d7ccc056",
+      "73a7376bc2239aa9",
+      "a37d875a3fc3bf93",
+      "6fadc96c83fc39ce",
+      "db4138b1778f3616"
+    ]
+  },
+  {
+    "file": "shard_00009.jsonl",
+    "sha256": "e0908f382f8a934af2318667c08c2bb480d401d722be1f988feac56b0b9567d7",
+    "answer_ids": [
+      "c983f308d14a5289",
+      "468239d5abe0547c"
+    ]
+  }
+]

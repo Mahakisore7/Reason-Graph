@@ -1,0 +1,34 @@
+[
+  {
+    "file": "shard_00000.jsonl",
+    "sha256": "371337366050ab3869ed654b85f241a80ddd2dc79ec3ba41dbf6c067e011a522",
+    "answer_ids": [
+      "9de1ceec232845d8",
+      "1e196b0ad6b5fdcd",
+      "fa449aa2ca6496ab",
+      "12f8bbd3955a4aeb",
+      "017697b6fc8fce9e",
+      "9a32edd7a9da9cc0",
+      "d2f281b420b6ac2d",
+      "d7329ae52d7b3833",
+      "21fb6415ce1bcca7",
+      "d81b2c9f81b36257"
+    ]
+  },
+  {
+    "file": "shard_00001.jsonl",
+    "sha256": "42ae155c2316875dcdba7112812cdd8f324d6d9c88e78583bad9decab5bbf77b",
+    "answer_ids": [
+      "d3f3256a3196aa01",
+      "7104f2bfafa9b42a",
+      "3fa7092b9e17db1f",
+      "427eca23c994d9a6",
+      "02b1ffc6f9be82b0",
+      "efa08effb203c969",
+      "7f545d0b244a8279",
+      "a8ce5457ae58d767",
+      "ee0c0c2568b12b94",
+      "726ba8eae20b2b2a"
+    ]
+  }
+]

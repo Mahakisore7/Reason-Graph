@@ -186,6 +186,8 @@ yarn-error.log
 /results/*.txt
 /results/shards/
 /results/replay/
+/results/protocol/development/
+/results/protocol/confirmatory/
 !/results/.gitkeep
 # Frozen numbers that back the paper are committed on purpose (Phase 9 / Phase 18)
 !/results/frozen/

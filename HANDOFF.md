@@ -1,6 +1,6 @@
 # Handoff — Reason-Graph
 
-Last updated: 2026-12-08. Stages 1 and 2 of 4 of the held-out runs are in.
+Last updated: 2026-12-08. Stages 1, 2 and 3 of 4 of the held-out runs are in.
 Open tasks are in [TODO.md](TODO.md). This file explains where the project is and how to carry on.
 
 ## 1. In one paragraph
@@ -76,14 +76,14 @@ A stopped session resumes from the shards already uploaded to the Hugging Face d
 |---|---|---|---|---|
 | 1 | `"llama"` | FELM-wk rewrites; `h1-felm-wk-llama-d1`; `h2-factcheck-bench-llama-d1`; `s6-felm-wk-llama-d1-seed1/2` | 8 h | **Done** 2026-12-07: all answers, 0 failures (`results/frozen/heldout/README.md`) |
 | 2 | `"llama-baselines"` | `b1-<dataset>-llama` × 3 | 9 h | **Done** 2026-12-08: all answers, sentences identical to the main runs, 0 failures |
-| 3 | `"qwen"` | Parity check; `h3-felm-science-qwen-d1`; `h4-felm-wk-qwen-d1`; `h5-factcheck-bench-qwen-d1` | 11 h | Not started |
+| 3 | `"qwen"` | Parity check; `h3-felm-science-qwen-d1`; `h4-felm-wk-qwen-d1`; `h5-factcheck-bench-qwen-d1` | 11 h | **Done** 2026-12-08 (about 4 h): parity passed, 0 failures; HF copies of `h3`/`h4` are inconsistent, use the local copy (D58) |
 | 4 | `"qwen-baselines"` | `b2-<dataset>-qwen` × 3 | 3.5 h | Not started |
 
 Stage 1 must finish before the others. Each stage writes `heldout_<STAGE>.zip` in the Kaggle
 Output tab; unzip into `results/shards/` (gitignored).
 
-Stages 1 and 2 ran cleanly on Kaggle (about 7.2 and 7.0 GPU-hours). Stages 3-4 use Qwen, not
-yet run there; if one fails on its first run, read the log before retrying.
+Stages 1-3 ran on Kaggle (about 7.2, 7.0 and 4.0 GPU-hours). **Run one session at a time:**
+two sessions writing the same run corrupt the Hugging Face copy (D58).
 
 ## 6. When a stage's zip arrives
 
@@ -112,7 +112,7 @@ yet run there; if one fails on its first run, read the log before retrying.
   CI is green. See [docs/phases/git-workflow.md](docs/phases/git-workflow.md). If CI does not
   start on a PR, close and reopen it.
 - Decisions go in [docs/project-log/03-decisions.md](docs/project-log/03-decisions.md); the
-  latest are D56 (protocol lock) and D57 (path A).
+  latest are D56 (protocol lock), D57 (path A) and D58 (deviation: inconsistent HF copies).
 - Never commit `llm_cache/`, `nli_cache/`, `results/shards/`, `.env` or tokens. Files under
   `results/frozen/` are byte-exact (`.gitattributes`); do not reformat them.
 

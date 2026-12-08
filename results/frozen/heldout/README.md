@@ -36,3 +36,28 @@ main run's statements**, sample counts, empty outputs, failures. Baseline runs h
 | `b1-felm-science-llama` | `r2-felm-science-d2` | 123 | 595 | 0 | 0 | 0 | 0 | 3.18 |
 | `b1-felm-wk-llama` | `h1-felm-wk-llama-d1` | 178 | 489 | 0 | 0 | 0 | 0 | 2.37 |
 | `b1-factcheck-bench-llama` | `h2-factcheck-bench-llama-d1` | 92 | 277 | 0 | 0 | 0 | 0 | 1.45 |
+
+## Stage 3 (`STAGE = "qwen"`), received 2026-12-08
+
+Generated at commit `7fe3d72` by one uninterrupted Kaggle session (one session file per run).
+Checked on intake: shard checksums, answer coverage, statements and labels identical to the Llama
+runs, failures, missing or truncated trees.
+
+| Run | Answers | Expected answers missing | Sentences | Statements differing from Llama run | Nodes / sentence | Sentences with no children | Failures | GPU-hours |
+|---|---|---|---|---|---|---|---|---|
+| `h3-felm-science-qwen-d1` | 123 | 0 | 595 | 0 | 2.45 | 244 (41%) | 0 | 1.48 |
+| `h4-felm-wk-qwen-d1` | 178 (177 + 1 excluded) | 0 | 489 | 0 | 2.58 | 206 (42%) | 0 | 1.53 |
+| `h5-factcheck-bench-qwen-d1` | 92 (90 + 2 excluded) | 0 | 277 | 0 | 3.01 | 92 (33%) | 0 | 0.95 |
+
+- `verifier_parity_qwen2.5-7b-instruct.json`: parity check passed (AUROC 0.998 on 50 fixed
+  statements; all ten True/False token variants found).
+- `emission_model_felm_science_qwen2.5-7b-instruct-standalone.json`: Qwen's calibration, fitted
+  by `fit_calibration_from_shards.py` on the 62 fit-half answers of `h3` (291 sentences, 53
+  false), per protocol §4.
+- **Qwen expands fewer sentences than Llama** (Llama: 16–17% of FELM sentences and 9% of
+  Factcheck-Bench sentences have no children). Inspection of FELM-Science (development data)
+  shows well-formed outputs: Qwen more often answers "No check-worthy claims available" or
+  returns corrections identical to the statement. This is verifier behaviour under BTProp's own
+  rules, not a parsing failure; nothing was changed.
+- **Deviation (D58):** the Hugging Face copies of `h3` and `h4` fail their checksums. The copy
+  recorded here does not; it is the authoritative one.

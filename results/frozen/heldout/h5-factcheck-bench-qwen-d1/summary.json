@@ -1,0 +1,50 @@
+{
+  "run": {
+    "run_id": "h5-factcheck-bench-qwen-d1",
+    "schema_version": 1,
+    "dataset": "yuxiaw/Factcheck-GPT factcheck-GPT-benchmark.jsonl, sentence level",
+    "split": "all",
+    "llm": "Qwen/Qwen2.5-7B-Instruct",
+    "confidence_method": "next-token probability of True vs False (paper's method)",
+    "nli": "cross-encoder/nli-deberta-v3-large",
+    "prompt_version": "btprop",
+    "cache_stage": "felm-eval",
+    "max_depth": 1,
+    "max_nodes": 30,
+    "standalone": true
+  },
+  "answers": 92,
+  "sentences": 277,
+  "nodes": 833,
+  "nodes_per_sentence_mean": 3.0072202166064983,
+  "truncated_trees": 0,
+  "nli_pairs": 2240,
+  "llm_calls": 1604,
+  "llm_calls_cached": 5,
+  "by_method": {
+    "complete": {
+      "calls": 803,
+      "cached": 3,
+      "prompt_tokens": 340864,
+      "completion_tokens": 23082,
+      "seconds": 1886.8068494170475
+    },
+    "complete_samples": {
+      "calls": 142,
+      "cached": 0,
+      "prompt_tokens": 35704,
+      "completion_tokens": 51795,
+      "seconds": 1307.920282168996
+    },
+    "true_false_confidence": {
+      "calls": 659,
+      "cached": 2,
+      "prompt_tokens": 122033,
+      "completion_tokens": 0,
+      "seconds": 136.61924629101122
+    }
+  },
+  "seconds_total": 3428.768388650995,
+  "seconds_per_answer_median": 28.88127667599929,
+  "failures": []
+}

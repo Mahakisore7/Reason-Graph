@@ -1,0 +1,14 @@
+{
+  "run_id": "h5-factcheck-bench-qwen-d1",
+  "schema_version": 1,
+  "dataset": "yuxiaw/Factcheck-GPT factcheck-GPT-benchmark.jsonl, sentence level",
+  "split": "all",
+  "llm": "Qwen/Qwen2.5-7B-Instruct",
+  "confidence_method": "next-token probability of True vs False (paper's method)",
+  "nli": "cross-encoder/nli-deberta-v3-large",
+  "prompt_version": "btprop",
+  "cache_stage": "felm-eval",
+  "max_depth": 1,
+  "max_nodes": 30,
+  "standalone": true
+}

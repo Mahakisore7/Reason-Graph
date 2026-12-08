@@ -8,7 +8,7 @@ are complete ([docs/protocol.md](docs/protocol.md) §10).
 
 - [x] Stage 1 `STAGE = "llama"` — done 2026-12-07, 0 failures, intake in `results/frozen/heldout/`
 - [x] Stage 2 `STAGE = "llama-baselines"` — done 2026-12-08, 0 failures, aligned with the main runs
-- [ ] Stage 3 `STAGE = "qwen"` (about 11 h); if the parity check stops it, do not retry — report
+- [x] Stage 3 `STAGE = "qwen"` — done 2026-12-08, parity passed, 0 failures; Qwen calibration fitted (D58 for the HF copy)
 - [ ] Stage 4 `STAGE = "qwen-baselines"` (about 3.5 h)
 
 Kaggle quota is 30 GPU-hours a week; the four stages need about 31.
@@ -31,8 +31,9 @@ Kaggle quota is 30 GPU-hours a week; the four stages need about 31.
 - [ ] Unzip into `results/shards/`; check answer counts and failures against the split files
 - [ ] Commit run summaries, the FELM-wk rewrites file and the Qwen parity report under
       `results/frozen/heldout/`
-- [ ] After stage 3: `split_run.py` on `h3-felm-science-qwen-d1`, then
+- [x] After stage 3: `split_run.py` on `h3-felm-science-qwen-d1`, then
       `fit_calibration_from_shards.py`; commit Qwen's calibration file
+- [ ] Replace the Hugging Face copies of `h3` and `h4` with the authoritative local copy (D58)
 - [ ] Record any failure, resume or deviation as a decision entry
 
 ## After all four stages (Phase 18)

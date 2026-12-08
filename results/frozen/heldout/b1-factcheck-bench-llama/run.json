@@ -1,0 +1,17 @@
+{
+  "run_id": "b1-factcheck-bench-llama",
+  "schema_version": 1,
+  "kind": "baseline-samples",
+  "dataset": "yuxiaw/Factcheck-GPT factcheck-GPT-benchmark.jsonl, sentence level",
+  "split": "all",
+  "llm": "NousResearch/Meta-Llama-3-8B-Instruct",
+  "nli": "cross-encoder/nli-deberta-v3-large",
+  "prompt_version": "btprop",
+  "cache_stage": "baselines",
+  "temperature": 1.0,
+  "responses": 10,
+  "answers": 10,
+  "questions": 1,
+  "semantic_entropy": true,
+  "standalone": true
+}

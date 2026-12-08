@@ -1,0 +1,18 @@
+{
+  "run_id": "b1-felm-wk-llama",
+  "schema_version": 1,
+  "kind": "baseline-samples",
+  "dataset": "hkust-nlp/felm all.jsonl, domain=wk",
+  "split": "all",
+  "llm": "NousResearch/Meta-Llama-3-8B-Instruct",
+  "nli": "cross-encoder/nli-deberta-v3-large",
+  "prompt_version": "btprop",
+  "cache_stage": "baselines",
+  "temperature": 1.0,
+  "responses": 10,
+  "answers": 10,
+  "questions": 1,
+  "semantic_entropy": true,
+  "standalone": true,
+  "standalone_file": "felm_wk_standalone_meta-llama-3-8b-instruct.json"
+}

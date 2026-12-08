@@ -1,13 +1,13 @@
 # TODO — Reason-Graph
 
-Last updated: 2026-12-07. Context and how-to: [HANDOFF.md](HANDOFF.md).
+Last updated: 2026-12-08. Context and how-to: [HANDOFF.md](HANDOFF.md).
 Rule that governs everything below: no held-out metric is computed until all four Kaggle stages
 are complete ([docs/protocol.md](docs/protocol.md) §10).
 
 ## Now — GPU runs (Kaggle, `notebooks/kaggle_heldout.ipynb`)
 
 - [x] Stage 1 `STAGE = "llama"` — done 2026-12-07, 0 failures, intake in `results/frozen/heldout/`
-- [ ] Stage 2 `STAGE = "llama-baselines"` (about 9 h)
+- [x] Stage 2 `STAGE = "llama-baselines"` — done 2026-12-08, 0 failures, aligned with the main runs
 - [ ] Stage 3 `STAGE = "qwen"` (about 11 h); if the parity check stops it, do not retry — report
 - [ ] Stage 4 `STAGE = "qwen-baselines"` (about 3.5 h)
 

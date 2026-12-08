@@ -1,6 +1,6 @@
 # Handoff — Reason-Graph
 
-Last updated: 2026-12-07. Stage 1 of 4 of the held-out runs is in.
+Last updated: 2026-12-08. Stages 1 and 2 of 4 of the held-out runs are in.
 Open tasks are in [TODO.md](TODO.md). This file explains where the project is and how to carry on.
 
 ## 1. In one paragraph
@@ -75,15 +75,15 @@ A stopped session resumes from the shards already uploaded to the Hugging Face d
 | Order | `STAGE` | Runs | About | Status |
 |---|---|---|---|---|
 | 1 | `"llama"` | FELM-wk rewrites; `h1-felm-wk-llama-d1`; `h2-factcheck-bench-llama-d1`; `s6-felm-wk-llama-d1-seed1/2` | 8 h | **Done** 2026-12-07: all answers, 0 failures (`results/frozen/heldout/README.md`) |
-| 2 | `"llama-baselines"` | `b1-<dataset>-llama` × 3 | 9 h | Not started |
+| 2 | `"llama-baselines"` | `b1-<dataset>-llama` × 3 | 9 h | **Done** 2026-12-08: all answers, sentences identical to the main runs, 0 failures |
 | 3 | `"qwen"` | Parity check; `h3-felm-science-qwen-d1`; `h4-felm-wk-qwen-d1`; `h5-factcheck-bench-qwen-d1` | 11 h | Not started |
 | 4 | `"qwen-baselines"` | `b2-<dataset>-qwen` × 3 | 3.5 h | Not started |
 
 Stage 1 must finish before the others. Each stage writes `heldout_<STAGE>.zip` in the Kaggle
 Output tab; unzip into `results/shards/` (gitignored).
 
-Stage 1 ran cleanly on Kaggle (about 7.2 GPU-hours). Stages 2-4 use code paths not yet run
-there (baseline sampling, Qwen); if one fails on its first run, read the log before retrying.
+Stages 1 and 2 ran cleanly on Kaggle (about 7.2 and 7.0 GPU-hours). Stages 3-4 use Qwen, not
+yet run there; if one fails on its first run, read the log before retrying.
 
 ## 6. When a stage's zip arrives
 

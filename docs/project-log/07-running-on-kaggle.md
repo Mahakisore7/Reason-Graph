@@ -105,6 +105,10 @@ finished shards are downloaded from Hugging Face and skipped.
 | 3 | `"qwen"` | Qwen parity check (stops if AUROC < 0.7 or no True/False tokens), Qwen on FELM-Science, FELM-wk, Factcheck-Bench | 11 h |
 | 4 | `"qwen-baselines"` | SelfCheckGPT samples, Qwen, 3 datasets | 3.5 h |
 
+**Run one session at a time.** Before starting or restarting a stage, check Kaggle's active
+events and stop any session of this notebook that is still running; two sessions writing the
+same run leave mismatched shards in the Hugging Face dataset (D58).
+
 Stage 1 must finish first (the others read its FELM-wk rewrites). After it, stages 2–4 can run
 in any order. At the end of each stage, download `heldout_<STAGE>.zip` from the Output tab.
 

@@ -467,3 +467,21 @@ enough to afford. Details in [04-dataset-felm-science.md](04-dataset-felm-scienc
   differences of about 0.10–0.14 (protocol §8); pooling and scoring every held-out answer is the
   most power available without more data.
 - *Merged before any held-out generation run.*
+
+**D58. Deviation: the Hugging Face copies of two Qwen runs are inconsistent; the session's own
+output is authoritative.**
+- *What happened (2026-12-08):* stage 3 was started again while its results were already
+  complete. The second session downloaded `h3-felm-science-qwen-d1` and `h4-felm-wk-qwen-d1`
+  from the Hugging Face dataset and found shard files that do not match their index checksums
+  (first at `h3` shard 3 and `h4` shard 0). The most likely cause is two sessions writing the
+  same run at once, each uploading its own samples; a single killed session cannot produce this
+  (the index is written after the shard and unlisted shards are regenerated).
+- *What we use:* the output zip of one uninterrupted session (one session file per run, commit
+  `7fe3d72`). Every shard in it matches its checksum; all answers are present once; 0 failures.
+  Its `index.json` files are committed in `results/frozen/heldout/`, so the exact data is pinned.
+- *Why this is safe:* the choice was made on integrity grounds only, before any held-out metric
+  existed; no result was seen for either copy. `h5` was unaffected.
+- *Consequence:* the Hugging Face copies of `h3` and `h4` must not be used; they should be
+  replaced from the authoritative copy. Kaggle stages are to be run one session at a time.
+- *Also recorded:* Qwen leaves 33–42% of sentences without children (Llama 9–17%). Protocol
+  unchanged; reported as a property of the second verifier.

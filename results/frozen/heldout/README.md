@@ -22,3 +22,17 @@ checksums, answer IDs against `results/protocol/splits/`, failures, missing or t
 both verifiers. 489 segments; 286 rewritten; 119 proposed rewrites rejected by the NLI entailment
 check (original kept). Factcheck-Bench uses the dataset's human `decontext` text (144 of 277
 sentences differ from the original).
+
+## Stage 2 (`STAGE = "llama-baselines"`), received 2026-12-08
+
+Generated at commit `9935960`. Baseline samples for SelfCheckGPT-NLI and semantic entropy
+(10 responses per question, 1 claim question × 10 answers per sentence, temperature 1.0).
+Checked on intake: shard checksums, answer coverage, **sentence-by-sentence identity with the
+main run's statements**, sample counts, empty outputs, failures. Baseline runs have no
+`summary.json`; `run.json`, `index.json` and the session file are kept.
+
+| Run | Aligned with | Answers | Sentences | Sentences differing from main run | Sentences with no claim question | Empty outputs | Failures | GPU-hours |
+|---|---|---|---|---|---|---|---|---|
+| `b1-felm-science-llama` | `r2-felm-science-d2` | 123 | 595 | 0 | 0 | 0 | 0 | 3.18 |
+| `b1-felm-wk-llama` | `h1-felm-wk-llama-d1` | 178 | 489 | 0 | 0 | 0 | 0 | 2.37 |
+| `b1-factcheck-bench-llama` | `h2-factcheck-bench-llama-d1` | 92 | 277 | 0 | 0 | 0 | 0 | 1.45 |

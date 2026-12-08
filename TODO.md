@@ -20,8 +20,11 @@ Kaggle quota is 30 GPU-hours a week; the four stages need about 31.
 - [ ] Generate audit sheets with `scripts/sample_audit.py` (rewrites and NLI links) and hand
       them out with `docs/annotation-guidelines.md`
 - [ ] Decide what to do with untracked `results/annotation/question_leak.csv`
-- [ ] Write the Phase 18 scoring script on FELM-Science data only: build the cells, apply the
-      missing-data rule, run `pooled_paired_cluster_bootstrap` and Holm
+- [x] Phase 18 scoring script `scripts/score_protocol.py` (development mode reproduces the
+      frozen pilot; confirmatory mode refuses until every run has an intake record)
+- [ ] Look for the BTProp supplemental material (processed FELM-Science file)
+- [ ] State in the paper that our SelfCheckGPT is the NLI variant with 10 samples, not the
+      prompt variant with 20 that BTProp compared against
 - [ ] Write the figure code and test it on FELM-Science (forest plot of the four comparisons,
       grouped AP bars, shuffled-link histogram, precision–recall, reliability, duplicate drift,
       loopy vs exact, cost)

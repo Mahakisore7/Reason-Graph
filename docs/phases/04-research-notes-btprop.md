@@ -74,8 +74,8 @@ from a firm judgement.
 - Ablation: any single strategy alone underperforms the full combination; decomposition-only or
   premise-only alone can even underperform just asking for prior confidence directly. Correction
   alone is the strongest single strategy, but still worse than all three combined.
-- Efficiency: baselines plateau with more samples; BTProp keeps trading tree depth for performance,
-  though it costs more time per prediction in absolute terms.
+- Efficiency (Figure 4, GPT-3.5 only): performance against time cost, varying the number of
+  samples for the baselines. Tree depth is **not** varied anywhere in the paper.
 
 ## Limitations — Author-Acknowledged
 
@@ -97,3 +97,26 @@ precisely what our Extension 2 (surrogate scorer) answers.**
 propagation over a Hidden Markov Tree; we generalise that to a general reasoning graph with loopy
 BP, and make it cheaper with a surrogate confidence model — both directions the original authors
 either couldn't do or explicitly flagged as future work."*
+
+## Corrections after re-reading the paper (2026-12-08, arXiv 2406.06950v2)
+
+- **Depth:** one setting only, maximum depth 2. No depth-1 result, no depth ablation; Table 4
+  varies the child-generation strategies. Our depth-1 vs depth-2 comparison is therefore new.
+- **SelfCheckGPT baseline:** the *prompt* variant with 20 sampled responses ("we choose
+  SelfCheckGPT-prompt with the best performance"). Ours is the NLI variant with 10 samples, so
+  our SelfCheckGPT numbers are not comparable with the paper's row.
+- **Data preprocessing:** sentences were decontextualised by prompting gpt-3.5-turbo-0125, then
+  sentences that are not check-worthy but labelled true were removed by hand. It is
+  model-rewritten and manually filtered, not hand-rewritten. The processed datasets are said to
+  be in the supplemental material (not yet located).
+- **Calibration:** emission probabilities estimated on the first 120 WikiBio-GPT3 examples with
+  gpt-3.5-turbo-0125 and transferred to the other datasets and to Llama-3-8B.
+- **F1 threshold:** searched to maximise F1 for each method; the paper does not say on which
+  data.
+- **Llama-3-8B rows (AUROC / AUC-PR / F1):** FELM-Science — Prior 76.1 / 38.2 / 44.0,
+  SelfCheckGPT 77.8 / 39.5 / 49.1, Semantic Uncertainty 52.5 / 17.2 / 27.9, BTProp 77.8 / 48.2 /
+  51.3. FactCheckGPT — Prior 71.9 / 47.6 / 50.8, SelfCheckGPT 72.5 / 46.4 / 51.9, Semantic
+  Uncertainty 57.6 / 34.1 / 40.8, BTProp 73.9 / 49.1 / 55.3.
+- **Directly comparable with our runs:** Prior Confidence and BTProp depth 2 on FELM-Science with
+  Llama-3-8B (with the data, calibration and test-set differences above). Not comparable:
+  SelfCheckGPT, any depth-1 result, FELM-wk, Qwen.

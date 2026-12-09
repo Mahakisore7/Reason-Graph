@@ -1,0 +1,268 @@
+{
+  "mode": "development",
+  "resamples": 2000,
+  "answers": {
+    "felm-science": {
+      "scored": 61,
+      "removed_missing_data": 0
+    }
+  },
+  "cells": [
+    {
+      "dataset": "felm-science",
+      "verifier": "llama",
+      "run": "felm-science-test-meta-llama-3-8b-instruct-d1-standalone",
+      "pooled": true,
+      "calibration": "results/frozen/pilot-2026-12/emission_model_felm_science_meta-llama-3-8b-instruct-standalone.json",
+      "num_answers": 61,
+      "num_sentences": 304,
+      "false_rate": 0.1611842105263158,
+      "methods": {
+        "raw": {
+          "ap": 0.32888967052519513,
+          "auroc": 0.7450180072028811
+        },
+        "trees": {
+          "ap": 0.40279406753975805,
+          "auroc": 0.7410964385754302
+        },
+        "graph": {
+          "ap": 0.4748884790286958,
+          "auroc": 0.7731092436974789
+        },
+        "shuffled": {
+          "ap": 0.47618277335428666,
+          "auroc": 0.7790796318527411
+        },
+        "pooling": {
+          "ap": 0.4148132918073434,
+          "auroc": 0.7100440176070428
+        },
+        "selfcheck": {
+          "ap": 0.24929086544231882,
+          "auroc": 0.6220888355342137
+        }
+      }
+    },
+    {
+      "dataset": "felm-science",
+      "verifier": "qwen",
+      "run": "h3-felm-science-qwen-d1-test",
+      "pooled": true,
+      "calibration": "results/frozen/heldout/emission_model_felm_science_qwen2.5-7b-instruct-standalone.json",
+      "num_answers": 61,
+      "num_sentences": 304,
+      "false_rate": 0.1611842105263158,
+      "methods": {
+        "raw": {
+          "ap": 0.3601223278209172,
+          "auroc": 0.7503001200480193
+        },
+        "trees": {
+          "ap": 0.4383170737140489,
+          "auroc": 0.7276510604241696
+        },
+        "graph": {
+          "ap": 0.4917009974704403,
+          "auroc": 0.7492997198879553
+        },
+        "shuffled": {
+          "ap": 0.5005169972163399,
+          "auroc": 0.7553357342937175
+        },
+        "pooling": {
+          "ap": 0.44702753091728165,
+          "auroc": 0.7390156062424971
+        },
+        "selfcheck": {
+          "ap": 0.2197137789107932,
+          "auroc": 0.5051620648259304
+        }
+      }
+    },
+    {
+      "dataset": "felm-science",
+      "verifier": "llama-d2",
+      "run": "r2-felm-science-d2-test",
+      "pooled": false,
+      "calibration": "results/frozen/pilot-2026-12/emission_model_felm_science_meta-llama-3-8b-instruct-standalone.json",
+      "num_answers": 61,
+      "num_sentences": 304,
+      "false_rate": 0.1611842105263158,
+      "methods": {
+        "raw": {
+          "ap": 0.32888967052519513,
+          "auroc": 0.7450180072028811
+        },
+        "trees": {
+          "ap": 0.3836976914760737,
+          "auroc": 0.7250900360144058
+        },
+        "graph": {
+          "ap": 0.4132129263825777,
+          "auroc": 0.7633453381352542
+        },
+        "shuffled": {
+          "ap": 0.4236766725629992,
+          "auroc": 0.7685394157663065
+        },
+        "pooling": {
+          "ap": 0.41205081777447156,
+          "auroc": 0.7013205282112845
+        },
+        "selfcheck": {
+          "ap": 0.24929086544231882,
+          "auroc": 0.6220888355342137
+        }
+      }
+    }
+  ],
+  "pooled": {
+    "C1 graph - trees": {
+      "diff": 0.0627391676226646,
+      "ci_low": -0.050311755870448574,
+      "ci_high": 0.1843707598942323,
+      "p": 0.5069999999999999,
+      "n_valid": 2000,
+      "n_skipped": 0,
+      "cells": 2,
+      "p_holm": 1.0
+    },
+    "C2 graph - shuffled graph": {
+      "diff": -0.005055147035745222,
+      "ci_low": -0.030727469087210437,
+      "ci_high": 0.008907711889629247,
+      "p": 0.501,
+      "n_valid": 2000,
+      "n_skipped": 0,
+      "cells": 2,
+      "p_holm": 1.0
+    },
+    "C3 graph - answer pooling": {
+      "diff": 0.05237432688725557,
+      "ci_low": -0.14491564537495638,
+      "ci_high": 0.24495427102245554,
+      "p": 0.7549999999999999,
+      "n_valid": 2000,
+      "n_skipped": 0,
+      "cells": 2,
+      "p_holm": 1.0
+    },
+    "C4 trees - SelfCheckGPT-NLI": {
+      "diff": 0.18605324845034746,
+      "ci_low": 0.01922506122854372,
+      "ci_high": 0.3357015883165753,
+      "p": 0.028999999999999915,
+      "n_valid": 2000,
+      "n_skipped": 0,
+      "cells": 2,
+      "p_holm": 0.11599999999999966
+    }
+  },
+  "per_cell": {
+    "C1 graph - trees": {
+      "felm-science/llama": {
+        "diff": 0.07209441148893775,
+        "ci_low": -0.0462990516818149,
+        "ci_high": 0.1973604350184273,
+        "p": 0.41500000000000004,
+        "n_valid": 2000,
+        "n_skipped": 0
+      },
+      "felm-science/qwen": {
+        "diff": 0.05338392375639145,
+        "ci_low": -0.06956565764951425,
+        "ci_high": 0.1787183741786441,
+        "p": 0.605,
+        "n_valid": 2000,
+        "n_skipped": 0
+      },
+      "felm-science/llama-d2": {
+        "diff": 0.02951523490650404,
+        "ci_low": -0.04960999801208015,
+        "ci_high": 0.11303534672244603,
+        "p": 0.651,
+        "n_valid": 2000,
+        "n_skipped": 0
+      }
+    },
+    "C2 graph - shuffled graph": {
+      "felm-science/llama": {
+        "diff": -0.0012942943255908612,
+        "ci_low": -0.02478847609868207,
+        "ci_high": 0.01618750133365968,
+        "p": 0.718,
+        "n_valid": 2000,
+        "n_skipped": 0
+      },
+      "felm-science/qwen": {
+        "diff": -0.008815999745899583,
+        "ci_low": -0.04209201456449211,
+        "ci_high": 0.010168727507152052,
+        "p": 0.474,
+        "n_valid": 2000,
+        "n_skipped": 0
+      },
+      "felm-science/llama-d2": {
+        "diff": -0.010463746180421452,
+        "ci_low": -0.027611131921855797,
+        "ci_high": -0.0008027562035776524,
+        "p": 0.014,
+        "n_valid": 2000,
+        "n_skipped": 0
+      }
+    },
+    "C3 graph - answer pooling": {
+      "felm-science/llama": {
+        "diff": 0.06007518722135241,
+        "ci_low": -0.15348691713698015,
+        "ci_high": 0.25964788965877206,
+        "p": 0.6699999999999999,
+        "n_valid": 2000,
+        "n_skipped": 0
+      },
+      "felm-science/qwen": {
+        "diff": 0.04467346655315868,
+        "ci_low": -0.1495388133889861,
+        "ci_high": 0.2314336288975505,
+        "p": 0.8400000000000001,
+        "n_valid": 2000,
+        "n_skipped": 0
+      },
+      "felm-science/llama-d2": {
+        "diff": 0.0011621086081061716,
+        "ci_low": -0.20786783582585408,
+        "ci_high": 0.20532040028933846,
+        "p": 0.9450000000000001,
+        "n_valid": 2000,
+        "n_skipped": 0
+      }
+    },
+    "C4 trees - SelfCheckGPT-NLI": {
+      "felm-science/llama": {
+        "diff": 0.15350320209743923,
+        "ci_low": 0.00809217410624639,
+        "ci_high": 0.2986846057845918,
+        "p": 0.04200000000000004,
+        "n_valid": 2000,
+        "n_skipped": 0
+      },
+      "felm-science/qwen": {
+        "diff": 0.2186032948032557,
+        "ci_low": 0.011427923136263974,
+        "ci_high": 0.4154857103056823,
+        "p": 0.03699999999999992,
+        "n_valid": 2000,
+        "n_skipped": 0
+      },
+      "felm-science/llama-d2": {
+        "diff": 0.13440682603375487,
+        "ci_low": -0.021334462766973292,
+        "ci_high": 0.272729932921812,
+        "p": 0.08400000000000007,
+        "n_valid": 2000,
+        "n_skipped": 0
+      }
+    }
+  }
+}

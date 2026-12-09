@@ -456,3 +456,80 @@ bootstrap (2,000 resamples), Holm across C1–C4:
 - **Descriptive (not tested):** trees − raw P(True) is +0.022, −0.003, +0.017, −0.025 AP across
   the four cells; BTProp's own gain over the verifier's confidence is small and inconsistent on
   held-out data.
+
+## 5. Held-out results — secondary analyses (protocol §7, D61)
+
+Pre-specified, reported whatever the result, none confirmatory. Files:
+`results/frozen/heldout-secondary/` (inputs identical to §4 by checksum). S5 (semantic entropy)
+is still running; S8 (human audits) needs two annotators.
+
+**S2 — in-domain calibration.** The curve refitted on each held-out dataset's fit half (per
+verifier), C1–C4 on the 88 + 45 test-half answers:
+
+| | Difference | 95% interval | p (Holm) |
+|---|---|---|---|
+| C1 Graph − Trees | +0.008 | −0.015, +0.026 | 1.000 |
+| C2 Graph − Shuffled | −0.002 | −0.008, +0.002 | 1.000 |
+| C3 Graph − Pooling | +0.138 | +0.065, +0.191 | < 0.001 |
+| C4 Trees − SelfCheckGPT-NLI | +0.016 | −0.057, +0.088 | 1.000 |
+
+Same reading as §4. Pooling is worse here (AUROC 0.32 and 0.36 on FELM-wk: below chance), and
+trees fall below raw P(True) in three of four cells when the curve is fitted on 45–88 answers.
+
+**S3 — further controls** (all confirmatory answers, curve, no-contradiction links, AP):
+
+| Cell | Trees | Graph | Unary-only | Reversed | Forest | Shuffled seeds ≥ real |
+|---|---|---|---|---|---|---|
+| FELM-wk, Llama | 0.354 | 0.349 | 0.356 | 0.349 | 0.349 | 62% |
+| FELM-wk, Qwen | 0.426 | 0.410 | 0.420 | 0.418 | 0.410 | 84% |
+| Factcheck-Bench, Llama | 0.659 | 0.676 | 0.662 | 0.674 | 0.676 | 66% |
+| Factcheck-Bench, Qwen | 0.613 | 0.632 | 0.619 | 0.630 | 0.633 | 52% |
+
+Order-invariant soft links with **strengths fitted on the fit half**, scored on the test half
+(AP vs Trees): −0.001, +0.025, +0.019, +0.005 (FELM-wk Llama, FCB Llama, FELM-wk Qwen, FCB
+Qwen); their unary-only version −0.000, +0.005, +0.016, +0.005. Fitted entailment strength
+≤ 0.13 on three fit halves and 12.6 on Factcheck-Bench · Llama. Independent fusion (−0.08 to
+−0.18) and answer pooling (−0.07 to −0.19) fall below the trees on every test half.
+
+*Reading:* where the graph moves AP at all (Factcheck-Bench, +0.02), shuffled, reversed and
+cycle-free versions move it just as much, and with fitted strengths the one-sided effects
+account for most of it. Nothing ties the effect to which sentences the NLI model links.
+
+**S4 — mechanism checks.**
+- *Loopy vs exact:* with no-contradiction links each cell has 1–2 cyclic answers; loopy BP is
+  within 0.046 of exact and changes no ranking. With every NLI label (`any`), 8–19 cyclic
+  answers, errors up to 0.25, rankings change in up to 5 answers.
+- *Duplicates:* copying a sentence 1, 2, 4 times moves its score by 0.08, 0.12, 0.15 on average
+  (max 0.72). The graph treats copies as independent evidence: a known weakness of the model.
+- *Link-label noise:* flipping 10, 20, 40% of the labels changes AP by at most 0.007, which is
+  further evidence that AP does not depend on which links are present.
+
+**S6 — seed variability** (first 20 FELM-wk test answers, Llama, three generations; 56
+sentences, 33 false). Raw P(True) is identical across generations (the confidence prompt is
+deterministic). Per-sentence SD: trees 0.053, graph 0.059 (max 0.27–0.28). AP range across
+generations: 0.013 for both. Graph − Trees per generation: +0.014, −0.011, +0.005. On this
+subset the per-cell C1 effects (−0.016 to +0.018) are the size of regeneration noise.
+
+**S7 — development data** (FELM-Science test half, 61 answers, false rate 16%; development
+numbers, never claims):
+
+| Method (AP / AUROC) | Llama d1 | Qwen d1 | Llama d2 |
+|---|---|---|---|
+| Raw P(True) | 0.329 / 0.745 | 0.360 / 0.750 | 0.329 / 0.745 |
+| Trees | 0.403 / 0.741 | 0.438 / 0.728 | 0.384 / 0.725 |
+| Graph | 0.475 / 0.773 | 0.492 / 0.749 | 0.413 / 0.763 |
+| Shuffled graph | 0.476 / 0.779 | 0.501 / 0.755 | 0.424 / 0.769 |
+| Answer pooling | 0.415 / 0.710 | 0.447 / 0.739 | 0.412 / 0.701 |
+| SelfCheckGPT-NLI | 0.249 / 0.622 | 0.220 / 0.505 | 0.249 / 0.622 |
+
+Graph − Trees: +0.072, +0.053, +0.030 (all intervals include 0). Graph − Shuffled: −0.001,
+−0.009, −0.010. Even on the development data, where the graph gain was found, shuffled links
+did as well as real ones for both verifiers and both depths.
+*SelfCheckGPT with Qwen at chance:* checked before use. Every answer has 10 non-empty samples.
+The weak answers are the ones in the six shards rebuilt under D59 (AUROC 0.435 there, 0.720
+elsewhere), but Llama's independent samples score the same answers at chance too (0.503 vs
+0.870), and both verifiers' raw P(True) is normal on them (0.72–0.75). These answers are hard
+for sampling consistency; the data is not at fault.
+
+**Figures** (`scripts/make_paper_figures.py` → `docs/figures/paper/`): `confirmatory_forest`,
+`method_ap_by_cell`, `shuffled_vs_real`, `dev_vs_heldout`.

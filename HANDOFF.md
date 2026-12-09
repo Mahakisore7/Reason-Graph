@@ -120,6 +120,7 @@ two sessions writing the same run corrupt the Hugging Face copy (D58).
 
 | Need | Where |
 |---|---|
+| Plain-language overview (no background needed) | `docs/project-explained.md` |
 | Plan and gates | `docs/phases/journal-plan.md`, `docs/phases/phase-*.md` |
 | Locked protocol | `docs/protocol.md` |
 | Results and decisions | `docs/project-log/05-results.md`, `03-decisions.md` |

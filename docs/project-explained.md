@@ -190,10 +190,12 @@ Ours  (depth 1)     -0.4     +7.4   #######
 | BTProp, depth 2 | Paper | 73.9 | 49.1 | 55.3 |
 | BTProp, depth 1 | Ours (shallower — not the same setting) | 69.6 | 65.9 | 66.9 |
 
-**Justification.** Only the **AUROC** column is comparable here. In our version 46% of the
-sentences are false, and AP and F1 rise automatically when there are more false sentences to
-find. Our higher AP does **not** mean we did better. On AUROC we are about 4 points below the
-paper, for the same likely reasons as above.
+**Justification.** Only the **AUROC** column is comparable here, and even that only roughly.
+The paper's code checks this dataset's individual **claims** (short facts the annotators cut
+each sentence into); we check whole **sentences**. In our version 46% of the sentences are
+false, and AP and F1 rise automatically when there are more false items to find. Our higher AP
+does **not** mean we did better. On AUROC we are about 4 points below the paper, for the same
+likely reasons as above plus the different unit.
 
 ### What we cannot compare, and why
 

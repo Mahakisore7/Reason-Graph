@@ -61,3 +61,27 @@ runs, failures, missing or truncated trees.
   rules, not a parsing failure; nothing was changed.
 - **Deviation (D58):** the Hugging Face copies of `h3` and `h4` fail their checksums. The copy
   recorded here does not; it is the authoritative one.
+
+## Stage 4 (`STAGE = "qwen-baselines"`), received 2026-12-09
+
+SelfCheckGPT samples (10 responses, temperature 1.0; no semantic entropy for Qwen). The first
+session stopped at the weekly quota after 90 FELM-Science answers; a later session (commit
+`57c9e90`) completed the rest from the saved shards. Checked on intake: shard checksums, answer
+coverage, sentence-by-sentence identity with the main Qwen runs, sample counts, empty outputs,
+failures.
+
+| Run | Aligned with | Answers | Sentences | Sentences differing from main run | Empty outputs | Failures | GPU-hours |
+|---|---|---|---|---|---|---|---|
+| `b2-felm-science-qwen` | `h3-felm-science-qwen-d1` | 123 | 595 | 0 | 0 | 0 | 1.44 |
+| `b2-felm-wk-qwen` | `h4-felm-wk-qwen-d1` | 178 | 489 | 0 | 0 | 0 | 1.10 |
+| `b2-factcheck-bench-qwen` | `h5-factcheck-bench-qwen-d1` | 92 | 277 | 0 | 0 | 0 | 0.74 |
+
+- `b2-felm-wk-qwen` and `b2-factcheck-bench-qwen` (the held-out runs) passed every checksum as
+  downloaded.
+- **Deviation (D59):** in `b2-felm-science-qwen` (development data), shards 0–5 did not match
+  their index checksums. Their contents were verified to be the first session's output (summed
+  per-answer seconds equal that session's logged timings, e.g. 581 s vs 580.6 s for answers 1–10)
+  and were complete (10 records each, 10 responses each, no failures). The index entries were
+  rebuilt from the files; the committed `index.json` is the rebuilt one.
+
+**All four stages are complete. Every run of the protocol grid has an intake record.**

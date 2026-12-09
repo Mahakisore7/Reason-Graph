@@ -485,3 +485,18 @@ output is authoritative.**
   replaced from the authoritative copy. Kaggle stages are to be run one session at a time.
 - *Also recorded:* Qwen leaves 33–42% of sentences without children (Llama 9–17%). Protocol
   unchanged; reported as a property of the second verifier.
+
+**D59. Deviation: index rebuilt for `b2-felm-science-qwen` (development data).**
+- *What happened (2026-12-09):* stage 4 stopped at the weekly quota after 90 FELM-Science
+  answers and was completed by a later session. In the copy downloaded from Hugging Face, shards
+  0–5 of `b2-felm-science-qwen` did not match their index checksums (answer IDs did match); the
+  index entries came from another session that wrote the same run.
+- *What we did:* the six shard files were shown to be the first session's output: their summed
+  per-answer seconds equal that session's logged timings (581 s vs 580.6 s for answers 1–10,
+  481 s vs 480.6 s for answers 11–20), and each holds 10 complete records with 10 responses and
+  no failures. The index was rebuilt from the files; the rebuilt `index.json` is committed.
+- *Why this is safe:* decided on provenance and integrity only, before any metric was computed
+  from this run. The run is FELM-Science (development data) and enters no confirmatory
+  comparison. The two held-out Qwen baseline runs passed every checksum unchanged.
+- *Consequence:* as in D58, one session at a time; the Hugging Face copy of this run should be
+  replaced from the committed one.

@@ -1,6 +1,6 @@
 # TODO — Reason-Graph
 
-Last updated: 2026-12-08. Context and how-to: [HANDOFF.md](HANDOFF.md).
+Last updated: 2026-12-09. Context and how-to: [HANDOFF.md](HANDOFF.md).
 Rule that governs everything below: no held-out metric is computed until all four Kaggle stages
 are complete ([docs/protocol.md](docs/protocol.md) §10).
 
@@ -9,7 +9,7 @@ are complete ([docs/protocol.md](docs/protocol.md) §10).
 - [x] Stage 1 `STAGE = "llama"` — done 2026-12-07, 0 failures, intake in `results/frozen/heldout/`
 - [x] Stage 2 `STAGE = "llama-baselines"` — done 2026-12-08, 0 failures, aligned with the main runs
 - [x] Stage 3 `STAGE = "qwen"` — done 2026-12-08, parity passed, 0 failures; Qwen calibration fitted (D58 for the HF copy)
-- [ ] Stage 4 `STAGE = "qwen-baselines"` (about 3.5 h)
+- [x] Stage 4 `STAGE = "qwen-baselines"` — done 2026-12-09, 0 failures (D59 for the FELM-Science index)
 
 Kaggle quota is 30 GPU-hours a week; the four stages need about 31.
 
@@ -36,7 +36,7 @@ Kaggle quota is 30 GPU-hours a week; the four stages need about 31.
       `results/frozen/heldout/`
 - [x] After stage 3: `split_run.py` on `h3-felm-science-qwen-d1`, then
       `fit_calibration_from_shards.py`; commit Qwen's calibration file
-- [ ] Replace the Hugging Face copies of `h3` and `h4` with the authoritative local copy (D58)
+- [ ] Replace the Hugging Face copies of `h3`, `h4` (D58) and `b2-felm-science-qwen` (D59) with the committed copies
 - [ ] Record any failure, resume or deviation as a decision entry
 
 ## After all four stages (Phase 18)

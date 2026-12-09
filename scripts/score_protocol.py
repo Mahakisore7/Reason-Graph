@@ -1,13 +1,17 @@
 """Scores the locked protocol (docs/protocol.md): the four confirmatory comparisons C1-C4, pooled
 over dataset x verifier cells with Holm correction, and the same comparisons per cell (S1).
 
-Two modes:
+Three modes:
 
-    --mode development   FELM-Science test half only (data we have already looked at). Used to
-                         build and check this script. Never a paper claim.
+    --mode development   FELM-Science test half only (data we have already looked at; S7). Llama
+                         and Qwen at depth 1 are pooled; Llama at depth 2 (R2) is reported per
+                         cell only. Never a paper claim.
     --mode confirmatory  the four held-out cells. Refuses to run unless every run of the grid
                          has its intake record in results/frozen/heldout/ AND the local shards
                          match the recorded index (protocol §10; D58 pins the exact data).
+    --mode indomain      S2: the same four cells, but each verifier's curve is fitted on the
+                         dataset's fit half (protocol split file) and only the test half is
+                         scored. Same integrity check as confirmatory. Secondary, not confirmatory.
 
 Methods per cell (protocol §1), all on the same statements with the curve calibration:
 raw P(True), trees, graph (no_contradiction), shuffled graph (seeds 0-49), answer pooling
@@ -18,7 +22,7 @@ verifier's run, or one with no SelfCheckGPT score in any verifier's baseline run
 every method and both verifiers' cells of that dataset. Counts are reported.
 
 Writes results/protocol/<mode>/comparisons.json and scores.json (per-sentence scores, for the
-figures).
+figures); indomain mode also writes the fitted curves to results/protocol/indomain/calibration/.
 
 Usage: python scripts/score_protocol.py --mode development
 """
@@ -30,11 +34,12 @@ import json
 import random
 import statistics
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 
 from scripts.compare_link_factors import cross_fitted_logistic, pooling_features
+from scripts.fit_calibration_from_shards import fit_emission, root_examples
 from scripts.fit_link_strengths import folds
 from scripts.graph_controls import Answer, graph_posteriors, load_answers
 from scripts.replay_from_shards import load_calibrations
@@ -80,6 +85,7 @@ class CellSpec:
     calibration: Path
     split_file: Path | None  # protocol split file (held-out) or None
     ids_from: Path | None = None  # manifest whose test_answer_ids restrict the cell
+    pooled: bool = True  # False: reported per cell only, kept out of the pooled comparisons
 
 
 CONFIRMATORY = (
@@ -99,7 +105,33 @@ DEVELOPMENT = (
              "b1-felm-science-llama", LLAMA_CAL, None, PILOT / "manifest.json"),
     CellSpec("felm-science", "qwen", "h3-felm-science-qwen-d1-test", "b2-felm-science-qwen",
              QWEN_CAL, None, PILOT / "manifest.json"),
+    CellSpec("felm-science", "llama-d2", "r2-felm-science-d2-test", "b1-felm-science-llama",
+             LLAMA_CAL, None, PILOT / "manifest.json", pooled=False),
 )  # fmt: skip
+INDOMAIN_CALIBRATION = Path("results/protocol/indomain/calibration")
+
+
+def indomain_spec(spec: CellSpec) -> CellSpec:
+    """S2: fit this cell's curve on its dataset's fit half; score only the test half."""
+    assert spec.split_file is not None
+    fit_ids = set(json.loads(spec.split_file.read_text(encoding="utf-8"))["fit_answer_ids"])
+    records = [
+        r
+        for r in read_records(SHARDS / spec.run)
+        if r["answer_id"] in fit_ids and not r["failures"]
+    ]
+    result = {
+        "dataset": spec.dataset,
+        "verifier": spec.verifier,
+        "source_run": spec.run,
+        "split_file": spec.split_file.as_posix(),
+        "fit_answers": len(records),
+        **fit_emission(root_examples(records)),
+    }
+    path = INDOMAIN_CALIBRATION / f"emission_model_{spec.dataset}_{spec.verifier}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(result, indent=2), encoding="utf-8")
+    return replace(spec, calibration=path, split_file=None, ids_from=spec.split_file)
 
 
 def require_complete_grid(specs: Sequence[CellSpec]) -> None:
@@ -199,6 +231,8 @@ def score_cell(spec: CellSpec, keep: set[str]) -> dict[str, Any]:
         "dataset": spec.dataset,
         "verifier": spec.verifier,
         "run": spec.run,
+        "pooled": spec.pooled,
+        "calibration": spec.calibration.as_posix(),
         "num_answers": len(answers),
         "num_sentences": len(labels),
         "num_false": sum(not y for y in labels),
@@ -245,10 +279,12 @@ def compare(cells: Sequence[dict[str, Any]], b: str, a: str, resamples: int) -> 
 
 
 def run(mode: str, resamples: int) -> dict[str, Any]:
-    specs: tuple[CellSpec, ...] = CONFIRMATORY if mode == "confirmatory" else DEVELOPMENT
-    if mode == "confirmatory":
+    specs: tuple[CellSpec, ...] = DEVELOPMENT if mode == "development" else CONFIRMATORY
+    if mode != "development":
         require_complete_grid(specs)
     specs = tuple(s for s in specs if (SHARDS / s.run).exists())
+    if mode == "indomain":
+        specs = tuple(indomain_spec(s) for s in specs)
 
     removed: dict[str, dict[str, int]] = {}
     keep: dict[str, set[str]] = {}
@@ -270,7 +306,18 @@ def run(mode: str, resamples: int) -> dict[str, Any]:
         "resamples": resamples,
         "answers": removed,
         "cells": [
-            {k: c[k] for k in ("dataset", "verifier", "run", "num_answers", "num_sentences")}
+            {
+                k: c[k]
+                for k in (
+                    "dataset",
+                    "verifier",
+                    "run",
+                    "pooled",
+                    "calibration",
+                    "num_answers",
+                    "num_sentences",
+                )
+            }
             | {"false_rate": c["num_false"] / c["num_sentences"], "methods": method_metrics(c)}
             for c in cells
         ],
@@ -280,15 +327,16 @@ def run(mode: str, resamples: int) -> dict[str, Any]:
     pooled = []
     for label, b, a in COMPARISONS:
         usable = [c for c in cells if a in c["scores"] and b in c["scores"]]
+        in_pool = [c for c in usable if c["pooled"]]
         if not usable:
             continue
-        # Cells of one dataset must cover the same answers; drop a dataset's cell only as a pair.
-        result = compare(usable, b, a, resamples)
-        pooled.append((label, len(usable), result))
         report["per_cell"][label] = {
             f"{c['dataset']}/{c['verifier']}": as_dict(compare([c], b, a, resamples))
             for c in usable
         }
+        if in_pool:
+            # Cells of one dataset cover the same answers (pairing kept across verifiers).
+            pooled.append((label, len(in_pool), compare(in_pool, b, a, resamples)))
     adjusted = holm_adjust([bootstrap_p_value(r) for _, _, r in pooled])
     for (label, n, result), p_holm in zip(pooled, adjusted, strict=True):
         report["pooled"][label] = as_dict(result) | {"cells": n, "p_holm": p_holm}
@@ -321,7 +369,9 @@ def print_report(report: dict[str, Any]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", choices=("development", "confirmatory"), required=True)
+    parser.add_argument(
+        "--mode", choices=("development", "confirmatory", "indomain"), required=True
+    )
     parser.add_argument("--resamples", type=int, default=2000)
     args = parser.parse_args()
     report = run(args.mode, args.resamples)

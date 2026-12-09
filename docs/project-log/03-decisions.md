@@ -515,3 +515,16 @@ NLI links.**
   for two verifiers and two datasets. No method claim is made. Next: the secondary analyses
   S2–S8 of the protocol, figures, human audits, manuscript.
 - *Protocol status:* no deviation in scoring; the C3 diagnosis is labelled exploratory.
+
+**D61. Secondary analyses S2, S3, S4, S6, S7 run as pre-specified; they support D60.**
+- *Evidence (05-results §5, `results/frozen/heldout-secondary/`):* in-domain calibration
+  leaves C1–C4 unchanged (Graph − Trees +0.008, Graph − Shuffled −0.002). Unary-only, reversed
+  and cycle-free links match the real graph, and fitted link strengths go to almost zero on
+  three of four fit halves. 10–40% link-label noise moves AP by ≤ 0.007. Regenerating the trees
+  moves Graph − Trees by ±0.013. On the development data, shuffled links matched real ones too.
+- *Checked, not a fault:* SelfCheckGPT-NLI with Qwen is at chance on the FELM-Science test
+  half. The same answers are at chance for Llama's independent samples, so the cause is the
+  answers, not the D59 shards.
+- *Consequence:* the paper reports the graph gain as a development artefact. A plausible
+  mechanism is answer-level score smoothing, not information in the links. S5 is still
+  running and S8 needs two annotators.

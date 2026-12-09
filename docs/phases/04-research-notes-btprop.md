@@ -108,7 +108,16 @@ either couldn't do or explicitly flagged as future work."*
 - **Data preprocessing:** sentences were decontextualised by prompting gpt-3.5-turbo-0125, then
   sentences that are not check-worthy but labelled true were removed by hand. It is
   model-rewritten and manually filtered, not hand-rewritten. The processed datasets are said to
-  be in the supplemental material (not yet located).
+  be in the supplemental material. **Checked 2026-12-09:** the official repo
+  (`UCSB-NLP-Chang/BTProp`, no licence file) loads FELM-Science from
+  `eval_dataset/felm_science_preprocess_v4.json`, which is not in the repo. Its
+  `logs/belief_trees/felm_chatgpt.json` holds the rewritten root statements (1,622 distinct) but
+  no labels, so the labelled file still has to be requested from the authors.
+- **Factcheck-Bench unit (checked 2026-12-09 in the official code):** `load_factcheckgpt_processed_human`
+  reads `eval_dataset/Factbench.jsonl` (source `factcheckgpt`) and scores its **claims** with
+  `claim_labels`. We score **sentences** with the annotators' decontextualised text. Different
+  unit, different false rate (ours 46%), so on Factcheck-Bench only AUROC is roughly
+  comparable, and even that compares claims with sentences.
 - **Calibration:** emission probabilities estimated on the first 120 WikiBio-GPT3 examples with
   gpt-3.5-turbo-0125 and transferred to the other datasets and to Llama-3-8B.
 - **F1 threshold:** searched to maximise F1 for each method; the paper does not say on which

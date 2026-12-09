@@ -195,3 +195,5 @@ yarn-error.log
 # Archives moved between Kaggle and laptops (cache bundles, result zips)
 *.zip
 *.tar.gz
+/results/protocol/indomain/
+/results/protocol/secondary/

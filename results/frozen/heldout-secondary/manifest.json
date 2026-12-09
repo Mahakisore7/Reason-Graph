@@ -1,0 +1,52 @@
+{
+  "what": "Secondary analyses of docs/protocol.md \u00a77 (S2, S3, S4, S6, S7); S5 follows, S8 needs annotators",
+  "scored_on": "2026-12-09",
+  "code_commit": "598b5b0",
+  "commands": {
+    "S7 development": "python scripts/score_protocol.py --mode development",
+    "S2 in-domain": "python scripts/score_protocol.py --mode indomain",
+    "S3/S4 controls": "python scripts/graph_controls.py --run results/shards/<run> --calibration <folder> [--name qwen2.5-7b-instruct-standalone] --split-file results/protocol/splits/<dataset>.json --out ...",
+    "S3 fitted strengths": "python scripts/split_run.py results/shards/<run> --manifest results/protocol/splits/<dataset>.json; python scripts/fit_link_strengths.py --source shards --run results/shards/<run>-fit ...; python scripts/compare_link_factors.py --source shards --run results/shards/<run>-test ... --strengths <fit output>",
+    "S6 seeds": "python scripts/seed_variability.py"
+  },
+  "outputs": {
+    "development/comparisons.json": "d34243c92f9fc695a0f4f84c4a673e619b605fa00cba6cf8c712ae02f5fd677f",
+    "development/scores.json": "9d1810fa14fb2a66db1038c66df2198cdc2d87868cf186cd8d5a075472e6bf93",
+    "s2_indomain/calibration/emission_model_factcheck-bench_llama.json": "d1d1765a23c64196d2c66bf87758de3ea785005495f4184864a16dda586fda7a",
+    "s2_indomain/calibration/emission_model_factcheck-bench_qwen.json": "89692f79d84d6ac7b49e5e39785bd4b4c567646339216dab3ae71ddcc5ac1d35",
+    "s2_indomain/calibration/emission_model_felm-wk_llama.json": "8139fdf3ca383ca37efdba3c9dc1de41bb06914e1878b496318ab0b8a7775eba",
+    "s2_indomain/calibration/emission_model_felm-wk_qwen.json": "8f246d0933267a5dab2f8607d23aa7da47cfa6d3cd9463c47a72b956a32348b3",
+    "s2_indomain/comparisons.json": "bbcab64493356d5ef644a7d625327a8e54202c5d0315048f08e4e53b3a3fc858",
+    "s2_indomain/scores.json": "79ddd51f84582c64e41ae31bc79ea35bb26076ed47f2369285679d85147fe620",
+    "s3_link_factors/link_factor_comparison_h1-felm-wk-llama-d1-test.json": "825edea54cf5522dbd41e357c7aa61b011b3cab9d9a637b4bfd744e8fe2b4a67",
+    "s3_link_factors/link_factor_comparison_h2-factcheck-bench-llama-d1-test.json": "b6230a2acb4ef3db1fcbaa2ce3628cb1b043ab89ab5b967725fd819ad9151982",
+    "s3_link_factors/link_factor_comparison_h4-felm-wk-qwen-d1-test.json": "43f0908f476c5ac40c8faeac72c48ee2c9ac9887c662b2481a3d010a83340570",
+    "s3_link_factors/link_factor_comparison_h5-factcheck-bench-qwen-d1-test.json": "14d20559a22e1b6c89fbe018d311154b1bb6baacef86ab3974ac505218abcca2",
+    "s3_link_factors/link_strengths_h1-felm-wk-llama-d1-fit.json": "358285b552fc5502bda6f3912ee3c42e52104a248d6c7e2d8493adf387042962",
+    "s3_link_factors/link_strengths_h2-factcheck-bench-llama-d1-fit.json": "99fe3a0555874b698d2cfcfc32f19b6de8bd28f170620d0f1a222c9a39b1f651",
+    "s3_link_factors/link_strengths_h4-felm-wk-qwen-d1-fit.json": "6a4ab232e89880787bdb8901ecd5446ffdb256fec33d9af498ddf30d88b22eb5",
+    "s3_link_factors/link_strengths_h5-factcheck-bench-qwen-d1-fit.json": "e95b6ad04734e63dd32c17fb683032f487fe798814d5f8ab0b7e3cb339fb9a02",
+    "s3s4_controls/graph_controls_h1-felm-wk-llama-d1.json": "4b0eeaded2550b911aefa8e0136cd89fefc0a0cd0c00cfcfcb700710384c946f",
+    "s3s4_controls/graph_controls_h2-factcheck-bench-llama-d1.json": "fd13d80e2273cf860094fbf0990d98692038acd29b959aa3313b530b1d1484dd",
+    "s3s4_controls/graph_controls_h4-felm-wk-qwen-d1.json": "c4e492668c635d5ddf6763771c5bb31805a6bfef08ee10306bc35ead192382b8",
+    "s3s4_controls/graph_controls_h5-factcheck-bench-qwen-d1.json": "34f4fb9d649269bd6c178035d285ac734a0649ab161f1563faf30dc65b411ac5",
+    "s6_seed_variability.json": "8aff449716b5e0ebf6e3578565fe2243b2cbff0115f801583cc00fce8f9d3f02"
+  },
+  "inputs_index_sha256": {
+    "h1-felm-wk-llama-d1": "833a078651fc73c91f3c637539cca3abc35519cbad5b9065938fa17e9aaa4e9b",
+    "h2-factcheck-bench-llama-d1": "7359df20c2876f72422ad19fbf3416c4db80d9ab9bcef851c602a929b2aed7de",
+    "h4-felm-wk-qwen-d1": "f8979749d32946f254957928663e856433667ede49ba02df653d9a165c0923ea",
+    "h5-factcheck-bench-qwen-d1": "1565f01ea2b692edaf562175f226c8b3bca326cb797fffcea2ada5b66548d2d6",
+    "b1-felm-wk-llama": "d58637492862e9684bd31602c6d455bd91ea33adabbc9117d37e6d57ceea06a4",
+    "b2-felm-wk-qwen": "113378170080a70ba4755167a8a060ed401378898f4ce8834efadf178b6dbd6f",
+    "b1-factcheck-bench-llama": "47817a65e37c9fbeabdcfd05f746a195f7ba6e579dd0fd0a4c6e9a470db0ce8b",
+    "b2-factcheck-bench-qwen": "443f097cd4f02ec6a1e4b1d911314b2930a6b7fc0120a1fc14834b9ce3678577",
+    "s6-felm-wk-llama-d1-seed1": "707e449a9f1bf680f1763c88e86f70f713a33d894f450c7929b8568c2fc026f7",
+    "s6-felm-wk-llama-d1-seed2": "58b9da5f02c654f189ca78d3186a3226f9ee32ab083b1eab15066f0cd9d5bfc3",
+    "felm-science-test-meta-llama-3-8b-instruct-d1-standalone": "d53d3cd0d7ea23f7db33807c4c552ff9d3248886503143b10d1671be061c4169",
+    "h3-felm-science-qwen-d1-test": "9973043ee252e83293d061a5abb793e2535c145181109584ae9c013dbbadb74c",
+    "r2-felm-science-d2-test": "7a3e31ef1afc713004a1ab327c8d063cf903e0551d59067484bb06c2bd7e6e79",
+    "b1-felm-science-llama": "21a67a369e390e083947a9ba3a773c14baf861e0f9e5134f349dca9368e0d3ca",
+    "b2-felm-science-qwen": "df62cb5f50c1adddafa74dd86eba8806ffd0d1b91dd2846e83663fa2e12158cc"
+  }
+}

@@ -190,10 +190,12 @@ Ours  (depth 1)     -0.4     +7.4   #######
 | BTProp, depth 2 | Paper | 73.9 | 49.1 | 55.3 |
 | BTProp, depth 1 | Ours (shallower — not the same setting) | 69.6 | 65.9 | 66.9 |
 
-**Justification.** Only the **AUROC** column is comparable here. In our version 46% of the
-sentences are false, and AP and F1 rise automatically when there are more false sentences to
-find. Our higher AP does **not** mean we did better. On AUROC we are about 4 points below the
-paper, for the same likely reasons as above.
+**Justification.** Only the **AUROC** column is comparable here, and even that only roughly.
+The paper's code checks this dataset's individual **claims** (short facts the annotators cut
+each sentence into); we check whole **sentences**. In our version 46% of the sentences are
+false, and AP and F1 rise automatically when there are more false items to find. Our higher AP
+does **not** mean we did better. On AUROC we are about 4 points below the paper, for the same
+likely reasons as above plus the different unit.
 
 ### What we cannot compare, and why
 
@@ -353,6 +355,27 @@ Factcheck-Bench, Qwen         (random = 0.46)
 - Qwen builds fewer child statements than Llama (no children for 33–42% of sentences), so the
   tree has less to work with.
 
+### The same results as paper figures
+
+**The four questions.** Each black dot is the combined answer with its 95% range; the coloured
+marks are the four model-and-dataset combinations. A range that crosses the dashed zero line
+means "no detectable difference".
+
+![The four pre-registered comparisons](figures/paper/confirmatory_forest.png)
+
+**Real links vs random links.** Each grey dot is the graph with its links shuffled at random
+(50 different shuffles); the orange diamond is the graph with the real links. Positions are
+relative to the trees (blue line at 0). The diamond always sits inside the grey cloud.
+
+![Real links compared with 50 random shuffles](figures/paper/shuffled_vs_real.png)
+
+**Practice data vs new data.** On the practice data (grey, top) the graph looked better than
+the trees, though with wide ranges. On the new data (coloured) the effect is close to zero.
+
+![Development gain vs held-out results](figures/paper/dev_vs_heldout.png)
+
+All methods as bar charts: [figures/paper/method_ap_by_cell.png](figures/paper/method_ap_by_cell.png).
+
 ---
 
 ## 8. Is this enough for a paper?
@@ -372,14 +395,32 @@ Factcheck-Bench, Qwen         (random = 0.46)
 
 | Gap | Why it matters | How we close it |
 |---|---|---|
-| Secondary analyses promised in the protocol | Reviewers will expect per-dataset and robustness results | Laptop work, in progress |
+| Secondary analyses promised in the protocol | Reviewers will expect per-dataset and robustness results | **Done** except semantic entropy (running) — see the box below |
 | Human audit of rewrites and links | One in four rewrites was rejected by the automatic check on FELM world knowledge | Two annotators |
-| Our BTProp numbers are lower than the paper's | Reviewers will ask if our version is weaker | Licence email asking for their processed data; look for their supplemental file |
+| Our BTProp numbers are lower than the paper's | Reviewers will ask if our version is weaker | Their labelled data is not public (checked their code repository), so the licence email should ask for it |
 | Different SelfCheckGPT version | Weakens comparison with the paper's baseline | State it clearly; optionally run the prompt version |
 | The answer-pooling control was weak | C3 cannot be read as "graph adds value" | Report honestly; optionally add a simpler pooling rule, labelled exploratory |
 
 **Not enough for:** claiming we beat BTProp, or claiming we reproduced its exact numbers. The
 paper will claim neither.
+
+> **The follow-up checks (done 2026-12-09), in plain words.** Each one tries to rescue the
+> graph idea from a different angle, and none does:
+>
+> - *Tune the score conversion on each new dataset instead of reusing the old one* → same
+>   answer (graph vs trees +0.008, real vs random links −0.002).
+> - *Let the data decide how strong each link should be* → it sets the links to almost zero in
+>   three of four cases.
+> - *Turn the links backwards, keep only one-way nudges, or cut every loop* → all score the same
+>   as the real graph.
+> - *Corrupt 40% of the link labels on purpose* → the score moves by less than 0.01. A method
+>   whose result barely notices wrong links is not using the links.
+> - *Ask the model again (fresh generations)* → the graph-vs-trees gap changes sign between
+>   runs (+0.014, −0.011, +0.005): the small per-dataset differences are within this noise.
+> - *Go back to the practice data* → even there, random links scored as well as real ones.
+>
+> One weakness was confirmed: if the same sentence appears several times, the graph counts it
+> as several independent witnesses (its score moves by up to 0.72). Details: `05-results.md` §5.
 
 ---
 
@@ -387,9 +428,9 @@ paper will claim neither.
 
 ```mermaid
 flowchart TD
-    A["Main results on new data<br/>(done)"] --> B["Freeze results in the repo,<br/>record the outcome"]
-    B --> C["Secondary analyses<br/>(per dataset, calibration, robustness, seeds)"]
-    C --> D["Figures for the paper"]
+    A["Main results on new data<br/>(done)"] --> B["Freeze results in the repo,<br/>record the outcome (done)"]
+    B --> C["Secondary analyses<br/>(done, semantic entropy running)"]
+    C --> D["Figures for the paper<br/>(4 done)"]
     E["Human audit<br/>(needs 2 annotators)"] --> F["Rewrite the manuscript<br/>as an analysis paper"]
     D --> F
     G["Licence email to the authors"] --> F
@@ -398,9 +439,9 @@ flowchart TD
 
 | Step | Who | GPU needed? |
 |---|---|---|
-| Freeze results, record the outcome in the decision log | Claude | No |
-| Secondary analyses and figures | Claude | No |
-| Look for the base paper's supplemental data | Claude | No |
+| Freeze results, record the outcome in the decision log | Claude | No — **done** |
+| Secondary analyses and figures | Claude | No — **done** (semantic entropy finishing) |
+| Look for the base paper's data | Claude | No — **done**: not public, must be requested |
 | Name two annotators for the human audit | **You** | No |
 | Send the licence email to the BTProp authors | **You** | No |
 | Rewrite the manuscript | Claude drafts, you and your mentor review | No |

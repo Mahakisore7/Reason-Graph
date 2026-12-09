@@ -84,8 +84,13 @@ def link_factor(names: Sequence[str], link: Link) -> Factor:
     return pairwise_factor(names[link.parent], names[link.child], soften(p_tt), soften(p_tf))
 
 
-def load_answers(run_dir: Path) -> list[Answer]:
-    records = [r for r in read_records(run_dir) if not r["failures"] and None not in r["trees"]]
+def load_answers(run_dir: Path, keep: set[str] | None = None) -> list[Answer]:
+    """Usable answers of a run; with `keep`, only those IDs (protocol exclusions)."""
+    records = [
+        r
+        for r in read_records(run_dir)
+        if not r["failures"] and None not in r["trees"] and (keep is None or r["answer_id"] in keep)
+    ]
     nli = ReplayNLI(nli_from_records(records))
     answers = []
     for record in records:
@@ -288,15 +293,17 @@ def run_controls(
     noise_seeds: int = 20,
     resamples: int = 2000,
     stress_rule: str = "no_contradiction",
+    keep: set[str] | None = None,
     progress: Callable[[str], None] = lambda _: None,
 ) -> dict[str, Any]:
-    answers = load_answers(run_dir)
+    answers = load_answers(run_dir, keep)
     calibrations = load_calibrations(calibration_path)
     labels = [y for a in answers for y in a.labels]
     groups = [a.answer_id for a in answers for _ in a.labels]
     report: dict[str, Any] = {
         "run": read_meta(run_dir)["run_id"],
         "num_answers": len(answers),
+        "filtered_by_ids": keep is not None,
         "num_sentences": len(labels),
         "num_false": labels.count(False),
         "settings": {"seeds": seeds, "noise_seeds": noise_seeds, "resamples": resamples},
@@ -415,7 +422,18 @@ def main() -> None:
     parser.add_argument("--noise-seeds", type=int, default=20)
     parser.add_argument("--resamples", type=int, default=2000)
     parser.add_argument("--stress-rule", choices=RULES, default="no_contradiction")
+    parser.add_argument(
+        "--split-file",
+        type=Path,
+        default=None,
+        help="protocol split file: keep only its fit and test answers (drops exclusions)",
+    )
+    parser.add_argument("--out", type=Path, default=None)
     args = parser.parse_args()
+    keep = None
+    if args.split_file:
+        split = json.loads(args.split_file.read_text(encoding="utf-8"))
+        keep = set(split["fit_answer_ids"]) | set(split["test_answer_ids"])
 
     calibration = args.calibration / f"emission_model_felm_science_{args.name}.json"
     report = run_controls(
@@ -425,10 +443,12 @@ def main() -> None:
         noise_seeds=args.noise_seeds,
         resamples=args.resamples,
         stress_rule=args.stress_rule,
+        keep=keep,
         progress=print,
     )
     print_table(report)
-    out = Path("results") / f"graph_controls_{args.run.name}.json"
+    out = args.out or Path("results") / f"graph_controls_{args.run.name}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(f"Wrote {out}")
 

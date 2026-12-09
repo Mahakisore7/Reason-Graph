@@ -196,3 +196,4 @@ yarn-error.log
 *.zip
 *.tar.gz
 /results/protocol/indomain/
+/results/protocol/secondary/

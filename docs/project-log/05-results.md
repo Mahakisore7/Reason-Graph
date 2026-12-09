@@ -399,3 +399,60 @@ finding holds with proper development data: random links do as well as NLI's, th
 order-dependent tables, an order-invariant graph with fitted strengths equals its own
 no-coupling control, plain answer pooling matches the graph, and NLI contradictions get zero
 weight. Loopy BP is accurate; double counting of repeated claims is large.
+
+## 4. Held-out results — the locked protocol (confirmatory, D56, D60)
+
+Scored once, by `scripts/score_protocol.py --mode confirmatory`, after all four Kaggle stages
+were recorded. Files: `results/frozen/heldout-results/`. Depth-1 trees, curve calibration
+transferred from FELM-Science, no answers removed (177 FELM-wk, 90 Factcheck-Bench).
+
+**Confirmatory comparisons** — mean AP difference over the four cells, pooled paired cluster
+bootstrap (2,000 resamples), Holm across C1–C4:
+
+| | Comparison | Difference | 95% interval | p (Holm) | Holds |
+|---|---|---|---|---|---|
+| C1 | Graph − Trees | +0.004 | −0.007, +0.013 | 1.000 | No |
+| C2 | Graph − Shuffled graph | −0.003 | −0.008, +0.001 | 1.000 | No |
+| C3 | Graph − Answer pooling | +0.060 | +0.028, +0.089 | < 0.001 | Yes |
+| C4 | Trees − SelfCheckGPT-NLI | −0.006 | −0.063, +0.050 | 1.000 | No |
+
+**Per method and cell** (AP / AUROC; random AP = false rate):
+
+| Method | FELM-wk, Llama | FELM-wk, Qwen | Factcheck-Bench, Llama | Factcheck-Bench, Qwen |
+|---|---|---|---|---|
+| False rate | 0.29 | 0.29 | 0.46 | 0.46 |
+| Raw P(True) | 0.332 / 0.557 | 0.429 / 0.626 | 0.642 / 0.680 | 0.638 / 0.704 |
+| Trees | 0.354 / 0.593 | 0.426 / 0.613 | 0.659 / 0.696 | 0.613 / 0.705 |
+| Graph | 0.349 / 0.589 | 0.410 / 0.601 | 0.676 / 0.709 | 0.632 / 0.710 |
+| Shuffled graph (mean of 50) | 0.349 / 0.589 | 0.421 / 0.603 | 0.676 / 0.708 | 0.631 / 0.709 |
+| Answer pooling | 0.275 / 0.476 | 0.356 / 0.547 | 0.607 / 0.659 | 0.586 / 0.695 |
+| SelfCheckGPT-NLI | 0.424 / 0.646 | 0.486 / 0.681 | 0.577 / 0.652 | 0.588 / 0.638 |
+
+**Per cell (S1, secondary, uncorrected)** — AP difference and 95% interval:
+
+| | FELM-wk, Llama | FELM-wk, Qwen | Factcheck-Bench, Llama | Factcheck-Bench, Qwen |
+|---|---|---|---|---|
+| C1 Graph − Trees | −0.005 (−0.024, +0.009) | −0.016 (−0.031, +0.000) | +0.017 (+0.003, +0.034) | +0.018 (+0.002, +0.031) |
+| C2 Graph − Shuffled | −0.000 (−0.004, +0.002) | −0.011 (−0.029, +0.002) | +0.000 (−0.000, +0.001) | +0.000 (+0.000, +0.001) |
+| C3 Graph − Pooling | +0.073 (+0.026, +0.126) | +0.054 (−0.004, +0.111) | +0.069 (+0.033, +0.106) | +0.045 (+0.002, +0.073) |
+| C4 Trees − SelfCheckGPT | −0.070 (−0.155, +0.011) | −0.060 (−0.168, +0.037) | +0.082 (−0.011, +0.172) | +0.025 (−0.065, +0.127) |
+
+**Reading, by the protocol's rules (§6):**
+- **C1 does not hold.** The development gain (+0.072) does not replicate; the pooled interval
+  is narrow (−0.007 to +0.013), well below the 0.09 the study was powered to detect. Per cell
+  the sign differs by dataset: slightly negative on FELM-wk, slightly positive on Factcheck-Bench.
+- **C2 does not hold.** Real NLI links and randomly rewired links give the same AP in every
+  cell (largest difference 0.011). As C2 holds no more than C1, no gain is attributed to the links.
+- **C3 holds, but the comparator is weak.** Answer pooling scores below raw P(True) in every
+  cell (AUROC 0.476 on FELM-wk / Llama). Since the graph equals the trees (C1), C3 shows that
+  this pooling control underperforms its own input, not that the graph adds value.
+  *Exploratory diagnosis (after the results):* the fitted coefficients have the expected signs;
+  35% of FELM-wk answers have one sentence, for which the "other sentences" features are set to
+  0 (logit of 0.5), and the answer-length feature shifts whole answers. Both add answer-level
+  noise to a sentence ranking.
+- **C4 does not hold.** BTProp's trees and SelfCheckGPT-NLI are level overall: SelfCheckGPT
+  ahead on FELM-wk, trees ahead on Factcheck-Bench. Our SelfCheckGPT is the NLI variant with 10
+  samples, not the prompt variant with 20 that BTProp compared against.
+- **Descriptive (not tested):** trees − raw P(True) is +0.022, −0.003, +0.017, −0.025 AP across
+  the four cells; BTProp's own gain over the verifier's confidence is small and inconsistent on
+  held-out data.

@@ -500,3 +500,18 @@ output is authoritative.**
   comparison. The two held-out Qwen baseline runs passed every checksum unchanged.
 - *Consequence:* as in D58, one session at a time; the Hugging Face copy of this run should be
   replaced from the committed one.
+
+## Held-out outcome (Phase 18)
+
+**D60. Confirmatory outcome: the answer-graph gain does not replicate and is not due to the
+NLI links.**
+- *Evidence (05-results §4, `results/frozen/heldout-results/`):* pooled over FELM-wk and
+  Factcheck-Bench × Llama and Qwen, Graph − Trees = +0.004 AP (−0.007, +0.013); Graph −
+  Shuffled graph = −0.003 (−0.008, +0.001); Trees − SelfCheckGPT-NLI = −0.006 (−0.063, +0.050).
+  Graph − Answer pooling = +0.060 (+0.028, +0.089) holds, but pooling scores below raw P(True)
+  in every cell, so it is reported as a weak control, not as graph value.
+- *Consequence:* the paper is the analysis paper of D57 with a clear main result: a development
+  gain of +0.072 AP vanished on pre-registered held-out data, and real links match random ones
+  for two verifiers and two datasets. No method claim is made. Next: the secondary analyses
+  S2–S8 of the protocol, figures, human audits, manuscript.
+- *Protocol status:* no deviation in scoring; the C3 diagnosis is labelled exploratory.

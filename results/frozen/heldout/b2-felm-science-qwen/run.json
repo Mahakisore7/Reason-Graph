@@ -1,0 +1,18 @@
+{
+  "run_id": "b2-felm-science-qwen",
+  "schema_version": 1,
+  "kind": "baseline-samples",
+  "dataset": "hkust-nlp/felm all.jsonl, domain=science",
+  "split": "all",
+  "llm": "Qwen/Qwen2.5-7B-Instruct",
+  "nli": "cross-encoder/nli-deberta-v3-large",
+  "prompt_version": "btprop",
+  "cache_stage": "baselines",
+  "temperature": 1.0,
+  "responses": 10,
+  "answers": 10,
+  "questions": 1,
+  "semantic_entropy": false,
+  "standalone": true,
+  "standalone_file": "felm_science_standalone_meta-llama-3-8b-instruct.json"
+}

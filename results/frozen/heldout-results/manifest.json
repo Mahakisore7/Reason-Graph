@@ -1,0 +1,28 @@
+{
+  "what": "Confirmatory results of docs/protocol.md (C1-C4 pooled with Holm, per-cell S1, per-method metrics)",
+  "scored_on": "2026-12-09",
+  "command": "python scripts/score_protocol.py --mode confirmatory",
+  "code_commit": "2241de9 (scripts/score_protocol.py unchanged since PR #47)",
+  "outputs": {
+    "comparisons.json": "461a1421565a15e0a9e1748f6546a12ab1bcd0eebdaa72f7754e5c866b00cc92",
+    "scores.json": "51ca8359ef9590129acc94f8030bac648fc7c184ad39f68fd35ab64c9c90171e"
+  },
+  "inputs_index_sha256": {
+    "h1-felm-wk-llama-d1": "833a078651fc73c91f3c637539cca3abc35519cbad5b9065938fa17e9aaa4e9b",
+    "h4-felm-wk-qwen-d1": "f8979749d32946f254957928663e856433667ede49ba02df653d9a165c0923ea",
+    "h2-factcheck-bench-llama-d1": "7359df20c2876f72422ad19fbf3416c4db80d9ab9bcef851c602a929b2aed7de",
+    "h5-factcheck-bench-qwen-d1": "1565f01ea2b692edaf562175f226c8b3bca326cb797fffcea2ada5b66548d2d6",
+    "b1-felm-wk-llama": "d58637492862e9684bd31602c6d455bd91ea33adabbc9117d37e6d57ceea06a4",
+    "b2-felm-wk-qwen": "113378170080a70ba4755167a8a060ed401378898f4ce8834efadf178b6dbd6f",
+    "b1-factcheck-bench-llama": "47817a65e37c9fbeabdcfd05f746a195f7ba6e579dd0fd0a4c6e9a470db0ce8b",
+    "b2-factcheck-bench-qwen": "443f097cd4f02ec6a1e4b1d911314b2930a6b7fc0120a1fc14834b9ce3678577"
+  },
+  "calibrations": {
+    "llama": "results/frozen/pilot-2026-12/emission_model_felm_science_meta-llama-3-8b-instruct-standalone.json",
+    "qwen": "results/frozen/heldout/emission_model_felm_science_qwen2.5-7b-instruct-standalone.json"
+  },
+  "split_files": [
+    "results/protocol/splits/felm-wk.json",
+    "results/protocol/splits/factcheck-bench.json"
+  ]
+}

@@ -41,11 +41,12 @@ Kaggle quota is 30 GPU-hours a week; the four stages need about 31.
 
 ## After all four stages (Phase 18)
 
-- [ ] Score the four cells; confirmatory comparisons C1–C4 with Holm correction
+- [x] Score the four cells; confirmatory comparisons C1–C4 with Holm correction (D60;
+      `results/frozen/heldout-results/`)
 - [ ] Secondary analyses S1–S7 from the protocol
 - [ ] Seed-variability table (S6)
 - [ ] Human audit agreement (`scripts/audit_agreement.py`, S8)
-- [ ] Freeze results with `scripts/freeze_artifacts.py`; update `05-results.md`
+- [x] Freeze the confirmatory results and update `05-results.md` §4
 - [ ] Final tables and figures
 - [ ] Tag `phase-15-complete` and `phase-18-complete`
 

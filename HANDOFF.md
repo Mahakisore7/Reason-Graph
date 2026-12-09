@@ -1,6 +1,6 @@
 # Handoff — Reason-Graph
 
-Last updated: 2026-12-09. **All four held-out stages are in**; confirmatory scoring is unblocked.
+Last updated: 2026-12-09. **Confirmatory results are in (D60):** the graph gain does not replicate on held-out data.
 Open tasks are in [TODO.md](TODO.md). This file explains where the project is and how to carry on.
 
 ## 1. In one paragraph
@@ -26,7 +26,7 @@ Kaggle. **No held-out score has been computed, and none may be until every run i
 | 14 | Baselines (SelfCheckGPT-NLI, semantic entropy) | Code done; GPU samples pending |
 | 15 | Protocol locked, split files, held-out tooling | Done; **GPU runs in progress** |
 | 16, 17 | Adaptive compute, claim-level links | Dropped (D57) |
-| 18 | Final scoring, tables, figures | Not started |
+| 18 | Final scoring, tables, figures | Confirmatory results done (D60); secondary analyses and figures next |
 | 19 | Manuscript and submission | Not started |
 
 ## 3. Results so far (FELM-Science, development data only)

@@ -1,17 +1,21 @@
 # Handoff — Reason-Graph
 
-Last updated: 2026-12-09. **Confirmatory results are in (D60):** the graph gain does not replicate on held-out data.
-Open tasks are in [TODO.md](TODO.md). This file explains where the project is and how to carry on.
+Last updated: 2026-12-09. **All GPU runs are done, the confirmatory results are frozen (D60) and
+the secondary analyses are frozen (D61), except S5 (running) and S8 (needs annotators).** Next:
+manuscript. Open tasks are in [TODO.md](TODO.md). This file explains where the project is and how
+to carry on.
 
 ## 1. In one paragraph
 
 Reason-Graph reproduces BTProp (Hou et al., 2025), a hallucination detector that builds a belief
 tree per sentence, and extends it by joining the sentences of an answer into one graph with NLI
-links. On our development data the graph looked better than the trees, but controls showed the
-gain does not come from the NLI links. The team chose to write an **analysis paper** (path A,
-D57): does answer-level belief propagation help, and is any gain due to the links? The evaluation
-rules are locked in [docs/protocol.md](docs/protocol.md). Held-out GPU runs are in progress on
-Kaggle. **No held-out score has been computed, and none may be until every run is finished.**
+links. On the development data the graph looked better than the trees (+0.072 AP), but controls
+showed the gain does not come from the links. The team chose an **analysis paper** (path A,
+D57): does answer-level belief propagation help, and is any gain due to the links? The rules
+were locked in [docs/protocol.md](docs/protocol.md) before any held-out score was computed. On
+the held-out data the answer is no to both: Graph − Trees +0.004 AP (−0.007, +0.013), Graph −
+Shuffled links −0.003 (−0.008, +0.001), for two datasets and two verifiers. Plain-language
+version: [docs/project-explained.md](docs/project-explained.md).
 
 ## 2. Where things stand
 
@@ -23,33 +27,33 @@ Kaggle. **No held-out score has been computed, and none may be until every run i
 | 11 | Graph controls (shuffled links, reversed, unary-only, exact inference) | Done; human audit open |
 | 12 | Order-invariant link factors, fitted strengths | Done; gate not passed (D49) |
 | 13 | Semantic entropy | Done; gate not passed (D52) |
-| 14 | Baselines (SelfCheckGPT-NLI, semantic entropy) | Code done; GPU samples pending |
-| 15 | Protocol locked, split files, held-out tooling | Done; **GPU runs in progress** |
+| 14 | Baselines (SelfCheckGPT-NLI, semantic entropy) | Done; SE on held-out data running (S5) |
+| 15 | Protocol locked, split files, held-out GPU runs | Done (D58, D59 deviations recorded) |
 | 16, 17 | Adaptive compute, claim-level links | Dropped (D57) |
-| 18 | Final scoring, tables, figures | Confirmatory results done (D60); secondary analyses and figures next |
-| 19 | Manuscript and submission | Not started |
+| 18 | Confirmatory scoring, secondary analyses, figures | Done except S5 and S8 (D60, D61) |
+| 19 | Manuscript and submission | Next |
 
-## 3. Results so far (FELM-Science, development data only)
+## 3. Results
 
-AP = average precision for the false class, test half (304 sentences, 49 false). Full tables:
-[docs/project-log/05-results.md](docs/project-log/05-results.md) §3h (depth 1) and §3i (depth 2).
+Full tables: [docs/project-log/05-results.md](docs/project-log/05-results.md) §4
+(confirmatory) and §5 (secondary). AP = average precision for the false class.
 
-| Variant | Depth 1 (pilot) | Depth 2 (R2) |
-|---|---|---|
-| Raw Llama P(True) | 0.329 | 0.329 |
-| BTProp trees | 0.403 | 0.384 |
-| Graph, no-contradiction rule | 0.475 | 0.413 |
-| Same links shuffled (50 seeds) | 0.476 ± 0.012 | 0.424 ± 0.008 |
-| Order-invariant graph, fitted strengths | 0.386 | 0.376 |
-| Answer-level pooling (no graph) | 0.415 | 0.412 |
+**Confirmatory** (pooled over FELM-wk and Factcheck-Bench × Llama-3-8B and Qwen2.5-7B, Holm):
 
-- Graph − trees: +0.072 (95% −0.044 to +0.196) at depth 1; +0.030 (−0.047 to +0.117) at depth 2.
-- Fitted contradiction strength is 0 in both fits.
-- Reversing all links lowers AP (interval excludes 0).
-- Loopy BP is accurate (largest error vs exact 0.058); duplicating a sentence moves its score a
-  lot (up to 0.90 at depth 2).
+| | Comparison | Difference | 95% interval | Holds |
+|---|---|---|---|---|
+| C1 | Graph − Trees | +0.004 | −0.007, +0.013 | No |
+| C2 | Graph − Shuffled graph | −0.003 | −0.008, +0.001 | No |
+| C3 | Graph − Answer pooling | +0.060 | +0.028, +0.089 | Yes, but pooling is a weak control |
+| C4 | Trees − SelfCheckGPT-NLI | −0.006 | −0.063, +0.050 | No |
 
-These are development diagnostics. The paper's claims come from the held-out runs.
+**Secondary, in brief:** in-domain calibration gives the same answers (S2). Unary-only,
+reversed and cycle-free links match the real graph; fitted link strengths go to almost zero (S3).
+Loopy BP is accurate on the graphs used; duplicated sentences are double-counted; 40% link-label
+noise moves AP by ≤ 0.007 (S4). Regenerating the trees moves Graph − Trees by about ±0.013 (S6).
+Even on the development data, shuffled links matched real ones (S7).
+
+**Figures:** `docs/figures/paper/` (`python scripts/make_paper_figures.py`).
 
 ## 4. The locked protocol, briefly
 
@@ -59,50 +63,40 @@ These are development diagnostics. The paper's claims come from the held-out run
 - **Verifiers:** Llama-3-8B-Instruct and Qwen2.5-7B-Instruct. Four cells = 2 datasets × 2 verifiers.
 - **Settings:** depth 1, at most 30 nodes, curve calibration fitted on the FELM-Science fit half
   and transferred unchanged.
-- **Four confirmatory comparisons**, each the mean AP difference over the four cells:
-  Graph − Trees, Graph − Shuffled graph, Graph − Answer pooling, Trees − SelfCheckGPT-NLI.
-  Pooled paired cluster bootstrap (`src/eval/bootstrap.py`), 2,000 resamples, Holm correction.
-- **Power:** the pooled test can detect an AP difference of about 0.09. A comparison that does
-  not hold is reported as inconclusive, never as "no difference".
-- Any change to the protocol is a deviation: new decision entry, reported in the paper.
+- **Statistics:** pooled paired cluster bootstrap (`src/eval/bootstrap.py`), 2,000 resamples,
+  Holm across C1–C4. The pooled test can detect about 0.09 AP. A comparison that does not hold
+  is inconclusive, never "no difference".
+- Any change is a deviation: new decision entry, reported in the paper.
 
-## 5. GPU runs (Kaggle, `notebooks/kaggle_heldout.ipynb`)
+## 5. Reproducing the numbers (no GPU)
 
-How to run: [docs/project-log/07-running-on-kaggle.md](docs/project-log/07-running-on-kaggle.md),
-held-out section. One Kaggle session per stage; set `STAGE`, then Save & Run All (Commit).
-A stopped session resumes from the shards already uploaded to the Hugging Face dataset.
+Shards are not in git: they are in the team's Hugging Face dataset and in the Kaggle output zips
+(`heldout_<STAGE>.zip`); unzip so each run sits at `results/shards/<run-id>/`. Then:
 
-| Order | `STAGE` | Runs | About | Status |
-|---|---|---|---|---|
-| 1 | `"llama"` | FELM-wk rewrites; `h1-felm-wk-llama-d1`; `h2-factcheck-bench-llama-d1`; `s6-felm-wk-llama-d1-seed1/2` | 8 h | **Done** 2026-12-07: all answers, 0 failures (`results/frozen/heldout/README.md`) |
-| 2 | `"llama-baselines"` | `b1-<dataset>-llama` × 3 | 9 h | **Done** 2026-12-08: all answers, sentences identical to the main runs, 0 failures |
-| 3 | `"qwen"` | Parity check; `h3-felm-science-qwen-d1`; `h4-felm-wk-qwen-d1`; `h5-factcheck-bench-qwen-d1` | 11 h | **Done** 2026-12-08 (about 4 h): parity passed, 0 failures; HF copies of `h3`/`h4` are inconsistent, use the local copy (D58) |
-| 4 | `"qwen-baselines"` | `b2-<dataset>-qwen` × 3 | 3.5 h | **Done** 2026-12-09 (two sessions, quota cut); 0 failures; index rebuilt for the FELM-Science run (D59) |
+```bash
+python scripts/score_protocol.py --mode confirmatory   # refuses unless shards match results/frozen/heldout/
+python scripts/score_protocol.py --mode indomain       # S2
+python scripts/score_protocol.py --mode development    # S7
+python scripts/seed_variability.py                     # S6
+python scripts/graph_controls.py --run results/shards/<run> --calibration <folder> \
+    [--name qwen2.5-7b-instruct-standalone] --split-file results/protocol/splits/<dataset>.json
+python scripts/make_paper_figures.py
+```
 
-Stage 1 must finish before the others. Each stage writes `heldout_<STAGE>.zip` in the Kaggle
-Output tab; unzip into `results/shards/` (gitignored).
+Commands for S3 fitted strengths and the checksums of every input and output are in
+`results/frozen/heldout-secondary/manifest.json`. Llama's calibration is in
+`results/frozen/pilot-2026-12/`, Qwen's in `results/frozen/heldout/`.
 
-Stages 1-3 ran on Kaggle (about 7.2, 7.0 and 4.0 GPU-hours). **Run one session at a time:**
-two sessions writing the same run corrupt the Hugging Face copy (D58).
+**S5 (running when this was written):**
+```bash
+python scripts/score_baselines.py --baselines results/shards/b1-<dataset>-llama \
+    --main results/shards/<h1 or h2 run> --semantic-entropy \
+    --out results/protocol/secondary/baselines_se_<dataset>-llama.json
+python scripts/score_semantic_entropy.py
+```
+It runs the DeBERTa NLI model on CPU (several hours); results are cached in `nli_cache/`.
 
-## 6. When a stage's zip arrives
-
-1. Unzip so each run sits at `results/shards/<run-id>/`.
-2. `python scripts/run_summary.py results/shards/<run-id>` for tree runs; commit `summary.json`
-   copies under `results/frozen/heldout/<run-id>/` with failures and counts.
-3. Stage 1 also returns `results/felm_wk_standalone_meta-llama-3-8b-instruct.json` (commit it
-   under `results/frozen/heldout/`); stage 3 returns the Qwen parity report (commit it).
-4. After stage 3, fit Qwen's calibration:
-   ```bash
-   python scripts/split_run.py results/shards/h3-felm-science-qwen-d1
-   python scripts/fit_calibration_from_shards.py \
-       --run results/shards/h3-felm-science-qwen-d1-fit --name qwen2.5-7b-instruct-standalone
-   ```
-5. **Do not** run `replay_from_shards.py`, `graph_controls.py`, `compare_link_factors.py` or
-   `score_baselines.py` on any `h1`, `h2`, `h4`, `h5`, `b*-felm-wk-*` or `b*-factcheck-bench-*`
-   run until all four stages are complete (protocol §10).
-
-## 7. How to work in this repo
+## 6. How to work in this repo
 
 - Environment: `uv sync`; on Windows, if `uv` locks, use `.venv/Scripts/python.exe` with
   `PYTHONPATH=.`.
@@ -112,36 +106,41 @@ two sessions writing the same run corrupt the Hugging Face copy (D58).
   CI is green. See [docs/phases/git-workflow.md](docs/phases/git-workflow.md). If CI does not
   start on a PR, close and reopen it.
 - Decisions go in [docs/project-log/03-decisions.md](docs/project-log/03-decisions.md); the
-  latest are D56 (protocol lock), D57 (path A) and D58 and D59 (deviations: inconsistent HF copies).
+  latest are D56 (protocol lock), D57 (path A), D58 and D59 (data deviations), D60
+  (confirmatory outcome) and D61 (secondary analyses).
 - Never commit `llm_cache/`, `nli_cache/`, `results/shards/`, `.env` or tokens. Files under
   `results/frozen/` are byte-exact (`.gitattributes`); do not reformat them.
+- Kaggle (if more GPU work is ever needed): one session at a time (D58);
+  [docs/project-log/07-running-on-kaggle.md](docs/project-log/07-running-on-kaggle.md).
 
-## 8. Map of the repo
+## 7. Map of the repo
 
 | Need | Where |
 |---|---|
 | Plain-language overview (no background needed) | `docs/project-explained.md` |
-| Plan and gates | `docs/phases/journal-plan.md`, `docs/phases/phase-*.md` |
 | Locked protocol | `docs/protocol.md` |
 | Results and decisions | `docs/project-log/05-results.md`, `03-decisions.md` |
+| Base paper notes and what is comparable | `docs/phases/04-research-notes-btprop.md` (corrections section) |
 | Datasets and baselines | `docs/datasets.md`, `docs/baselines.md` |
 | Corrections to the first draft | `docs/project-log/08-draft-corrections.md` |
 | Generation | `scripts/generate_artifacts.py`, `scripts/generate_baseline_samples.py` |
-| Scoring from shards | `scripts/replay_from_shards.py`, `graph_controls.py`, `compare_link_factors.py`, `score_baselines.py` |
-| Statistics | `src/eval/bootstrap.py`, `src/eval/metrics.py`, `scripts/compare_variants.py` |
-| Frozen evidence | `results/frozen/pilot-2026-12/`, `results/frozen/r2-felm-science-d2/` |
+| Protocol scoring | `scripts/score_protocol.py`, `seed_variability.py`, `score_semantic_entropy.py` |
+| Controls from shards | `scripts/graph_controls.py`, `compare_link_factors.py`, `fit_link_strengths.py` |
+| Statistics | `src/eval/bootstrap.py`, `src/eval/metrics.py` |
+| Frozen evidence | `results/frozen/heldout/` (runs), `heldout-results/` (C1–C4), `heldout-secondary/` (S2–S7), `pilot-2026-12/` |
+| Paper figures | `scripts/make_paper_figures.py` → `docs/figures/paper/` |
 
-## 9. Known gaps and risks
+## 8. Known gaps and risks
 
-- **Power is low.** The pilot's gain (+0.07) is below what the held-out study can reliably detect.
-- **Human audits not done:** rewrite faithfulness and NLI link labels (protocol S8) need two
-  annotators; sheets are not yet generated.
+- **Power is low.** The pooled test detects about 0.09 AP; the per-cell effects (±0.02) are the
+  size of regeneration noise. The paper must not claim equivalence.
+- **Human audits not done** (S8): two annotators needed; sheets not yet generated.
 - **Licence:** FELM is CC BY-NC-SA 4.0. The email to the BTProp authors about reusing their
-  prompts has not been recorded as sent (D40 open item).
-- **Phase 18 code is not written:** the script that builds the four cells, applies the
-  missing-data rule (protocol §9) and runs the pooled bootstrap; the paper figures.
-- **Surrogate scorer** (Phase 4) is outside the locked protocol; if it appears in the paper it is
-  a secondary, development-data section.
+  prompts is not recorded as sent (D40). Their labelled FELM-Science file is not public (only
+  unlabelled tree logs are in their repo), so an exact-data comparison needs it from them.
+- **Comparability with the paper:** only FELM-Science Prior and BTProp depth 2 with Llama are
+  directly comparable. On Factcheck-Bench BTProp scores claims and we score sentences.
+- **SelfCheckGPT** is the NLI variant with 10 samples, not the paper's prompt variant with 20.
 - **First draft** (`Improvements/`, outside the repo) argues the method paper and must be
   rewritten for path A.
 - Local leftovers: old `phase-*` branches, sibling worktrees in `../rg-wt/`, and an untracked

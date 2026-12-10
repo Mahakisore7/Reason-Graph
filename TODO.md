@@ -18,8 +18,7 @@ All GPU runs are done; confirmatory (D60) and secondary (D61) results are frozen
 - [x] S1 per cell (in `heldout-results/comparisons.json`)
 - [x] S2 in-domain calibration, S3 controls and fitted strengths, S4 mechanism checks, S6
       seeds, S7 development (D61; `results/frozen/heldout-secondary/`)
-- [ ] S5 semantic entropy, Llama (running on CPU; then `scripts/score_semantic_entropy.py`,
-      freeze under `heldout-secondary/s5_semantic_entropy/`, add to 05-results §5)
+- [x] S5 semantic entropy, Llama (`heldout-secondary/s5_semantic_entropy/`, 05-results §5)
 - [ ] S8 human audits: generate sheets with `scripts/sample_audit.py`, hand out with
       `docs/annotation-guidelines.md`, agreement with `scripts/audit_agreement.py`
 - [x] Paper figures: `confirmatory_forest`, `method_ap_by_cell`, `shuffled_vs_real`,

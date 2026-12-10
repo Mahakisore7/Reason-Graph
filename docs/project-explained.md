@@ -395,7 +395,7 @@ All methods as bar charts: [figures/paper/method_ap_by_cell.png](figures/paper/m
 
 | Gap | Why it matters | How we close it |
 |---|---|---|
-| Secondary analyses promised in the protocol | Reviewers will expect per-dataset and robustness results | **Done** except semantic entropy (running) — see the box below |
+| Secondary analyses promised in the protocol | Reviewers will expect per-dataset and robustness results | **Done** — see the box below |
 | Human audit of rewrites and links | One in four rewrites was rejected by the automatic check on FELM world knowledge | Two annotators |
 | Our BTProp numbers are lower than the paper's | Reviewers will ask if our version is weaker | Their labelled data is not public (checked their code repository), so the licence email should ask for it |
 | Different SelfCheckGPT version | Weakens comparison with the paper's baseline | State it clearly; optionally run the prompt version |
@@ -429,7 +429,7 @@ paper will claim neither.
 ```mermaid
 flowchart TD
     A["Main results on new data<br/>(done)"] --> B["Freeze results in the repo,<br/>record the outcome (done)"]
-    B --> C["Secondary analyses<br/>(done, semantic entropy running)"]
+    B --> C["Secondary analyses<br/>(done)"]
     C --> D["Figures for the paper<br/>(4 done)"]
     E["Human audit<br/>(needs 2 annotators)"] --> F["Rewrite the manuscript<br/>as an analysis paper"]
     D --> F
@@ -440,7 +440,7 @@ flowchart TD
 | Step | Who | GPU needed? |
 |---|---|---|
 | Freeze results, record the outcome in the decision log | Claude | No — **done** |
-| Secondary analyses and figures | Claude | No — **done** (semantic entropy finishing) |
+| Secondary analyses and figures | Claude | No — **done** |
 | Look for the base paper's data | Claude | No — **done**: not public, must be requested |
 | Name two annotators for the human audit | **You** | No |
 | Send the licence email to the BTProp authors | **You** | No |

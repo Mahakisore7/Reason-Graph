@@ -1,7 +1,7 @@
 # Handoff — Reason-Graph
 
 Last updated: 2026-12-09. **All GPU runs are done, the confirmatory results are frozen (D60) and
-the secondary analyses are frozen (D61), except S5 (running) and S8 (needs annotators).** Next:
+the secondary analyses are frozen (D61), except S8 (needs annotators).** Next:
 manuscript. Open tasks are in [TODO.md](TODO.md). This file explains where the project is and how
 to carry on.
 
@@ -27,10 +27,10 @@ version: [docs/project-explained.md](docs/project-explained.md).
 | 11 | Graph controls (shuffled links, reversed, unary-only, exact inference) | Done; human audit open |
 | 12 | Order-invariant link factors, fitted strengths | Done; gate not passed (D49) |
 | 13 | Semantic entropy | Done; gate not passed (D52) |
-| 14 | Baselines (SelfCheckGPT-NLI, semantic entropy) | Done; SE on held-out data running (S5) |
+| 14 | Baselines (SelfCheckGPT-NLI, semantic entropy) | Done; SE on held-out data done (S5) |
 | 15 | Protocol locked, split files, held-out GPU runs | Done (D58, D59 deviations recorded) |
 | 16, 17 | Adaptive compute, claim-level links | Dropped (D57) |
-| 18 | Confirmatory scoring, secondary analyses, figures | Done except S5 and S8 (D60, D61) |
+| 18 | Confirmatory scoring, secondary analyses, figures | Done except S8 (D60, D61) |
 | 19 | Manuscript and submission | Next |
 
 ## 3. Results
@@ -87,7 +87,7 @@ Commands for S3 fitted strengths and the checksums of every input and output are
 `results/frozen/heldout-secondary/manifest.json`. Llama's calibration is in
 `results/frozen/pilot-2026-12/`, Qwen's in `results/frozen/heldout/`.
 
-**S5 (running when this was written):**
+**S5 (frozen in `heldout-secondary/s5_semantic_entropy/`, with its own manifest):**
 ```bash
 python scripts/score_baselines.py --baselines results/shards/b1-<dataset>-llama \
     --main results/shards/<h1 or h2 run> --semantic-entropy \

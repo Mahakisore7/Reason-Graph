@@ -1,0 +1,21 @@
+{
+  "what": "S5 of docs/protocol.md \u00a77: semantic entropy (Llama samples, DeBERTa-v3-large NLI clustering) against Trees on the held-out Llama cells",
+  "scored_on": "2026-12-11",
+  "code_commit": "ff19a8a",
+  "commands": {
+    "baselines": "python scripts/score_baselines.py --baselines results/shards/b1-<dataset>-llama --main results/shards/<h1 or h2 run> --semantic-entropy --out results/protocol/secondary/baselines_se_<dataset>-llama.json",
+    "comparison": "python scripts/score_semantic_entropy.py"
+  },
+  "outputs": {
+    "baselines_se_factcheck-bench-llama.json": "9980e418c0738abd2aefa08b6c2c4392534cfe26a31a8e2c515733fe120d700f",
+    "baselines_se_felm-wk-llama.json": "b0218a2eab2e57ee1ae636ca3bb6fd15edba54125b99564a6de6cc594aebb5f8",
+    "semantic_entropy.json": "ab4ccfa4d6e6b8abd6a4aa85bf92baae1dc4a5f95012b18754879d0857ccb5e9"
+  },
+  "inputs_index_sha256": {
+    "h1-felm-wk-llama-d1": "833a078651fc73c91f3c637539cca3abc35519cbad5b9065938fa17e9aaa4e9b",
+    "h2-factcheck-bench-llama-d1": "7359df20c2876f72422ad19fbf3416c4db80d9ab9bcef851c602a929b2aed7de",
+    "b1-felm-wk-llama": "d58637492862e9684bd31602c6d455bd91ea33adabbc9117d37e6d57ceea06a4",
+    "b1-factcheck-bench-llama": "47817a65e37c9fbeabdcfd05f746a195f7ba6e579dd0fd0a4c6e9a470db0ce8b"
+  },
+  "trees_scores_from": "results/frozen/heldout-results/scores.json"
+}

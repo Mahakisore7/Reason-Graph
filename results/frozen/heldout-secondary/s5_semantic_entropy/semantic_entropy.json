@@ -1,0 +1,45 @@
+{
+  "analysis": "S5 semantic entropy, Llama (secondary)",
+  "cells": {
+    "felm-wk/llama": {
+      "answers": 177,
+      "sentences": 487,
+      "false": 139,
+      "missing_semantic_entropy": 0,
+      "semantic_entropy": {
+        "ap": 0.29749666478188774,
+        "auroc": 0.49242330273712065
+      },
+      "trees": {
+        "ap": 0.35365991098911004,
+        "auroc": 0.5933081121309849
+      },
+      "trees_minus_semantic_entropy_ap": {
+        "diff": 0.056163246207222295,
+        "ci_low": -0.008821878757583102,
+        "ci_high": 0.1396505178674559,
+        "p": 0.08699999999999997
+      }
+    },
+    "factcheck-bench/llama": {
+      "answers": 90,
+      "sentences": 269,
+      "false": 123,
+      "missing_semantic_entropy": 0,
+      "semantic_entropy": {
+        "ap": 0.5528541900006925,
+        "auroc": 0.5860897650072391
+      },
+      "trees": {
+        "ap": 0.65884715002125,
+        "auroc": 0.696402717451832
+      },
+      "trees_minus_semantic_entropy_ap": {
+        "diff": 0.10599296002055758,
+        "ci_low": 0.0023066815618705988,
+        "ci_high": 0.21257656583047144,
+        "p": 0.04400000000000004
+      }
+    }
+  }
+}

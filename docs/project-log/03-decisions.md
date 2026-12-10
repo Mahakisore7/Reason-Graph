@@ -526,5 +526,6 @@ NLI links.**
   half. The same answers are at chance for Llama's independent samples, so the cause is the
   answers, not the D59 shards.
 - *Consequence:* the paper reports the graph gain as a development artefact. A plausible
-  mechanism is answer-level score smoothing, not information in the links. S5 is still
-  running and S8 needs two annotators.
+  mechanism is answer-level score smoothing, not information in the links. S5 (added
+  2026-12-11): semantic entropy is at or near chance (AUROC 0.49, 0.59) and below Trees in both
+  Llama cells. S8 needs two annotators.

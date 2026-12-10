@@ -13,8 +13,9 @@ confirmatory. Reading: `docs/project-log/05-results.md` §5, decision D61.
 | `s3_link_factors/` | S3: order-invariant soft links with strengths fitted on the fit half, scored on the test half; independent fusion; answer pooling | fit/test halves of the split files |
 | `s6_seed_variability.json` | S6: first 20 FELM-wk test answers, Llama, three generations | 56 sentences |
 | `development/` | S7: FELM-Science test half (development data); Llama d1, Qwen d1 pooled; Llama d2 per cell | 61 answers |
+| `s5_semantic_entropy/` | S5: semantic entropy vs Trees, Llama cells (own `manifest.json`, added 2026-12-11) | 177 + 90 answers |
 
-S5 (semantic entropy) follows in a separate commit. S8 (human audits) needs two annotators.
+S8 (human audits) needs two annotators.
 
 ## Headline numbers
 
@@ -42,6 +43,9 @@ Llama. Independent fusion −0.08 to −0.18 and answer pooling −0.07 to −0.
 to 0.25, up to 5 answers with ranking changes. Duplicating a sentence 1, 2, 4 times moves its
 score by 0.08, 0.12, 0.15 on average (max 0.72): the graph double-counts copies. Flipping 10,
 20, 40% of link labels moves AP by at most 0.007.
+
+**S5, semantic entropy (Llama):** AP 0.297 (AUROC 0.492) on FELM-wk and 0.553 (0.586) on
+Factcheck-Bench; Trees − SE +0.056 (−0.009, +0.140) and +0.106 (+0.002, +0.213).
 
 **S6, seeds:** raw P(True) identical across generations (deterministic). Per-sentence SD 0.053
 (trees) and 0.059 (graph); AP range 0.013 for both; Graph − Trees per generation +0.014,

@@ -347,7 +347,8 @@ enough to afford. Details in [04-dataset-felm-science.md](04-dataset-felm-scienc
   barely exercised, baselines are copied, and the evaluation is one dataset and one model. The
   plan addresses each of these (P1–P12) and defines fallbacks if a gate fails.
 - *Open items:* write access for the second author's GitHub account; private artifact store;
-  permission from the BTProp authors to reuse their prompts (email not yet sent).
+  permission from the BTProp authors to reuse their prompts (email sent 2026-12-13, also
+  asking for the labelled FELM-Science file; awaiting a reply).
 
 ## Journal plan — Phases 10–15 (design decisions; outcome decisions follow the runs)
 

@@ -443,7 +443,7 @@ flowchart TD
 | Secondary analyses and figures | Claude | No — **done** |
 | Look for the base paper's data | Claude | No — **done**: not public, must be requested |
 | Name two annotators for the human audit | **You** | No |
-| Send the licence email to the BTProp authors | **You** | No |
+| Licence email to the BTProp authors | **You** | No — **sent** 2026-12-13, awaiting a reply |
 | Rewrite the manuscript | Claude drafts, you and your mentor review | No |
 | Choose the journal | **You with your mentor** | No |
 

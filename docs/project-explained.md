@@ -235,7 +235,7 @@ A small, fast model guesses the verifier's confidence for child statements, to s
 
 | Check | Plain question it answers |
 |---|---|
-| **Shuffled links** | If we randomly re-draw the lines between sentences, does the graph still do as well? If yes, the specific links were not doing the work |
+| **Shuffled links** | If we randomly re-draw the lines between sentences, does the graph still do as well? If yes, the specific links may not be doing the work. (We later found this check was too weak; see section 7) |
 | **Answer pooling** | Does a simple rule ("lower a sentence's score if the rest of the answer looks shaky") do as well, with no graph at all? |
 | **Reversed links** | Does the graph only work because of which sentence we call "first"? |
 | **Fitted link strengths** | If we learn how strongly each kind of link should count, what does the data say? |
@@ -251,7 +251,8 @@ Real links (from NLI)             Shuffled links (random)
           v                          v        \
           C      D                   D         C
 
-If both give the same accuracy, NLI's choice of A->B->C was not what helped.
+If both give the same accuracy, NLI's choice of A->B->C was probably not what helped.
+Catch: with only ONE link in the answer, our shuffle had nowhere to move it.
 ```
 
 ### Addition 4 — more models and data
@@ -272,7 +273,7 @@ timeline
     title How the project unfolded
     Phases 0-8 : Rebuilt BTProp : Built the graph and surrogate : First draft paper
     Phase 9 : Froze the pilot : Found errors in the draft's statistics
-    Phases 10-14 : Controls on development data : Graph gain traced to something other than links
+    Phases 10-14 : Controls on development data : Shuffled links scored the same (a weak check, we later learned)
     Phase 15 : Locked the protocol : Ran 13 GPU jobs on new data, two models
     Phase 18 : Scored the new data : Main results in
 ```
@@ -282,18 +283,17 @@ timeline
 | 1 | Rebuild BTProp on FELM-Science | Numbers close to the paper | Same pattern, gain about half the size, 2–5 points lower | Done |
 | 2 | Depth 2 vs depth 1 | Depth 2 better (the paper's choice) | Depth 2 slightly **worse** (AP 0.403 → 0.384) | Done |
 | 3 | Graph vs trees, development data | Graph better | +0.072 AP, but within luck | Done |
-| 4 | Do the NLI links cause the gain? | Yes | **No:** random links scored the same (0.476 vs 0.475) | Done |
+| 4 | Do the NLI links cause the gain? | Yes | **Unclear:** shuffled links scored the same (0.476 vs 0.475), but the shuffle rarely changed anything | Done |
 | 5 | Better link factors, fitted from data | Improvement | **No:** the gain vanished; contradiction links got weight 0 | Done, failed its check |
 | 6 | Semantic entropy as extra evidence | Adds information | **No:** at chance (AUROC 0.48) | Done, failed its check |
 | 7 | Surrogate scorer | Save many calls without losing accuracy | No accuracy loss when guessing child scores (63% of confidence calls), but mainly because child scores add little | Partly; live test dropped |
 | 8 | Adaptive compute, claim-level links | — | Dropped once the graph idea failed (decision D57) | Dropped |
-| 9 | Second model (Qwen) | Same pattern as Llama | **Same pattern:** graph above trees, random links equal | Done |
+| 9 | Second model (Qwen) | Same pattern as Llama | **Same pattern:** graph above trees, shuffled links equal | Done |
 | 10 | Final test on new data (section 7) | Graph gain replicates? | **It does not** | Done |
 | 11 | Human audit of rewrites and links | — | Not started: needs two annotators | Waiting |
 
 **Why things turned out this way.** The development set is small (49 false sentences). A gain
-of +0.07 on such a small set can appear by luck. The controls showed the gain did not depend on
-*which* sentences were linked, and the new data confirmed it disappears. This is exactly the
+of +0.07 on such a small set can appear by luck, and on the new data it disappears. This is exactly the
 situation a pre-registered held-out test is designed to catch.
 
 ---
@@ -306,7 +306,7 @@ models (267 answers, 756 sentences; no answer had to be removed).
 | Question | Difference in AP | 95% interval | Verdict |
 |---|---|---|---|
 | C1. Does the graph beat plain BTProp trees? | +0.004 | −0.007 to +0.013 | **No.** The pilot's +0.072 did not come back; any real gain is at most about 0.01 |
-| C2. Do the real NLI links beat random links? | −0.003 | −0.008 to +0.001 | **No.** The links carry no useful information |
+| C2. Do the real NLI links beat shuffled links? | −0.003 | −0.008 to +0.001 | **Cannot tell.** The shuffle could change only 8 of the 68 answers that have links |
 | C3. Does the graph beat simple answer pooling? | +0.060 | +0.028 to +0.089 | **Yes**, but only because the pooling rule did badly on this data (sometimes worse than plain confidence). It does not show the graph adds value |
 | C4. Does BTProp beat SelfCheckGPT? | −0.006 | −0.063 to +0.050 | **No difference** overall. SelfCheckGPT wins on FELM world knowledge, BTProp on Factcheck-Bench |
 
@@ -317,7 +317,7 @@ FELM world knowledge, Llama   (random = 0.29)
   Plain confidence  0.332  ################
   Trees (BTProp)    0.354  #################
   Graph             0.349  #################
-  Random links      0.349  #################
+  Shuffled links    0.349  #################
   Answer pooling    0.275  #############
   SelfCheckGPT      0.424  #####################
 
@@ -325,7 +325,7 @@ FELM world knowledge, Qwen    (random = 0.29)
   Plain confidence  0.429  #####################
   Trees (BTProp)    0.426  #####################
   Graph             0.410  ####################
-  Random links      0.421  #####################
+  Shuffled links    0.421  #####################
   Answer pooling    0.356  #################
   SelfCheckGPT      0.486  ########################
 
@@ -333,7 +333,7 @@ Factcheck-Bench, Llama        (random = 0.46)
   Plain confidence  0.642  ################################
   Trees (BTProp)    0.659  ################################
   Graph             0.676  #################################
-  Random links      0.676  #################################
+  Shuffled links    0.676  #################################
   Answer pooling    0.607  ##############################
   SelfCheckGPT      0.577  ############################
 
@@ -341,19 +341,29 @@ Factcheck-Bench, Qwen         (random = 0.46)
   Plain confidence  0.638  ###############################
   Trees (BTProp)    0.613  ##############################
   Graph             0.632  ###############################
-  Random links      0.631  ###############################
+  Shuffled links    0.631  ###############################
   Answer pooling    0.586  #############################
   SelfCheckGPT      0.588  #############################
 ```
 
 **In plain words:**
-- The graph and its random-links version are always within 0.01 of each other: the links do
-  not matter.
+- The graph and its shuffled version are always within about 0.01 of each other. That sounds like
+  "the links do not matter", but the check was too weak to say so (see the box below).
 - BTProp's trees beat plain confidence in two of the four combinations and lose in the other
   two. Its own advantage is small on new data.
 - FELM world knowledge is hard for every method (AUROC 0.56–0.68).
 - Qwen builds fewer child statements than Llama (no children for 33–42% of sentences), so the
   tree has less to work with.
+
+> **A weak check we found while writing the paper (2026-12-14).** Our shuffle kept the number of
+> links of every sentence. Most linked answers have just one link. Example: in a four-sentence
+> answer with one link 3→1, sentences 2 and 4 must keep zero links, so the shuffle can only return
+> 3→1 again. It is like shuffling a deck with one card.
+>
+> We added a second check that may put the link on *any* pair of sentences. It can change 56 of the
+> 68 linked answers. Result: real links minus random links = +0.003 (−0.006 to +0.010). So real
+> links are **not shown** to be better than random ones, and **not shown** to be useless either.
+> The main answer, C1, does not change: the graph gives no reliable gain. Details: `05-results.md` §6.
 
 ### The same results as paper figures
 
@@ -363,11 +373,12 @@ means "no detectable difference".
 
 ![The four pre-registered comparisons](figures/paper/confirmatory_forest.png)
 
-**Real links vs random links.** Each grey dot is the graph with its links shuffled at random
+**Real links vs shuffled links.** Each grey dot is the graph with its links shuffled at random
 (50 different shuffles); the orange diamond is the graph with the real links. Positions are
-relative to the trees (blue line at 0). The diamond always sits inside the grey cloud.
+relative to the trees (blue line at 0). The diamond always sits
+inside the grey cloud, mostly because the shuffle usually returns the same graph.
 
-![Real links compared with 50 random shuffles](figures/paper/shuffled_vs_real.png)
+![Real links compared with 50 shuffles](figures/paper/shuffled_vs_real.png)
 
 **Practice data vs new data.** On the practice data (grey, top) the graph looked better than
 the trees, though with wide ranges. On the new data (coloured) the effect is close to zero.
@@ -384,8 +395,8 @@ All methods as bar charts: [figures/paper/method_ap_by_cell.png](figures/paper/m
 
 - The central question — *does linking sentences help, and is it the links?* — is answered on
   data we never looked at, with tests fixed in advance, two models and two datasets.
-- The answers are narrow, not vague: the graph's benefit is at most about 0.01 AP, and real
-  links match random ones.
+- The main answer is narrow, not vague: the graph's average benefit is at most about 0.01 AP.
+  Whether the links themselves matter stays open.
 - A practice-exam gain (+0.07) that vanished on the final exam is itself a useful lesson for
   this research area.
 - Every step is recorded: 13 GPU runs with no failures, two documented data incidents decided on
@@ -408,7 +419,7 @@ paper will claim neither.
 > graph idea from a different angle, and none does:
 >
 > - *Tune the score conversion on each new dataset instead of reusing the old one* → same
->   answer (graph vs trees +0.008, real vs random links −0.002).
+>   answer (graph vs trees +0.008, real vs shuffled links −0.002).
 > - *Let the data decide how strong each link should be* → it sets the links to almost zero in
 >   three of four cases.
 > - *Turn the links backwards, keep only one-way nudges, or cut every loop* → all score the same
@@ -417,7 +428,8 @@ paper will claim neither.
 >   whose result barely notices wrong links is not using the links.
 > - *Ask the model again (fresh generations)* → the graph-vs-trees gap changes sign between
 >   runs (+0.014, −0.011, +0.005): the small per-dataset differences are within this noise.
-> - *Go back to the practice data* → even there, random links scored as well as real ones.
+> - *Go back to the practice data* → even there, shuffled links scored as well as real ones (the
+>   same weak check).
 >
 > One weakness was confirmed: if the same sentence appears several times, the graph counts it
 > as several independent witnesses (its score moves by up to 0.72). Details: `05-results.md` §5.
@@ -444,12 +456,12 @@ flowchart TD
 | Look for the base paper's data | Claude | No — **done**: not public, must be requested |
 | Name two annotators for the human audit | **You** | No |
 | Licence email to the BTProp authors | **You** | No — **sent** 2026-12-13, awaiting a reply |
-| Rewrite the manuscript | Claude drafts, you and your mentor review | No |
+| Rewrite the manuscript | First draft **written** 2026-12-14; you and your mentor review it and fill the red placeholders | No |
 | Choose the journal | **You with your mentor** | No |
 
 **The working title:** *Does cross-sentence belief propagation help hallucination detection?
 A controlled, pre-registered study of BTProp-style verifiers.*
 
 **The one-line message:** *Joining a chatbot's sentences into a graph looked like it helped,
-but on new data it doesn't, and random links work just as well as real ones — so the apparent
-gain was not the mechanism it seemed to be.*
+but on new data it gives no reliable gain — and a common way of testing such graphs can fail to
+test anything when answers are short.*

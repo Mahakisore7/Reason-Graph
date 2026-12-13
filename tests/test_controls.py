@@ -11,6 +11,7 @@ from src.inference.controls import (
     Link,
     duplicate_links,
     noisy_links,
+    place_links,
     reverse_links,
     rewire_links,
     spanning_forest,
@@ -73,6 +74,22 @@ def test_rewire_preserves_degrees_and_labels() -> None:
 def test_rewire_falls_back_when_no_other_configuration_exists() -> None:
     links = [Link(1, 0, "entailment")]
     assert rewire_links(links, 2, random.Random(0)) == links
+
+
+def test_place_links_moves_a_lone_link_and_keeps_labels() -> None:
+    lone = [Link(1, 0, "entailment")]
+    placed = [place_links(lone, 4, random.Random(s))[0] for s in range(50)]
+    assert {(x.child, x.parent) for x in placed} == {(1, 0), (2, 0), (3, 0), (2, 1), (3, 1), (3, 2)}
+    assert all(x.relationship == "entailment" for x in placed)
+    # Degree-preserving rewiring cannot move it: the reason this control exists.
+    assert all(rewire_links(lone, 4, random.Random(s)) == lone for s in range(50))
+
+    links = [Link(1, 0, "entailment"), Link(2, 1, "equivalence"), Link(3, 2, "entailment")]
+    for seed in range(20):
+        out = place_links(links, 5, random.Random(seed))
+        assert Counter(x.relationship for x in out) == Counter(x.relationship for x in links)
+        assert len({(x.child, x.parent) for x in out}) == len(links)
+        assert all(x.child > x.parent for x in out)
 
 
 def test_reverse_swaps_ends_and_flips_direction() -> None:

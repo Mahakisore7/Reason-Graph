@@ -536,9 +536,9 @@ elsewhere), but Llama's independent samples score the same answers at chance too
 0.870), and both verifiers' raw P(True) is normal on them (0.72–0.75). These answers are hard
 for sampling consistency; the data is not at fault.
 
-**S5 — semantic entropy** (Llama's 10 samples per question, clustered by two-way entailment
-with DeBERTa-v3-large NLI; every sentence of an answer gets the answer's entropy; 0 sentences
-missing):
+**S5 — semantic entropy** (per sentence: Llama writes one question about the sentence's key
+fact and answers it 10 times; the answers are clustered by two-way entailment with DeBERTa-v3-large
+NLI; 0 sentences missing):
 
 | Cell | Semantic entropy AP / AUROC | Trees AP / AUROC | Trees − SE (AP) |
 |---|---|---|---|
@@ -546,9 +546,9 @@ missing):
 | Factcheck-Bench · Llama (269 sentences) | 0.553 / 0.586 | 0.659 / 0.696 | +0.106 (+0.002, +0.213), p = 0.044 |
 
 Semantic entropy is at chance on FELM-wk (AUROC 0.49) and weak on Factcheck-Bench. Trees beat
-it in both cells (one interval just excludes 0; unadjusted, secondary). This is expected: one
-answer-level score cannot rank sentences within an answer, which is most of what these
-datasets ask. Outputs: `results/frozen/heldout-secondary/s5_semantic_entropy/`.
+it in both cells (one interval just excludes 0; unadjusted, secondary). We have not tested
+why. Our version uses one generated question per sentence and a small verifier, so this is not a
+verdict on the original method. Outputs: `results/frozen/heldout-secondary/s5_semantic_entropy/`.
 
 **Figures** (`scripts/make_paper_figures.py` → `docs/figures/paper/`): `confirmatory_forest`,
 `method_ap_by_cell`, `shuffled_vs_real`, `dev_vs_heldout`.

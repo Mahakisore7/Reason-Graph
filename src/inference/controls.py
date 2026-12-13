@@ -10,7 +10,10 @@ module needs nothing from src.tree or src.pipeline. Callers convert to and from 
                       without coupling the two. If this matches the real graph, the "gain" is
                       edge-induced bias, not propagation.
     rewire_links      same number of links, same labels, same degree per sentence, endpoints
-                      shuffled: is it these links, or any links?
+                      shuffled: is it these links, or any links? Weak on short answers: a
+                      lone link has only one valid configuration, itself.
+    place_links       same number of links and same labels, put on sentence pairs drawn at random
+                      (degrees not kept): the informative version for short answers.
     reverse_links     every link's endpoints swapped (directional labels flipped so the logical
                       claim is unchanged): exposes order dependence of conditional tables.
     spanning_forest   drop the fewest links that remove every cycle.
@@ -76,6 +79,16 @@ def rewire_links(
             rng.shuffle(labels)
             return [Link(max(a, b), min(a, b), r) for (a, b), r in zip(pairs, labels, strict=True)]
     return list(links)
+
+
+def place_links(links: Sequence[Link], num_sentences: int, rng: random.Random) -> list[Link]:
+    """Same number of links and multiset of labels, on distinct sentence pairs drawn uniformly
+    from all pairs of the answer. Degrees are not preserved, so a lone link can move."""
+    pairs = [(a, b) for a in range(num_sentences) for b in range(a + 1, num_sentences)]
+    labels = [link.relationship for link in links]
+    chosen = rng.sample(pairs, len(links))
+    rng.shuffle(labels)
+    return [Link(b, a, r) for (a, b), r in zip(chosen, labels, strict=True)]
 
 
 def reverse_links(links: Sequence[Link]) -> list[Link]:

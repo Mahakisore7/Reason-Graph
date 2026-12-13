@@ -1,0 +1,20 @@
+{
+  "what": "X1, exploratory (not in docs/protocol.md): how many linked answers the C2 shuffle can change, and the graph against the same links placed on random sentence pairs",
+  "scored_on": "2026-12-14",
+  "code": "scripts/random_placement_control.py, in the commit that adds this folder",
+  "commands": [
+    "python scripts/random_placement_control.py"
+  ],
+  "outputs": {
+    "random_placement.json": "3b35159c52aee129b06690034db12abf4ea8e10195a34431537bf4ac41bb9613"
+  },
+  "inputs_index_sha256": {
+    "h1-felm-wk-llama-d1": "833a078651fc73c91f3c637539cca3abc35519cbad5b9065938fa17e9aaa4e9b",
+    "h2-factcheck-bench-llama-d1": "7359df20c2876f72422ad19fbf3416c4db80d9ab9bcef851c602a929b2aed7de",
+    "h4-felm-wk-qwen-d1": "f8979749d32946f254957928663e856433667ede49ba02df653d9a165c0923ea",
+    "h5-factcheck-bench-qwen-d1": "1565f01ea2b692edaf562175f226c8b3bca326cb797fffcea2ada5b66548d2d6",
+    "felm-science-test-meta-llama-3-8b-instruct-d1-standalone": "d53d3cd0d7ea23f7db33807c4c552ff9d3248886503143b10d1671be061c4169",
+    "h3-felm-science-qwen-d1-test": "9973043ee252e83293d061a5abb793e2535c145181109584ae9c013dbbadb74c",
+    "r2-felm-science-d2-test": "7a3e31ef1afc713004a1ab327c8d063cf903e0551d59067484bb06c2bd7e6e79"
+  }
+}

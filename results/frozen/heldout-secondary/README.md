@@ -14,8 +14,12 @@ confirmatory. Reading: `docs/project-log/05-results.md` §5, decision D61.
 | `s6_seed_variability.json` | S6: first 20 FELM-wk test answers, Llama, three generations | 56 sentences |
 | `development/` | S7: FELM-Science test half (development data); Llama d1, Qwen d1 pooled; Llama d2 per cell | 61 answers |
 | `s5_semantic_entropy/` | S5: semantic entropy vs Trees, Llama cells (own `manifest.json`, added 2026-12-11) | 177 + 90 answers |
+| `x1_random_placement/` | Exploratory, **not pre-specified** (D62): links placed on random sentence pairs, and how many graphs each control can change (own `manifest.json`, added 2026-12-14) | 177 + 90 answers; FELM-Science test half |
 
 S8 (human audits) needs two annotators.
+
+**Read the "Shuffled" numbers below with D62:** that control can change only 8 of the 68 linked
+held-out answers, so agreement with the real graph is not evidence about the links.
 
 ## Headline numbers
 

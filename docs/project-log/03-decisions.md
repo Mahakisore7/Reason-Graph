@@ -530,3 +530,17 @@ NLI links.**
   mechanism is answer-level score smoothing, not information in the links. S5 (added
   2026-12-11): semantic entropy is at or near chance (AUROC 0.49, 0.59) and below Trees in both
   Llama cells. S8 needs two annotators.
+
+**D62. The shuffled-links control (C2) is nearly uninformative; D60 and D61 overstate it.**
+- *What we found (2026-12-14, while drafting the paper):* the shuffle keeps each sentence's number
+  of links, so it returns the original graph for every answer with one link. It can change 6 of 49
+  linked FELM-wk answers, 2 of 19 on Factcheck-Bench and 10 of 31 on the FELM-Science test half.
+  "Real links match random ones" was close to guaranteed.
+- *What we did:* added an exploratory control, random placement, which can change 41, 15 and 30 of
+  those answers. Pooled held-out: real − random +0.003 AP (−0.006, +0.010); random − Trees +0.001
+  (−0.007, +0.009) (05-results §6).
+- *Consequence:* C2 is still reported, because it was planned, but not as evidence about the links.
+  The titles and consequences of D60 and D61 should be read without "not due to the NLI links" and
+  "real links match random ones". Whether the links carry information is open. The main result, C1,
+  stands: no reliable gain over the trees. The paper recommends reporting a control's reach.
+- *Protocol status:* C1–C4 are unchanged. The new control is labelled exploratory.

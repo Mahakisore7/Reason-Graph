@@ -1,21 +1,21 @@
 # Handoff — Reason-Graph
 
-Last updated: 2026-12-09. **All GPU runs are done, the confirmatory results are frozen (D60) and
-the secondary analyses are frozen (D61), except S8 (needs annotators).** Next:
-manuscript. Open tasks are in [TODO.md](TODO.md). This file explains where the project is and how
-to carry on.
+Last updated: 2026-12-14. **All GPU runs are done, the confirmatory results are frozen (D60) and
+the secondary analyses are frozen (D61), except S8 (needs annotators).** A first
+IEEE-format manuscript draft exists; it is kept outside this public repo. Open tasks
+are in [TODO.md](TODO.md). This file explains where the project is and how to carry on.
 
 ## 1. In one paragraph
 
 Reason-Graph reproduces BTProp (Hou et al., 2025), a hallucination detector that builds a belief
 tree per sentence, and extends it by joining the sentences of an answer into one graph with NLI
-links. On the development data the graph looked better than the trees (+0.072 AP), but controls
-showed the gain does not come from the links. The team chose an **analysis paper** (path A,
-D57): does answer-level belief propagation help, and is any gain due to the links? The rules
+links. On the development data the graph looked better than the trees (+0.072 AP).
+The team chose an **analysis paper** (path A, D57): does answer-level belief propagation help, and is any gain due to the links? The rules
 were locked in [docs/protocol.md](docs/protocol.md) before any held-out score was computed. On
-the held-out data the answer is no to both: Graph − Trees +0.004 AP (−0.007, +0.013), Graph −
-Shuffled links −0.003 (−0.008, +0.001), for two datasets and two verifiers. Plain-language
-version: [docs/project-explained.md](docs/project-explained.md).
+the held-out data the graph gives no reliable gain: Graph − Trees +0.004 AP (−0.007, +0.013), for
+two datasets and two verifiers. Whether the links matter is open: the planned shuffled control
+could change only 8 of 68 linked answers (D62), and with a better control real − random is +0.003
+(−0.006, +0.010). Plain-language version: [docs/project-explained.md](docs/project-explained.md).
 
 ## 2. Where things stand
 
@@ -31,7 +31,7 @@ version: [docs/project-explained.md](docs/project-explained.md).
 | 15 | Protocol locked, split files, held-out GPU runs | Done (D58, D59 deviations recorded) |
 | 16, 17 | Adaptive compute, claim-level links | Dropped (D57) |
 | 18 | Confirmatory scoring, secondary analyses, figures | Done except S8 (D60, D61) |
-| 19 | Manuscript and submission | Next |
+| 19 | Manuscript and submission | First draft written; open items in TODO |
 
 ## 3. Results
 
@@ -43,7 +43,7 @@ Full tables: [docs/project-log/05-results.md](docs/project-log/05-results.md) §
 | | Comparison | Difference | 95% interval | Holds |
 |---|---|---|---|---|
 | C1 | Graph − Trees | +0.004 | −0.007, +0.013 | No |
-| C2 | Graph − Shuffled graph | −0.003 | −0.008, +0.001 | No |
+| C2 | Graph − Shuffled graph | −0.003 | −0.008, +0.001 | No; nearly uninformative (D62) |
 | C3 | Graph − Answer pooling | +0.060 | +0.028, +0.089 | Yes, but pooling is a weak control |
 | C4 | Trees − SelfCheckGPT-NLI | −0.006 | −0.063, +0.050 | No |
 
@@ -51,7 +51,7 @@ Full tables: [docs/project-log/05-results.md](docs/project-log/05-results.md) §
 reversed and cycle-free links match the real graph; fitted link strengths go to almost zero (S3).
 Loopy BP is accurate on the graphs used; duplicated sentences are double-counted; 40% link-label
 noise moves AP by ≤ 0.007 (S4). Regenerating the trees moves Graph − Trees by about ±0.013 (S6).
-Even on the development data, shuffled links matched real ones (S7).
+The shuffled control rarely changes a graph, so it is not evidence about the links (D62).
 
 **Figures:** `docs/figures/paper/` (`python scripts/make_paper_figures.py`).
 

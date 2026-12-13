@@ -1,6 +1,6 @@
 # TODO — Reason-Graph
 
-Last updated: 2026-12-09. Context and how-to: [HANDOFF.md](HANDOFF.md).
+Last updated: 2026-12-14. Context and how-to: [HANDOFF.md](HANDOFF.md).
 All GPU runs are done; confirmatory (D60) and secondary (D61) results are frozen.
 
 ## Needs the team (not code)
@@ -25,17 +25,20 @@ All GPU runs are done; confirmatory (D60) and secondary (D61) results are frozen
       `docs/annotation-guidelines.md`, agreement with `scripts/audit_agreement.py`
 - [x] Paper figures: `confirmatory_forest`, `method_ap_by_cell`, `shuffled_vs_real`,
       `dev_vs_heldout` (`scripts/make_paper_figures.py`)
+- [x] Exploratory random-placement control (D62; `heldout-secondary/x1_random_placement/`)
 - [ ] Optional figures: duplicate drift, loopy vs exact, seed spread, cost
 - [ ] Tag `phase-15-complete` and `phase-18-complete`
 
 ## Manuscript (Phase 19)
 
-- [ ] Rewrite the draft for path A: new title, abstract, questions, contributions
+- [x] First full draft for path A, IEEE format (kept outside this public repo)
+- [ ] Fill the draft's red placeholders: authors, funding, audit (S8), BTProp check, release tag
+- [ ] Confirm three references on a publisher page: Murphy 1999, Platt 1999, Holm 1979
 - [ ] Apply every item in `docs/project-log/08-draft-corrections.md`
 - [ ] Repeat the related-work search for controls on graph or propagation methods
 - [ ] Decide whether the surrogate scorer gets a secondary section
-- [ ] State that our SelfCheckGPT is the NLI variant with 10 samples (BTProp: prompt variant, 20)
-- [ ] State that BTProp scores Factcheck-Bench claims and we score sentences
+- [x] State that our SelfCheckGPT is the NLI variant with 10 samples (BTProp: prompt variant, 20)
+- [x] State that BTProp scores Factcheck-Bench claims and we score sentences
 - [ ] Limitations: power, small held-out sets, two verifiers, LLM rewrites, duplicate
       double-counting (S4)
 - [ ] Licence and attribution statements (FELM CC BY-NC-SA 4.0, Factcheck-Bench Apache-2.0)

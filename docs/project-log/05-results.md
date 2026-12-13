@@ -355,7 +355,7 @@ alone: AP 0.173 (chance 0.162), AUROC 0.478. P(True) 0.361; their fusion 0.259; 
 graph + entropy 0.502 (12 false sentences: not interpretable).
 
 **What this shows:** the pilot's graph gain does not come from NLI identifying which sentences
-support each other. Random links of the same kind do as well; the gain needs the coupling but
+support each other. Random links of the same kind do as well (a weak check: see §6); the gain needs the coupling but
 vanishes when the link factor no longer depends on which sentence is called "parent", and an
 order-invariant graph with fitted strengths is no better than its own no-coupling control. NLI
 contradictions carry no usable evidence (fitted λ = 0). Five-sample entropy carries no signal
@@ -443,6 +443,9 @@ bootstrap (2,000 resamples), Holm across C1–C4:
   the sign differs by dataset: slightly negative on FELM-wk, slightly positive on Factcheck-Bench.
 - **C2 does not hold.** Real NLI links and randomly rewired links give the same AP in every
   cell (largest difference 0.011). As C2 holds no more than C1, no gain is attributed to the links.
+  **Correction (D62, 2026-12-14):** this agreement is not evidence that the links are useless. The
+  shuffle keeps each sentence's number of links, so it can change only 8 of the 68 linked held-out
+  answers. See §6.
 - **C3 holds, but the comparator is weak.** Answer pooling scores below raw P(True) in every
   cell (AUROC 0.476 on FELM-wk / Llama). Since the graph equals the trees (C1), C3 shows that
   this pooling control underperforms its own input, not that the graph adds value.
@@ -460,8 +463,8 @@ bootstrap (2,000 resamples), Holm across C1–C4:
 ## 5. Held-out results — secondary analyses (protocol §7, D61)
 
 Pre-specified, reported whatever the result, none confirmatory. Files:
-`results/frozen/heldout-secondary/` (inputs identical to §4 by checksum). S5 (semantic entropy)
-is still running; S8 (human audits) needs two annotators.
+`results/frozen/heldout-secondary/` (inputs identical to §4 by checksum). S8 (human
+audits) needs two annotators.
 
 **S2 — in-domain calibration.** The curve refitted on each held-out dataset's fit half (per
 verifier), C1–C4 on the 88 + 45 test-half answers:
@@ -493,7 +496,8 @@ Qwen); their unary-only version −0.000, +0.005, +0.016, +0.005. Fitted entailm
 
 *Reading:* where the graph moves AP at all (Factcheck-Bench, +0.02), shuffled, reversed and
 cycle-free versions move it just as much, and with fitted strengths the one-sided effects
-account for most of it. Nothing ties the effect to which sentences the NLI model links.
+account for most of it. Nothing here ties the effect to which sentences the NLI model links, but
+the shuffled column says little: that control rarely changes a graph (D62, §6).
 
 **S4 — mechanism checks.**
 - *Loopy vs exact:* with no-contradiction links each cell has 1–2 cyclic answers; loopy BP is
@@ -524,7 +528,8 @@ numbers, never claims):
 
 Graph − Trees: +0.072, +0.053, +0.030 (all intervals include 0). Graph − Shuffled: −0.001,
 −0.009, −0.010. Even on the development data, where the graph gain was found, shuffled links
-did as well as real ones for both verifiers and both depths.
+did as well as real ones for both verifiers and both depths. (The shuffle can change only 10 of
+the 31 linked answers here; §6.)
 *SelfCheckGPT with Qwen at chance:* checked before use. Every answer has 10 non-empty samples.
 The weak answers are the ones in the six shards rebuilt under D59 (AUROC 0.435 there, 0.720
 elsewhere), but Llama's independent samples score the same answers at chance too (0.503 vs
@@ -547,3 +552,39 @@ datasets ask. Outputs: `results/frozen/heldout-secondary/s5_semantic_entropy/`.
 
 **Figures** (`scripts/make_paper_figures.py` → `docs/figures/paper/`): `confirmatory_forest`,
 `method_ap_by_cell`, `shuffled_vs_real`, `dev_vs_heldout`.
+
+## 6. Random-placement control (exploratory, D62)
+
+Added on 2026-12-14, after all held-out scores were known. Not in the protocol; never
+confirmatory. Script: `scripts/random_placement_control.py`. Outputs:
+`results/frozen/heldout-secondary/x1_random_placement/`.
+
+**Why.** The planned shuffle (C2) keeps every sentence's number of links. An answer with one link
+therefore always gets the same graph back, and most linked answers have one link. The *reach* of a
+control is the number of linked answers whose graph it can change. *Random placement* puts the same
+number of links, with the same labels, on sentence pairs drawn uniformly (50 seeds).
+
+| Data | Linked answers | With one link | Shuffle can change | Random placement can change |
+|---|---|---|---|---|
+| FELM-wk | 49 of 177 | 37 | 6 | 41 |
+| Factcheck-Bench | 19 of 90 | 13 | 2 | 15 |
+| FELM-Science test half | 31 of 61 | — | 10 | 30 |
+
+**Result** (AP; curve, no-contradiction links):
+
+| Cell | Trees | Real links | Random placement (mean) | Real − random | Seeds ≥ real |
+|---|---|---|---|---|---|
+| FELM-wk, Llama | 0.354 | 0.349 | 0.345 | +0.004 | 28% |
+| FELM-wk, Qwen | 0.426 | 0.410 | 0.418 | −0.008 | 74% |
+| Factcheck-Bench, Llama | 0.659 | 0.676 | 0.666 | +0.010 | 4% |
+| Factcheck-Bench, Qwen | 0.613 | 0.632 | 0.626 | +0.005 | 20% |
+
+| Pooled | Real − random | Random − Trees |
+|---|---|---|
+| Held-out, four cells | +0.003 (−0.006, +0.010) | +0.001 (−0.007, +0.009) |
+| Development, Llama d1 and Qwen d1 | +0.027 (−0.018, +0.059) | +0.035 (−0.043, +0.132) |
+
+**Reading.** C1 is unaffected: the graph gives no reliable gain over the trees. Whether the NLI
+links carry information is **open**. With a control that works, real links are still not reliably
+better than random ones, but the statement "random links do as well" is also not shown: the real
+graph is ahead in three of four cells. Any advantage on Factcheck-Bench needs new data to confirm.

@@ -558,3 +558,12 @@ NLI links.**
   asking them.
 - *Consequence:* a like-for-like check of our inference on their trees is now possible. It is
   exploratory and uses development data; C1-C4 do not change. Not done yet.
+
+**D65. Our BTProp inference reproduces the authors' results on their own trees; our Llama trees gain less.**
+- *Evidence (05-results §7):* on the authors' GPT-3.5 trees our code gives the same probabilities as
+  theirs, and 78.8 AUROC / 51.3 AP against the published 79.1 / 52.3. With the same emission table
+  our Llama depth-2 trees add +0.017 AP, against +0.100 in the paper.
+- *Consequence:* the gap to the paper comes from the sentences or the tree generation, not from the
+  inference. Recommended next run: our Llama generator at depth 2 on the authors' 618 sentences
+  (about 11 to 12 GPU-hours). Exploratory; C1-C4 do not change.
+- *Number D64* is reserved for the human audit.

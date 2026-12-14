@@ -588,3 +588,34 @@ number of links, with the same labels, on sentence pairs drawn uniformly (50 see
 links carry information is **open**. With a control that works, real links are still not reliably
 better than random ones, but the statement "random links do as well" is also not shown: the real
 graph is ahead in three of four cells. Any advantage on Factcheck-Bench needs new data to confirm.
+
+## 7. Check on the BTProp authors' own trees (exploratory, D65)
+
+Development data; not in the protocol. The authors' labelled FELM-Science file (D63) with the
+GPT-3.5 confidences and depth-2 trees published in their repository: 125 answers, 618 sentences,
+98 false. Their emission table, nothing fitted. Script: `scripts/check_authors_trees.py`. Output:
+`results/frozen/heldout-secondary/x2_authors_trees/`.
+
+| AUROC / AP | Paper, Table 3 | Recomputed here |
+|---|---|---|
+| GPT-3.5 confidence | 75.5 / 37.2 | 75.6 / 37.2 |
+| GPT-3.5 BTProp, code as released | 79.1 / 52.3 | 78.3 / 43.1 |
+| GPT-3.5 BTProp, correction evidence 0.8 / 0.2 | 79.1 / 52.3 | 78.8 / 51.3 |
+
+- **Same inference.** Trees built and scored by our code and by the authors' `HMMTreeNode` class
+  give the same probability for every sentence (largest difference 7e-12).
+- **Correction evidence.** The authors' configuration holds separate values for corrections
+  (0.8 if true, 0.2 if false), but the released code never reads them. With them, which is what
+  our pipeline has always used, the result is close to the paper's. That they were used for the
+  paper is our inference; the authors have not confirmed it.
+- **Trees minus confidence, AP:** +0.141 (+0.014, +0.257) with the correction evidence; +0.059
+  (−0.034, +0.151) as released.
+
+**Our Llama depth-2 trees with the same table** (all 123 answers, 595 sentences, 102 false):
+confidence 73.4 / 37.0, trees 73.8 / 38.8, AP gain +0.017 (−0.066, +0.092). The paper reports
+76.1 / 38.2 and 77.8 / 48.2 for Llama.
+
+**Reading.** Our inference is not the reason our BTProp scores are lower. Our confidence AP is close
+to the paper's, but our Llama trees add much less. The remaining candidates are the sentences (our
+rewrites against theirs) and tree generation. Running our generator on their 618 sentences would
+tell the two apart. Until then, C1 is a result about *our* trees.

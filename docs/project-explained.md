@@ -408,7 +408,7 @@ All methods as bar charts: [figures/paper/method_ap_by_cell.png](figures/paper/m
 |---|---|---|
 | Secondary analyses promised in the protocol | Reviewers will expect per-dataset and robustness results | **Done** — see the box below |
 | Human audit of rewrites and links | One in four rewrites was rejected by the automatic check on FELM world knowledge | Two annotators |
-| Our BTProp numbers are lower than the paper's | Reviewers will ask if our version is weaker | The authors sent us their labelled file (December 2026). Next: score their published trees with our code |
+| Our BTProp numbers are lower than the paper's | Reviewers will ask if our version is weaker | The authors sent us their labelled file (December 2026). **Done:** on their trees our code gives their result (78.8 / 51.3 against 79.1 / 52.3), so our scoring is right. Our Llama trees still gain less than theirs; a run on their sentences would show why |
 | Different SelfCheckGPT version | Weakens comparison with the paper's baseline | State it clearly; optionally run the prompt version |
 | The answer-pooling control was weak | C3 cannot be read as "graph adds value" | Report honestly; optionally add a simpler pooling rule, labelled exploratory |
 

@@ -1,0 +1,98 @@
+{
+  "published_auroc_ap": {
+    "gpt-3.5 prior confidence": [
+      0.755,
+      0.372
+    ],
+    "gpt-3.5 btprop": [
+      0.791,
+      0.523
+    ],
+    "llama-3-8b prior confidence": [
+      0.761,
+      0.382
+    ],
+    "llama-3-8b btprop": [
+      0.778,
+      0.482
+    ]
+  },
+  "authors_gpt35": {
+    "answers": 125,
+    "sentences": 618,
+    "false": 98,
+    "without_tree_record": 36,
+    "with_children": 520,
+    "methods": {
+      "raw": {
+        "auroc": 0.7557299843014129,
+        "ap": 0.3724481884079861
+      },
+      "trees_d2_as_released": {
+        "auroc": 0.783153453689168,
+        "ap": 0.4311212455208679
+      },
+      "trees_d2_untreed_raw": {
+        "auroc": 0.7784635007849292,
+        "ap": 0.42694249894028524
+      },
+      "trees_d2_our_correction_evidence": {
+        "auroc": 0.7876962323390895,
+        "ap": 0.5134070672281075
+      },
+      "trees_d1_as_released": {
+        "auroc": 0.7481946624803767,
+        "ap": 0.393204839893386
+      }
+    },
+    "trees_minus_raw_ap": {
+      "diff": 0.05867305711288179,
+      "ci_low": -0.03352400140491101,
+      "ci_high": 0.15109918888585844
+    },
+    "trees_minus_raw_ap_our_correction_evidence": {
+      "diff": 0.14095887882012137,
+      "ci_low": 0.01422556432588275,
+      "ci_high": 0.2569563072821816
+    },
+    "d2_minus_d1_ap": {
+      "diff": 0.037916405627481886,
+      "ci_low": -0.02559648025754921,
+      "ci_high": 0.09595303064563583
+    }
+  },
+  "largest_difference_from_authors_code": 7.472633622995772e-12,
+  "our_llama": {
+    "answers": 123,
+    "sentences": 595,
+    "false": 102,
+    "methods": {
+      "raw": {
+        "auroc": 0.7335839000914768,
+        "ap": 0.3702729155912696
+      },
+      "trees_d2_authors_table": {
+        "auroc": 0.728612337429901,
+        "ap": 0.36479323705885536
+      },
+      "trees_d2_authors_table_our_correction_evidence": {
+        "auroc": 0.7375611502207373,
+        "ap": 0.38762188995889063
+      },
+      "trees_d1_authors_table": {
+        "auroc": 0.7382074533667422,
+        "ap": 0.35816502105910886
+      }
+    },
+    "trees_minus_raw_ap": {
+      "diff": -0.005479678532414267,
+      "ci_low": -0.07750924228633042,
+      "ci_high": 0.05897679844056517
+    },
+    "trees_minus_raw_ap_our_correction_evidence": {
+      "diff": 0.017348974367621006,
+      "ci_low": -0.06562130124478034,
+      "ci_high": 0.09177227922185978
+    }
+  }
+}

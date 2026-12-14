@@ -1,0 +1,17 @@
+{
+  "what": "X2, exploratory, development data (D65): the BTProp authors' published GPT-3.5 trees for FELM-Science scored with our inference code, and our Llama depth-2 trees scored with the authors' emission table. Aggregates only.",
+  "scored_on": "2026-12-14",
+  "code": "scripts/check_authors_trees.py, in the commit that adds this folder",
+  "commands": [
+    "python scripts/check_authors_trees.py --repo <BTProp clone> --run-authors-code"
+  ],
+  "btprop_repository_commit": "6e80da8afb0acc30aa4555016364291f28d3ebf9",
+  "authors_file_sha256": "8e1dc171611273ada30ef547d8c6c44e430a458f5f4a6f222599bb9eac028413",
+  "authors_file_note": "shared privately by the authors; not redistributed",
+  "inputs_index_sha256": {
+    "r2-felm-science-d2": "4f311e03abdd2c74c1a347db33b51c34f51c287823482996765570737674c7d5"
+  },
+  "outputs": {
+    "authors_trees.json": "7c182f14783b1cdab9d12a3e5f22ca4b874447b33c8e5aaf633ba9bc97e80eb7"
+  }
+}

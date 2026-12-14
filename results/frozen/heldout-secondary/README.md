@@ -15,6 +15,7 @@ confirmatory. Reading: `docs/project-log/05-results.md` §5, decision D61.
 | `development/` | S7: FELM-Science test half (development data); Llama d1, Qwen d1 pooled; Llama d2 per cell | 61 answers |
 | `s5_semantic_entropy/` | S5: semantic entropy vs Trees, Llama cells (own `manifest.json`, added 2026-12-11) | 177 + 90 answers |
 | `x1_random_placement/` | Exploratory, **not pre-specified** (D62): links placed on random sentence pairs, and how many graphs each control can change (own `manifest.json`, added 2026-12-14) | 177 + 90 answers; FELM-Science test half |
+| `x2_authors_trees/` | Exploratory, **development data** (D65): the BTProp authors' GPT-3.5 trees scored with our code; aggregates only (own `manifest.json`) | 125 answers |
 
 S8 (human audits) needs two annotators.
 

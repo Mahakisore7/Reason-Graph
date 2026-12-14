@@ -9,8 +9,8 @@ All GPU runs are done; confirmatory (D60) and secondary (D61) results are frozen
 - [x] Send the licence email to the BTProp authors (2026-12-13, D40), also asking for their
       labelled FELM-Science file (`felm_science_preprocess_v4.json`, not in their repo)
 - [x] BTProp reply received: prompts may be used, labelled FELM-Science file shared (D63)
-- [ ] Like-for-like check: score the authors' published GPT-3.5 trees with our code (no GPU)
-- [ ] Optional, about 11 GPU-hours: our Llama depth-2 trees on the authors' 618 sentences
+- [x] Like-for-like check: our code matches the authors' on their GPT-3.5 trees (D65)
+- [ ] Recommended, about 11-12 GPU-hours (D65): our Llama depth-2 trees on the authors' 618 sentences
 - [ ] Choose the venue with the mentor (Knowledge-Based Systems or IEEE Access are the plan's
       candidates for an analysis paper)
 - [ ] Decide what to do with untracked `results/annotation/question_leak.csv`

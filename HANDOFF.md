@@ -135,9 +135,9 @@ It runs the DeBERTa NLI model on CPU (several hours); results are cached in `nli
 - **Power is low.** The pooled test detects about 0.09 AP; the per-cell effects (±0.02) are the
   size of regeneration noise. The paper must not claim equivalence.
 - **Human audits not done** (S8): two annotators needed; sheets not yet generated.
-- **Licence:** FELM is CC BY-NC-SA 4.0. The email to the BTProp authors about reusing their
-  prompts was sent 2026-12-13 (D40; awaiting a reply). Their labelled FELM-Science file is not public (only
-  unlabelled tree logs are in their repo), so an exact-data comparison needs it from them.
+- **Licence:** FELM is CC BY-NC-SA 4.0. The BTProp authors allow use of
+  their prompts and sent their labelled FELM-Science file (D63). The file is in
+  `data/btprop-authors/` (gitignored); do not commit or redistribute it.
 - **Comparability with the paper:** only FELM-Science Prior and BTProp depth 2 with Llama are
   directly comparable. On Factcheck-Bench BTProp scores claims and we score sentences.
 - **SelfCheckGPT** is the NLI variant with 10 samples, not the paper's prompt variant with 20.

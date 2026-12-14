@@ -408,7 +408,7 @@ All methods as bar charts: [figures/paper/method_ap_by_cell.png](figures/paper/m
 |---|---|---|
 | Secondary analyses promised in the protocol | Reviewers will expect per-dataset and robustness results | **Done** — see the box below |
 | Human audit of rewrites and links | One in four rewrites was rejected by the automatic check on FELM world knowledge | Two annotators |
-| Our BTProp numbers are lower than the paper's | Reviewers will ask if our version is weaker | Their labelled data is not public (checked their code repository), so the licence email should ask for it |
+| Our BTProp numbers are lower than the paper's | Reviewers will ask if our version is weaker | The authors sent us their labelled file (December 2026). Next: score their published trees with our code |
 | Different SelfCheckGPT version | Weakens comparison with the paper's baseline | State it clearly; optionally run the prompt version |
 | The answer-pooling control was weak | C3 cannot be read as "graph adds value" | Report honestly; optionally add a simpler pooling rule, labelled exploratory |
 
@@ -455,7 +455,7 @@ flowchart TD
 | Secondary analyses and figures | Claude | No — **done** |
 | Look for the base paper's data | Claude | No — **done**: not public, must be requested |
 | Name two annotators for the human audit | **You** | No |
-| Licence email to the BTProp authors | **You** | No — **sent** 2026-12-13, awaiting a reply |
+| Licence email to the BTProp authors | **You** | No — **done**: they allow the prompts and sent their labelled data |
 | Rewrite the manuscript | First draft **written** 2026-12-14; you and your mentor review it and fill the red placeholders | No |
 | Choose the journal | **You with your mentor** | No |
 

@@ -348,7 +348,7 @@ enough to afford. Details in [04-dataset-felm-science.md](04-dataset-felm-scienc
   plan addresses each of these (P1–P12) and defines fallbacks if a gate fails.
 - *Open items:* write access for the second author's GitHub account; private artifact store;
   permission from the BTProp authors to reuse their prompts (email sent 2026-12-13, also
-  asking for the labelled FELM-Science file; awaiting a reply).
+  asking for the labelled FELM-Science file; both granted, see D63).
 
 ## Journal plan — Phases 10–15 (design decisions; outcome decisions follow the runs)
 
@@ -544,3 +544,17 @@ NLI links.**
   "real links match random ones". Whether the links carry information is open. The main result, C1,
   stands: no reliable gain over the trees. The paper recommends reporting a control's reach.
 - *Protocol status:* C1–C4 are unchanged. The new control is labelled exploratory.
+
+**D63. The BTProp authors gave permission for the prompts and shared their labelled FELM-Science file.**
+- *What (reply received December 2026):* the first author allows use of the prompts in their
+  repository and has no preference about the licence. The prompts in `src/llm/prompts.py` stay;
+  the rewrite planned as a fallback is not needed. The e-mail itself is kept by the team.
+- *The file:* 125 answers, 618 labelled sentences, 98 false. Three sentences are empty strings. It
+  is named `felm_science_preprocess.json`; their code loads `felm_science_preprocess_v4.json`, so
+  it may be a different version. All 618 sentences have a confidence in their public repository
+  and 582 have a belief-tree record, so the file fits their published GPT-3.5 trees.
+- *Handling:* kept locally in `data/btprop-authors/` (gitignored). It was sent to us, not
+  published, and is derived from FELM (CC BY-NC-SA 4.0). Do not commit or redistribute it without
+  asking them.
+- *Consequence:* a like-for-like check of our inference on their trees is now possible. It is
+  exploratory and uses development data; C1-C4 do not change. Not done yet.

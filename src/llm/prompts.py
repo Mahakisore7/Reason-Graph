@@ -3,9 +3,11 @@
 The belief-tree and confidence prompts are copied word for word from the official BTProp
 repository (github.com/UCSB-NLP-Chang/BTProp, src/prompts.py, Llama variants), so our trees are
 built the way the paper built them -- see docs/project-log/03-decisions.md, D29. The repository
-has no licence file; the texts are reproduced here with attribution, for research reproduction.
+has no licence file; its first author, Bairu Hou, gave permission by e-mail in December 2026 to use
+these prompts, with no preference about the licence (D63). Cite the paper when reusing them.
 
-Only DECONTEXTUALIZE is ours: the paper evaluated on a hand-cleaned FELM-Science file (not public)
+Only DECONTEXTUALIZE is ours: the paper evaluated on a hand-cleaned FELM-Science file (not in
+their repository; they shared it with us in December 2026, after our runs)
 where every sentence already stands alone; we approximate that step with the LLM.
 """
 

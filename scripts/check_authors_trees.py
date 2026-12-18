@@ -121,7 +121,8 @@ def posterior(
 ) -> float:
     """The authors' released code gives a correction the top bucket of the table. Our pipeline
     gives it 0.8 / 0.2, the `perturb_` values of their configuration file, which that code never
-    reads (own_correction_evidence=True). A root with no children keeps its raw confidence."""
+    reads (own_correction_evidence=True). The authors confirmed that the paper used these values and
+    that the released code has a bug here (D66). A root with no children keeps its raw confidence."""
     root = tree.nodes[tree.root_id]
     if not root.children or max_depth == 0:
         return root.confidence

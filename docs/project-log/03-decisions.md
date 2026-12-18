@@ -567,3 +567,11 @@ NLI links.**
   inference. Recommended next run: our Llama generator at depth 2 on the authors' 618 sentences
   (about 11 to 12 GPU-hours). Exploratory; C1-C4 do not change.
 - *Number D64* is reserved for the human audit.
+
+**D66. The BTProp authors confirm the correction-evidence values (17 Dec 2026).**
+- *What:* the first author replied that the paper's method reads the separate correction values of
+  the configuration file (0.8 / 0.2; their appendix, p. 12), and that the released code not reading
+  them is a bug introduced when the code was refactored. They plan to update the code.
+- *Consequence:* the "correction evidence 0.8 / 0.2" row of 05-results §7 is the faithful
+  reproduction, and our pipeline has matched the paper's method on this point all along. The
+  "code as released" row documents the bug. No result changes.

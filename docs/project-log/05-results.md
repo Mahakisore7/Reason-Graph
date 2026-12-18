@@ -606,8 +606,9 @@ GPT-3.5 confidences and depth-2 trees published in their repository: 125 answers
   give the same probability for every sentence (largest difference 7e-12).
 - **Correction evidence.** The authors' configuration holds separate values for corrections
   (0.8 if true, 0.2 if false), but the released code never reads them. With them, which is what
-  our pipeline has always used, the result is close to the paper's. That they were used for the
-  paper is our inference; the authors have not confirmed it.
+  our pipeline has always used, the result is close to the paper's. The first author confirmed by
+  e-mail (17 Dec 2026) that the paper used them (its appendix, p. 12) and that the released code has
+  a bug from refactoring, which they plan to fix (D66).
 - **Trees minus confidence, AP:** +0.141 (+0.014, +0.257) with the correction evidence; +0.059
   (−0.034, +0.151) as released.
 

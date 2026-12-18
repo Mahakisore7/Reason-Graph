@@ -32,7 +32,14 @@ from scripts.fit_emission_model import (
 )
 from src.artifacts.records import SCHEMA_VERSION, nli_to_list, tree_to_dict
 from src.artifacts.shards import ShardWriter
-from src.data import DATASET_DESCRIPTIONS, DATASETS, Answer, load_dataset, split_answers_by_id
+from src.data import (
+    DATASET_DESCRIPTIONS,
+    DATASETS,
+    LOCAL_DATASETS,
+    Answer,
+    load_dataset,
+    split_answers_by_id,
+)
 from src.llm.recording import RecordingLLMClient
 from src.tree.builder import build_belief_tree
 from src.tree.nli_cache import CachedNLI
@@ -164,7 +171,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     add_backend_args(parser)
     add_standalone_arg(parser)
-    parser.add_argument("--dataset", choices=DATASETS, default="felm-science")
+    parser.add_argument("--dataset", choices=DATASETS + LOCAL_DATASETS, default="felm-science")
     parser.add_argument(
         "--standalone-file", default=None, help="rewrites JSON from decontextualize_felm.py"
     )

@@ -575,3 +575,20 @@ NLI links.**
 - *Consequence:* the "correction evidence 0.8 / 0.2" row of 05-results §7 is the faithful
   reproduction, and our pipeline has matched the paper's method on this point all along. The
   "code as released" row documents the bug. No result changes.
+
+**D67. Run R2's generator on the BTProp authors' sentences (run x3, exploratory).**
+- *Why:* D65 left two explanations for our Llama trees gaining less than the published ones: the
+  sentences (our rewrites against theirs) or the tree generation. Same model, same settings, their
+  sentences separates the two.
+- *What:* `notebooks/kaggle_btprop_sentences.ipynb`. Llama-3-8B-Instruct, depth 2, at most 30
+  nodes, BTProp prompts, as in R2. The 618 segments of the authors' file are used as given (they
+  are already stand-alone; no rewriting), loaded by `src/data/btprop.py` as the local dataset
+  `btprop-felm-science`. Answer IDs come from the authors' index, because two pairs of answers are
+  identical. Run ID `x3-btprop-felm-science-llama-d2`.
+- *Scoring:* `scripts/check_authors_trees.py` adds it as `our_llama_authors_sentences`, with the
+  authors' emission table, unfitted, exactly as for R2.
+- *Reading, fixed before the run:* a gain in AP over raw confidence close to the published +0.100
+  points to the sentences; a gain close to our +0.017 points to the tree generation. In between,
+  both are reported without a verdict. Development data; C1-C4 do not change.
+- *Handling:* the authors' file goes to Kaggle only as a private dataset, and the shards, which
+  contain its sentences, only to the private Hugging Face dataset. Neither is committed.

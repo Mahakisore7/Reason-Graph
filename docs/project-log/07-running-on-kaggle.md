@@ -122,3 +122,18 @@ python scripts/fit_calibration_from_shards.py \
 ```
 
 Per the protocol (§10), no held-out metric is computed until every stage has finished.
+
+## Our trees on the BTProp authors' sentences (D67) — `notebooks/kaggle_btprop_sentences.ipynb`
+
+One run, about 11-12 hours, so probably two sessions.
+
+1. Kaggle → *Create → New Dataset*. Upload `felm_science_preprocess.json` (from the authors).
+   Visibility **Private**. Never make it public: it was shared with us privately.
+2. Import the notebook. In the right panel: *Add Input →* the dataset from step 1;
+   *Accelerator →* GPU T4 x2; *Internet →* On; *Secrets →* `HF_TOKEN` attached.
+3. In the first code cell set `HF_REPO` (the same private dataset as before).
+4. Optional: `QUICK_TEST = True`, *Run All* in an interactive session (a few minutes), then set it
+   back to `False`.
+5. *Save Version → Save & Run All (Commit)*. If it stops at 12 hours, commit again; it resumes.
+6. Download `btprop_sentences.zip`, unzip it into the repo root, and run
+   `python scripts/check_authors_trees.py --repo <BTProp clone>`.

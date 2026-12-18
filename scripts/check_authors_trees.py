@@ -3,7 +3,8 @@
 The authors shared their preprocessed, labelled FELM-Science file by e-mail. Their public
 repository holds the belief trees and confidences they generated for it with GPT-3.5. This script
 scores those trees with our inference code and compares the result with the paper's Table 3. It
-also scores our own depth-2 Llama trees with the authors' emission table, unfitted.
+also scores our own depth-2 Llama trees with the authors' emission table, unfitted: on our own
+sentences, and (D67, notebooks/kaggle_btprop_sentences.ipynb) on the authors' sentences.
 
 Neither input is in this repository, and neither may be committed:
     git clone https://github.com/UCSB-NLP-Chang/BTProp <dir>
@@ -201,6 +202,47 @@ def gain(labels: Vectors, a: Vectors, b: Vectors, resamples: int) -> dict[str, f
     return {"diff": r.diff, "ci_low": r.ci_low, "ci_high": r.ci_high}
 
 
+def score_llama_run(
+    run: Path, emission: EmissionModel, separators: Sequence[float], resamples: int
+) -> dict[str, Any]:
+    """Our Llama trees from one shard run, scored with the authors' emission table, unfitted."""
+    records = list(read_records(run))
+    labels: Vectors = [[float(s["label"]) for s in r["sentences"]] for r in records]
+    trees = [[tree_from_dict(t) for t in r["trees"]] for r in records]
+
+    def llama(own: bool, depth: int) -> Vectors:
+        return [
+            [
+                posterior(t, emission, separators, own_correction_evidence=own, max_depth=depth)
+                for t in a
+            ]
+            for a in trees
+        ]
+
+    scored = {
+        "raw": llama(True, 0),
+        "trees_d2_authors_table": llama(False, 2),
+        "trees_d2_authors_table_our_correction_evidence": llama(True, 2),
+        "trees_d1_authors_table": llama(False, 1),
+    }
+    return {
+        "run": run.name,
+        "answers": len(records),
+        "sentences": sum(map(len, labels)),
+        "false": sum(y == 0 for a in labels for y in a),
+        "methods": {k: metrics(labels, v) for k, v in scored.items()},
+        "trees_minus_raw_ap": gain(
+            labels, scored["raw"], scored["trees_d2_authors_table"], resamples
+        ),
+        "trees_minus_raw_ap_our_correction_evidence": gain(
+            labels,
+            scored["raw"],
+            scored["trees_d2_authors_table_our_correction_evidence"],
+            resamples,
+        ),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, required=True)
@@ -208,6 +250,12 @@ def main() -> None:
         "--data", type=Path, default=Path("data/btprop-authors/felm_science_preprocess.json")
     )
     parser.add_argument("--llama-run", type=Path, default=Path("results/shards/r2-felm-science-d2"))
+    parser.add_argument(
+        "--authors-sentences-run",
+        type=Path,
+        default=Path("results/shards/x3-btprop-felm-science-llama-d2"),
+        help="our Llama depth-2 trees on the authors' sentences (D67); skipped if absent",
+    )
     parser.add_argument("--run-authors-code", action="store_true")
     parser.add_argument("--resamples", type=int, default=2000)
     parser.add_argument("--out", type=Path, default=Path("results/protocol/secondary/authors.json"))
@@ -293,43 +341,11 @@ def main() -> None:
             abs(mine[s] - authors_posterior(args.repo, s, expansions, confidence)) for s in trees
         )
 
-    records = list(read_records(args.llama_run))
-    ours_labels: Vectors = [[float(s["label"]) for s in r["sentences"]] for r in records]
-    llama_trees = [[tree_from_dict(t) for t in r["trees"]] for r in records]
-
-    def llama(own: bool, depth: int) -> Vectors:
-        return [
-            [
-                posterior(t, emission, separators, own_correction_evidence=own, max_depth=depth)
-                for t in a
-            ]
-            for a in llama_trees
-        ]
-
-    llama_scored = {
-        "raw": llama(True, 0),
-        "trees_d2_authors_table": llama(False, 2),
-        "trees_d2_authors_table_our_correction_evidence": llama(True, 2),
-        "trees_d1_authors_table": llama(False, 1),
-    }
-    report["our_llama"] = {
-        "answers": len(records),
-        "sentences": sum(map(len, ours_labels)),
-        "false": sum(y == 0 for a in ours_labels for y in a),
-        "methods": {k: metrics(ours_labels, v) for k, v in llama_scored.items()},
-        "trees_minus_raw_ap": gain(
-            ours_labels,
-            llama_scored["raw"],
-            llama_scored["trees_d2_authors_table"],
-            args.resamples,
-        ),
-        "trees_minus_raw_ap_our_correction_evidence": gain(
-            ours_labels,
-            llama_scored["raw"],
-            llama_scored["trees_d2_authors_table_our_correction_evidence"],
-            args.resamples,
-        ),
-    }
+    report["our_llama"] = score_llama_run(args.llama_run, emission, separators, args.resamples)
+    if args.authors_sentences_run.exists():
+        report["our_llama_authors_sentences"] = score_llama_run(
+            args.authors_sentences_run, emission, separators, args.resamples
+        )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
